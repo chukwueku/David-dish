@@ -144,7 +144,7 @@ const MicroeconomicsContent = () => (
                             </ul>
 
                             <div className="my-6">
-                                <Image src="https://picsum.photos/800/500" data-ai-hint="supply demand shifts" alt="Graph showing shifts in supply and demand curves and the impact on equilibrium" width={800} height={500} className="w-full h-auto rounded-lg border" />
+                                <Image src="https://picsum.photos/800/500" data-ai-hint="equilibrium graph" alt="Market equilibrium graph showing intersection of supply and demand curves, with equilibrium at Price=20 and Quantity=6,000. A surplus is shown at Price=30 and a shortage at Price=10." width={800} height={500} className="w-full h-auto rounded-lg border" />
                                 <p className="text-sm text-center mt-2 text-muted-foreground">Figure: Effects of Shifts in Supply and Demand</p>
                             </div>
                         </div>
