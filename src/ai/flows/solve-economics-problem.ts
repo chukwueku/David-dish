@@ -56,7 +56,7 @@ const AdvancedSolveEconomicsProblemInputSchema = z.object({
 export type AdvancedSolveEconomicsProblemInput = z.infer<typeof AdvancedSolveEconomicsProblemInputSchema>;
 
 const AdvancedSolveEconomicsProblemOutputSchema = z.object({
-  solution: z.string().describe('A detailed, step-by-step solution, including formulas, calculations, and explanations.'),
+  solution: z.string().describe('A detailed, step-by-step solution, including formulas, calculations, and explanations. All tabular data must be formatted using Markdown tables.'),
   model: z.string().optional().describe('The econometric model used, if applicable.'),
   assumptions: z.string().optional().describe('Any assumptions made to solve the problem.'),
 });
@@ -83,6 +83,7 @@ Please provide the following in your response:
 1.  **Model (if applicable):** Clearly state the economic or econometric model you are using.
 2.  **Assumptions:** List any assumptions you are making to solve the problem.
 3.  **Step-by-Step Solution:** Break down the solution into clear, logical steps. Include all relevant formulas, calculations, and interpretations of the results. Your final output for the solution should be a single string.
+4.  **Data Formatting:** If you need to present data in a table, YOU MUST use Markdown table format.
 `,
 });
 
