@@ -21,7 +21,7 @@ const features = [
   {
     title: "Study Tools",
     slug: "tools",
-    description: "Flashcards, formulas, and quick references",
+    description: "Flashcards, formulas, quick references and study modules",
     icon: BookOpen,
     href: "/dictionary"
   },
