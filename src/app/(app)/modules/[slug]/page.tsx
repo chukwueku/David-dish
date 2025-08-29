@@ -4,6 +4,7 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from 'next/image';
 import Link from "next/link";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export async function generateStaticParams() {
     return STUDY_MODULES.map((module) => ({
@@ -16,10 +17,26 @@ const MicroeconomicsContent = () => (
         <h2 className="text-2xl font-bold mt-8 mb-4 border-b pb-2">Contents</h2>
 
         <h3 className="text-xl font-semibold mt-6 mb-3">Unit 1: Introduction</h3>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-            <li>Lesson 1: Nature and Methodology of Economics</li>
-            <li>Lesson 2: The Basic Problems of an Economy</li>
-        </ul>
+        <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="lesson-1-1">
+                <AccordionTrigger>Lesson 1: Nature and Methodology of Economics</AccordionTrigger>
+                <AccordionContent className="text-base text-muted-foreground leading-relaxed">
+                    <p className="mb-4">Economics is a social science that studies how people allocate scarce resources to satisfy unlimited wants. This fundamental conflict between limited means and endless desires forces individuals and societies to make choices, which is the core of all economic activity. The definition by Professor L. Robbins captures this essence: "Economics is the science which studies human behavior as a relationship between ends and scarce means which have alternative uses."</p>
+                    <h4 className="font-semibold text-lg mb-2 text-foreground">Methodology</h4>
+                    <p className="mb-4">Economics uses scientific methods, primarily deductive and inductive reasoning, to understand human behavior. Unlike natural sciences, it cannot rely on controlled laboratory experiments, as it deals with people. It formalizes patterns in economic behavior despite its inherent randomness.</p>
+                    <h4 className="font-semibold text-lg mb-2 text-foreground">Positive vs. Normative Economics</h4>
+                    <p className="mb-4"><strong className="text-foreground">Positive analysis</strong> describes "what is" in the economy, focusing on facts and cause-and-effect relationships without value judgments. <strong className="text-foreground">Normative analysis</strong>, conversely, deals with "what should be," incorporating value judgments and policy recommendations.</p>
+                    <h4 className="font-semibold text-lg mb-2 text-foreground">Microeconomics vs. Macroeconomics</h4>
+                    <p><strong className="text-foreground">Microeconomics</strong> focuses on individual economic agents like consumers and firms, analyzing their decision-making and interactions in specific markets. <strong className="text-foreground">Macroeconomics</strong> looks at the economy as a whole, studying aggregate variables such as GNP, inflation, and unemployment.</p>
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="lesson-1-2">
+                <AccordionTrigger>Lesson 2: The Basic Problems of an Economy</AccordionTrigger>
+                 <AccordionContent className="text-base text-muted-foreground leading-relaxed">
+                    Content for this lesson will be available soon.
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
 
         <h3 className="text-xl font-semibold mt-6 mb-3">Unit 2: Demand and Supply</h3>
         <ul className="list-disc pl-6 mb-4 space-y-1">
