@@ -1,0 +1,172 @@
+'use client';
+
+import React, { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { useToast } from '@/hooks/use-toast';
+import { getExplanation, getSolution, getReadings } from './actions';
+import { Loader2, Volume2 } from 'lucide-react';
+import { ExplainEconomicConceptOutput } from '@/ai/flows/explain-economic-concept';
+import { SolveEconomicsProblemOutput } from '@/ai/flows/solve-economics-problem';
+import { SuggestFurtherReadingsOutput } from '@/ai/flows/suggest-further-readings';
+
+type TutorMode = 'explain' | 'solve' | 'suggest';
+
+export default function TutorPage() {
+    const [mode, setMode] = useState<TutorMode>('explain');
+    const [input, setInput] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+    const [result, setResult] = useState<ExplainEconomicConceptOutput | SolveEconomicsProblemOutput | SuggestFurtherReadingsOutput | null>(null);
+    const { toast } = useToast();
+    const audioRef = React.useRef<HTMLAudioElement | null>(null);
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!input.trim()) return;
+
+        setIsLoading(true);
+        setResult(null);
+        if (audioRef.current) {
+          audioRef.current = null;
+        }
+
+        let response;
+        try {
+            if (mode === 'explain') {
+                response = await getExplanation({ concept: input });
+            } else if (mode === 'solve') {
+                response = await getSolution({ problem: input });
+            } else {
+                response = await getReadings({ topic: input });
+            }
+
+            if (response.success) {
+                setResult(response.data);
+                if (mode === 'explain' && (response.data as ExplainEconomicConceptOutput).audioExplanation) {
+                  const audio = new Audio((response.data as ExplainEconomicConceptOutput).audioExplanation);
+                  audioRef.current = audio;
+                }
+            } else {
+                toast({
+                    variant: 'destructive',
+                    title: 'Error',
+                    description: response.error,
+                });
+            }
+        } catch (error) {
+            toast({
+                variant: 'destructive',
+                title: 'An unexpected error occurred',
+                description: 'Please try again later.',
+            });
+        } finally {
+            setIsLoading(false);
+        }
+    };
+    
+    const playAudio = () => {
+        if (audioRef.current) {
+            audioRef.current.play();
+        }
+    };
+
+    const renderResult = () => {
+        if (!result) return null;
+
+        if (mode === 'explain') {
+            const data = result as ExplainEconomicConceptOutput;
+            return (
+                <div>
+                    <div className="flex justify-between items-center mb-2">
+                        <h3 className="text-xl font-semibold">Explanation</h3>
+                        {data.audioExplanation && (
+                            <Button variant="outline" size="icon" onClick={playAudio} aria-label="Play audio explanation">
+                                <Volume2 className="h-4 w-4" />
+                            </Button>
+                        )}
+                    </div>
+                    <p className="whitespace-pre-wrap leading-relaxed">{data.explanation}</p>
+                </div>
+            );
+        }
+        if (mode === 'solve') {
+            const data = result as SolveEconomicsProblemOutput;
+            return (
+                <div>
+                    <h3 className="text-xl font-semibold mb-2">Solution</h3>
+                    <p className="whitespace-pre-wrap leading-relaxed">{data.solution}</p>
+                </div>
+            );
+        }
+        if (mode === 'suggest') {
+            const data = result as SuggestFurtherReadingsOutput;
+            return (
+                <div>
+                    <h3 className="text-xl font-semibold mb-2">Further Readings</h3>
+                    <div className="whitespace-pre-wrap leading-relaxed" dangerouslySetInnerHTML={{ __html: data.readings.map(r => `• ${r}`).join('<br/>')}} />
+                </div>
+            );
+        }
+        return null;
+    };
+    
+    const placeholders = {
+        explain: "e.g., 'Law of Supply and Demand'",
+        solve: "e.g., 'Calculate the price elasticity of demand if...' or provide an equation.",
+        suggest: "e.g., 'Behavioral Economics'"
+    };
+
+    return (
+        <div className="grid md:grid-cols-2 gap-8 items-start">
+            <Card>
+                <CardHeader>
+                    <CardTitle>AI-Powered Tutor</CardTitle>
+                    <CardDescription>Get instant help with economic concepts, problems, and more.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <form onSubmit={handleSubmit}>
+                        <Tabs value={mode} onValueChange={(value) => setMode(value as TutorMode)} className="w-full">
+                            <TabsList className="grid w-full grid-cols-3">
+                                <TabsTrigger value="explain">Explain</TabsTrigger>
+                                <TabsTrigger value="solve">Solve</TabsTrigger>
+                                <TabsTrigger value="suggest">Suggest</TabsTrigger>
+                            </TabsList>
+                        </Tabs>
+                        <div className="grid w-full items-center gap-4 mt-4">
+                            <Label htmlFor="tutor-input">Your Query</Label>
+                            <Textarea
+                                id="tutor-input"
+                                value={input}
+                                onChange={(e) => setInput(e.target.value)}
+                                placeholder={placeholders[mode]}
+                                rows={5}
+                                required
+                            />
+                        </div>
+                        <Button type="submit" disabled={isLoading} className="mt-4 w-full">
+                            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                            {isLoading ? 'Thinking...' : 'Get Help'}
+                        </Button>
+                    </form>
+                </CardContent>
+            </Card>
+            <Card className="min-h-[400px]">
+                <CardHeader>
+                    <CardTitle>Tutor's Response</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    {isLoading && (
+                        <div className="flex items-center justify-center h-full pt-16">
+                            <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+                        </div>
+                    )}
+                    {result && <div className="prose prose-sm max-w-none dark:prose-invert">{renderResult()}</div>}
+                    {!isLoading && !result && <p className="text-muted-foreground text-center pt-16">The AI's response will appear here.</p>}
+                </CardContent>
+            </Card>
+        </div>
+    );
+}
