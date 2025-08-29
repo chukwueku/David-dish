@@ -61,10 +61,21 @@ export default function SignUpPage() {
       router.push('/dashboard');
 
     } catch (error: any) {
+      let errorMessage = 'There was a problem with your request.';
+      if (error.code === 'auth/email-already-in-use') {
+        errorMessage = 'This email address is already in use.';
+      } else if (error.code === 'auth/weak-password') {
+        errorMessage = 'The password is too weak.';
+      } else if (error.code === 'auth/invalid-email') {
+          errorMessage = 'The email address is not valid.';
+      } else if (error.code === 'auth/configuration-not-found') {
+          errorMessage = 'Firebase authentication is not configured. Please check your Firebase project settings.';
+      }
+      
       toast({
         variant: 'destructive',
         title: 'Uh oh! Something went wrong.',
-        description: error.message || 'There was a problem with your request.',
+        description: errorMessage,
       });
     } finally {
       setIsLoading(false);
