@@ -28,7 +28,13 @@ const MicroeconomicsContent = () => (
                     <div>
                         <h4 className="font-semibold text-lg text-foreground">Lesson 2: The Basic Problems of an Economy</h4>
                         <div className="text-base text-muted-foreground leading-relaxed">
-                            <p>Every economy faces three fundamental problems due to resource scarcity: <strong>What to produce?</strong>, <strong>How to produce?</strong>, and <strong>For whom to produce?</strong> These questions address allocation, production methods, and distribution of output.</p>
+                            <p className="mb-4">Due to the fundamental issue of scarcity—unlimited wants clashing with limited resources—every economy must answer three basic questions:</p>
+                            <ol className="list-decimal pl-6 space-y-2">
+                                <li><strong>What to produce?</strong> This addresses the allocation of resources. Societies must decide which goods and services to produce and in what quantities. This choice involves opportunity costs, which can be illustrated by the Production Possibility Curve (PPC), showing the trade-offs between producing different combinations of goods.</li>
+                                <li><strong>How to produce?</strong> This concerns the method of production. Goods and services can be produced using different combinations of inputs, such as labor-intensive methods (more labor, less capital) or capital-intensive methods (more capital, less labor). The choice depends on technology and the relative prices of inputs.</li>
+                                <li><strong>For whom to produce?</strong> This is the problem of distribution. Once goods are produced, a society must decide how they are distributed among its members. This is often determined by the distribution of income and wealth in the society.</li>
+                            </ol>
+                            <p className="mt-4">Different economic systems offer different solutions to these problems. In a <strong className="text-foreground">capitalist economy</strong>, the market mechanism and price signals provide the answers. In a <strong className="text-foreground">socialist economy</strong>, a central authority makes these decisions. Most countries today operate as <strong className="text-foreground">mixed economies</strong>, combining elements of both systems.</p>
                         </div>
                     </div>
                 </div>
