@@ -29,16 +29,16 @@ const MicroeconomicsContent = () => (
                     <div>
                         <h4 className="font-semibold text-lg text-foreground">Lesson 2: The Basic Problems of an Economy</h4>
                          <div className="text-base text-muted-foreground leading-relaxed">
-                            <p className="mb-4">Every economy faces fundamental problems due to the core issue of scarcity—unlimited human wants clashing with limited resources. This forces societies to make choices, which can be summarized by three key questions: What to produce, how to produce it, and for whom to produce it. Different economic systems (like capitalism or socialism) offer different ways to answer these questions.</p>
+                             <p className="mb-4">Every economy must confront fundamental challenges that arise from the core issue of scarcity—unlimited human wants versus limited resources. This tension forces societies to make critical choices, which can be broken down into three key questions: What to produce? How to produce it? And for whom to produce it? Different economic systems, such as capitalism, socialism, or mixed economies, provide different frameworks for answering these questions.</p>
                             
                             <h5 className="font-semibold text-md mb-2 text-foreground">1. What to Produce? (Allocation of Resources)</h5>
-                            <p className="mb-4">Societies must decide which goods and services to create with their limited resources, leading to trade-offs. The <strong className="text-foreground">Production Possibility Curve (PPC)</strong> illustrates this by showing the maximum combination of two goods that can be produced with available resources. The curve's shape demonstrates <strong className="text-foreground">opportunity cost</strong>—the value of the next-best alternative given up when making a choice.</p>
+                            <p className="mb-4">Societies must decide which goods and services to create with their finite resources. This decision involves trade-offs, as producing more of one good means producing less of another. The <strong className="text-foreground">Production Possibility Curve (PPC)</strong> is a graphical tool used to illustrate this concept. It shows the maximum combination of two goods that can be produced with available technology and resources. The curve's downward slope demonstrates the concept of <strong className="text-foreground">opportunity cost</strong>—the value of the next-best alternative that must be given up to produce more of a particular good.</p>
 
                             <h5 className="font-semibold text-md mb-2 text-foreground">2. How to Produce? (Choice of Production Method)</h5>
-                            <p className="mb-4">This involves selecting the most efficient production techniques, whether labor-intensive (using more human labor) or capital-intensive (relying on machinery). This choice is influenced by technology and the relative prices of inputs. An <strong className="text-foreground">isoquant curve</strong> is used to show different combinations of inputs (like labor and capital) that yield the same quantity of output.</p>
+                            <p className="mb-4">This question deals with selecting the most efficient production techniques. A society must decide whether to use <strong className="text-foreground">labor-intensive methods</strong> (relying more on human workers) or <strong className="text-foreground">capital-intensive methods</strong> (relying more on machinery and technology). This choice is influenced by the availability and relative prices of inputs like labor and capital. An <strong className="text-foreground">isoquant curve</strong> is used to show the different combinations of inputs that can produce the same level of output, helping firms identify the most cost-effective method.</p>
                             
                             <h5 className="font-semibold text-md mb-2 text-foreground">3. For Whom to Produce? (Distribution of Goods)</h5>
-                            <p className="mb-4">Once goods are produced, a society must decide how they are distributed among its population. This is tied to the distribution of income and wealth. In market economies, it's determined by payments for resources (wages, rent, profit), while in centrally planned economies, the government usually dictates distribution.</p>
+                            <p className="mb-4">Once goods and services are produced, a society must determine how they are distributed among its population. This is fundamentally a question of income and wealth distribution. In a market economy, this is determined by the payments individuals receive for their resources (wages, rent, interest, and profit). In a centrally planned economy, the government typically dictates how output is distributed. This problem addresses issues of equity and fairness within a society.</p>
                         </div>
                     </div>
                 </div>
@@ -95,6 +95,45 @@ const MicroeconomicsContent = () => (
 
                             <h5 className="font-semibold text-md mb-2 text-foreground">Individual vs. Market Demand</h5>
                             <p>The <strong className="text-foreground">market demand</strong> is the horizontal summation of all individual consumer demands. To derive the market demand curve, you add the quantities demanded by every individual at each price level. Therefore, the market demand is influenced by the same factors as individual demand, with the addition of the total number of consumers in the market.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold text-lg text-foreground">Lesson 2: Theory of Supply</h4>
+                        <div className="text-base text-muted-foreground leading-relaxed">
+                            <p className="mb-4">In economics, <strong className="text-foreground">supply</strong> refers to the amount of a product that a producer is willing and able to produce and offer for sale at various prices over a specific period. It's important to distinguish desired sales (quantity supplied) from actual sales (quantity exchanged), as they may not always be equal.</p>
+                            
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Determinants of Quantity Supplied</h5>
+                            <p className="mb-4">The quantity of a good that firms plan to produce and sell is influenced by several key factors:</p>
+                            <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li><strong className="text-foreground">The Commodity's Own Price:</strong> This is the primary determinant. A higher price typically incentivizes producers to supply a larger quantity of the good.</li>
+                                <li><strong className="text-foreground">Prices of Related Goods in Production:</strong>
+                                    <ul className="list-disc pl-5 mt-2">
+                                        <li><strong className="text-foreground">Substitutes in Production:</strong> If the price of a substitute good (e.g., potatoes) rises, producers may shift resources to produce more of it, thereby decreasing the supply of the original good (e.g., wheat).</li>
+                                        <li><strong className="text-foreground">Complements in Production:</strong> These are goods produced together (e.g., beef and cowhide). An increase in the price of one complement increases the supply of the other.</li>
+                                    </ul>
+                                </li>
+                                <li><strong className="text-foreground">Prices of Factors of Production:</strong> An increase in the cost of inputs like labor, raw materials, or capital will increase the cost of production, leading to a decrease in supply.</li>
+                                <li><strong className="text-foreground">The State of Technology:</strong> Technological advancements that lower production costs or improve efficiency will increase supply.</li>
+                                <li><strong className="text-foreground">Expected Future Prices:</strong> If producers expect the price of their product to rise in the future, they may reduce the current supply to sell more later at the higher price.</li>
+                                <li><strong className="text-foreground">Number of Suppliers:</strong> An increase in the number of firms in the market leads to a greater market supply.</li>
+                                <li><strong className="text-foreground">Taxes and Subsidies:</strong> Taxes on production increase costs and reduce supply, while subsidies lower costs and increase supply.</li>
+                            </ul>
+
+                            <h5 className="font-semibold text-md mb-2 text-foreground">The Law of Supply</h5>
+                            <p className="mb-4">The <strong className="text-foreground">Law of Supply</strong> states that, other things being equal, there is a direct relationship between the price of a good and the quantity supplied. As the price rises, the quantity supplied increases, and as the price falls, the quantity supplied decreases. This occurs because producers are willing to incur higher opportunity costs to produce more of a good only if they are compensated with a higher price.</p>
+
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Representing the Supply Relationship</h5>
+                            <p className="mb-4">The relationship between price and quantity supplied is depicted using a <strong className="text-foreground">supply schedule</strong> (a table) and a <strong className="text-foreground">supply curve</strong> (a graph). The supply curve is typically upward-sloping, illustrating the Law of Supply.</p>
+                            
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Change in Quantity Supplied vs. Change in Supply</h5>
+                            <p className="mb-4">It is crucial to distinguish between a <strong className="text-foreground">change in quantity supplied</strong> and a <strong className="text-foreground">change in supply</strong>:</p>
+                             <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li>A <strong className="text-foreground">change in quantity supplied</strong> is a movement along a single supply curve caused by a change in the commodity's own price.</li>
+                                <li>A <strong className="text-foreground">change in supply</strong> is a shift of the entire supply curve (either leftward or rightward) caused by a change in any of the other determinants of supply, such as technology, input prices, or taxes.</li>
+                            </ul>
+
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Market Supply</h5>
+                            <p>The <strong className="text-foreground">market supply</strong> is the horizontal summation of the quantities supplied by all individual producers in the market at each price. The determinants of market supply are the same as those for individual supply, with the number of suppliers being a key factor.</p>
                         </div>
                     </div>
                 </div>
