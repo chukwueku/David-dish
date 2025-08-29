@@ -1,4 +1,4 @@
-import { Banknote, BookCopy, Briefcase, Calculator, CheckSquare, FunctionSquare, LayoutDashboard, Lightbulb, Ship, Sigma, Sprout, TrendingUp, Users } from "lucide-react";
+import { Banknote, BookCopy, Briefcase, Calculator, CheckSquare, FunctionSquare, Gamepad2, LayoutDashboard, Lightbulb, Ship, Sigma, Sprout, Trophy, TrendingUp, User, Users } from "lucide-react";
 
 export const STUDY_MODULES = [
     { slug: "macroeconomics", title: "Macroeconomics", icon: TrendingUp, description: "Study of the economy as a whole, including inflation, unemployment, and economic growth." },
@@ -16,6 +16,8 @@ export const TOOLS_LINKS = [
     { href: "/dictionary", label: "Dictionary", icon: BookCopy },
     { href: "/case-studies", label: "Case Studies", icon: Briefcase },
     { href: "/quizzes", label: "Quizzes", icon: CheckSquare },
+    { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
+    { href: "/profile", label: "Profile", icon: User },
 ]
 
 export const DICTIONARY_TERMS = [

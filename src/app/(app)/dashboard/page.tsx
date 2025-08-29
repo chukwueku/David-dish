@@ -1,46 +1,59 @@
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { STUDY_MODULES } from "@/lib/data";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen, Gamepad2, Trophy, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const features = [
+  {
+    title: "Play Game",
+    slug: "modules",
+    description: "Choose subjects and start your study challenge",
+    icon: Gamepad2,
+    href: "/dashboard" // Will link to modules page, but for now dashboard
+  },
+  {
+    title: "Study Tools",
+    slug: "tools",
+    description: "Flashcards, formulas, and quick references",
+    icon: BookOpen,
+    href: "/tutor"
+  },
+  {
+    title: "Leaderboard",
+    slug: "leaderboard",
+    description: "Compete with students worldwide",
+    icon: Trophy,
+    href: "/leaderboard"
+  },
+  {
+    title: "Profile",
+    slug: "profile",
+    description: "View your profile and progress",
+    icon: User,
+    href: "/profile"
+  }
+]
 
 export default function DashboardPage() {
   return (
-    <>
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight">Welcome to EcoLearn Pro</h1>
-        <p className="text-muted-foreground">Your journey to mastering economics starts here.</p>
+    <div className="flex flex-col items-center justify-center h-full p-4">
+      <div className="w-full max-w-md space-y-4">
+      {features.map((feature) => (
+        <Card key={feature.slug} className="bg-card/80 backdrop-blur-sm transition-all hover:shadow-lg">
+          <Link href={feature.href} className="flex flex-col h-full">
+            <CardHeader className="flex-1">
+              <div className="flex items-center gap-4">
+                  <feature.icon className="w-8 h-8 text-primary" />
+                  <div className="flex-1">
+                      <CardTitle className="text-xl">{feature.title}</CardTitle>
+                      <CardDescription className="mt-1">{feature.description}</CardDescription>
+                  </div>
+              </div>
+            </CardHeader>
+          </Link>
+        </Card>
+      ))}
       </div>
-      
-      <div className="space-y-6">
-        <div>
-            <h2 className="text-2xl font-semibold tracking-tight mb-4">Study Modules</h2>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {STUDY_MODULES.map((module) => (
-                <Card key={module.slug} className="flex flex-col transition-all hover:shadow-lg">
-                <CardHeader>
-                    <div className="flex items-start gap-4">
-                        <div className="bg-muted p-3 rounded-full">
-                            <module.icon className="w-6 h-6 text-primary" />
-                        </div>
-                        <div className="flex-1">
-                            <CardTitle>{module.title}</CardTitle>
-                            <CardDescription className="mt-1 line-clamp-3">{module.description}</CardDescription>
-                        </div>
-                    </div>
-                </CardHeader>
-                <CardContent className="mt-auto">
-                    <Button asChild className="w-full bg-primary/90 hover:bg-primary text-primary-foreground">
-                        <Link href={`/modules/${module.slug}`}>
-                            Start Learning <ArrowRight className="ml-2 h-4 w-4" />
-                        </Link>
-                    </Button>
-                </CardContent>
-                </Card>
-            ))}
-            </div>
-        </div>
-      </div>
-    </>
+    </div>
   );
 }
