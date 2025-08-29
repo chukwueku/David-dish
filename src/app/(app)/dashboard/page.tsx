@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { ArrowRight, BookOpen, Gamepad2, Lightbulb, Trophy, User, BookCopy } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import { AppLogo } from "@/components/app-logo";
 
 const features = [
   {
@@ -52,6 +54,9 @@ export default function DashboardPage() {
   return (
     <div className="flex flex-col items-center justify-center h-full p-4">
       <div className="w-full max-w-md space-y-4">
+        <div className="flex justify-center mb-8">
+            <AppLogo className="text-foreground" />
+        </div>
       {features.map((feature) => (
         <Card key={feature.slug} className="bg-card/80 backdrop-blur-sm transition-all hover:shadow-lg">
           <Link href={feature.href} className="flex flex-col h-full">
