@@ -46,8 +46,45 @@ const MicroeconomicsContent = () => (
         </AccordionItem>
         <AccordionItem value="unit-2">
             <AccordionTrigger className="text-xl font-semibold">Unit 2: Demand and Supply</AccordionTrigger>
-            <AccordionContent>
-                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4">
+                    <div>
+                        <h4 className="font-semibold text-lg text-foreground">Lesson 1: Theory of Demand</h4>
+                        <div className="text-base text-muted-foreground leading-relaxed">
+                            <p className="mb-4">In economics, <strong className="text-foreground">demand</strong> is more than just a desire for a product; it represents the wants that consumers are both willing and able to satisfy. For demand to be effective, three conditions must be met: a consumer must have a want for the item, be willing to obtain it, and possess the necessary purchasing power to buy it.</p>
+                            
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Determinants of Demand</h5>
+                            <p className="mb-4">The quantity demanded of a good is influenced by several factors:</p>
+                            <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li><strong className="text-foreground">The Commodity's Own Price:</strong> This is the most significant factor. Generally, a lower price leads to a higher quantity demanded, and vice-versa.</li>
+                                <li><strong className="text-foreground">Prices of Related Goods:</strong>
+                                    <ul className="list-disc pl-5 mt-2">
+                                        <li><strong className="text-foreground">Substitutes:</strong> Goods that can be used in place of another (e.g., beef and chicken). If the price of a substitute rises, the demand for the original good increases.</li>
+                                        <li><strong className="text-foreground">Complements:</strong> Goods used together (e.g., cars and gasoline). If the price of a complement rises, the demand for the original good decreases.</li>
+                                    </ul>
+                                </li>
+                                <li><strong className="text-foreground">Income:</strong> For most goods (normal goods), as consumer income rises, demand increases.</li>
+                                <li><strong className="text-foreground">Tastes and Preferences:</strong> An individual's preference for a product directly affects their demand for it.</li>
+                                <li><strong className="text-foreground">Population:</strong> An increase in population generally leads to a higher demand for goods and services.</li>
+                                <li><strong className="text-foreground">Expectations:</strong> Beliefs about future prices, quality, or availability can influence current demand. For example, if a price drop is expected, current demand may fall.</li>
+                            </ul>
+
+                            <h5 className="font-semibold text-md mb-2 text-foreground">The Law of Demand</h5>
+                            <p className="mb-4">The <strong className="text-foreground">Law of Demand</strong> states that, other things being equal, there is an inverse relationship between the price of a good and the quantity demanded. As the price falls, the quantity demanded rises, and as the price rises, the quantity demanded falls. This principle is based on several factors:</p>
+                            <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li><strong className="text-foreground">Common Sense:</strong> People are naturally inclined to buy more of a product at a lower price.</li>
+                                <li><strong className="text-foreground">Diminishing Marginal Utility:</strong> Each additional unit of a product consumed provides less satisfaction than the previous one. Therefore, consumers will only buy more if the price is reduced.</li>
+                                <li><strong className="text-foreground">Income and Substitution Effects:</strong>
+                                    <ul className="list-disc pl-5 mt-2">
+                                        <li><strong className="text-foreground">Income Effect:</strong> A lower price increases a consumer's purchasing power, allowing them to buy more of the product.</li>
+                                        <li><strong className="text-foreground">Substitution Effect:</strong> A lower price makes a product more attractive relative to its more expensive substitutes, encouraging consumers to switch.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <p>It's important to distinguish between <strong className="text-foreground">demand</strong> (the entire relationship between price and quantity, represented by a demand curve) and <strong className="text-foreground">quantity demanded</strong> (a specific amount at a specific price, represented by a point on the curve).</p>
+                        </div>
+                    </div>
+                </div>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="unit-3">
