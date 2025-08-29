@@ -12,28 +12,9 @@ import { Loader2, Volume2 } from 'lucide-react';
 import { ExplainEconomicConceptOutput } from '@/ai/flows/explain-economic-concept';
 import { SolveEconomicsProblemOutput, AdvancedSolveEconomicsProblemOutput } from '@/ai/flows/solve-economics-problem';
 import { SuggestFurtherReadingsOutput } from '@/ai/flows/suggest-further-readings';
+import ReactMarkdown from 'react-markdown';
 
 type TutorMode = 'explain' | 'solve' | 'suggest' | 'advanced-solve';
-
-// A simple component to render markdown
-const MarkdownRenderer = ({ content }: { content: string }) => {
-    // This is a very basic implementation. For more complex markdown, a library like 'react-markdown' would be better.
-    const htmlContent = content
-        .replace(/\|---*\|/g, '') // Remove table header separator line
-        .replace(/```([\s\S]*?)```/g, (match, code) => `<pre><code>${code.trim()}</code></pre>`)
-        .replace(/`([^`]+)`/g, '<code>$1</code>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(.*?)\*/g, '<em>$1</em>')
-        .replace(/(\n\s*[-*] .*)+/g, list => `<ul>${list.replace(/[-*] (.*)/g, '<li>$1</li>')}</ul>`)
-        .replace(/(\n\s*\d+\. .*)+/g, list => `<ol>${list.replace(/\d+\. (.*)/g, '<li>$1</li>')}</ol>`)
-        .split('\n').map(line => line.trim().startsWith('|') && line.trim().endsWith('|') ? `<tr>${line.slice(1, -1).split('|').map(cell => `<td>${cell.trim()}</td>`).join('')}</tr>` : line)
-        .join('\n')
-        .replace(/<\/tr><tr>/g, '</tr><tr>')
-        .replace(/^(<tr>.*<\/tr>)+$/gm, tableRows => `<table><tbody>${tableRows}</tbody></table>`);
-
-    return <div dangerouslySetInnerHTML={{ __html: htmlContent.replace(/\n/g, '<br />') }} />;
-};
-
 
 export default function TutorPage() {
     const [mode, setMode] = useState<TutorMode>('explain');
@@ -121,7 +102,7 @@ export default function TutorPage() {
                 <div>
                     <h3 className="text-xl font-semibold mb-2">Solution</h3>
                     <div className="whitespace-pre-wrap leading-relaxed">
-                        <MarkdownRenderer content={data.solution} />
+                        <ReactMarkdown>{data.solution}</ReactMarkdown>
                     </div>
                 </div>
             );
@@ -136,7 +117,7 @@ export default function TutorPage() {
                             <div className="mb-4">
                                 <h4 className="font-semibold">Model:</h4>
                                 <div className="whitespace-pre-wrap leading-relaxed">
-                                   <MarkdownRenderer content={data.model} />
+                                   <ReactMarkdown>{data.model}</ReactMarkdown>
                                 </div>
                             </div>
                         )}
@@ -144,14 +125,14 @@ export default function TutorPage() {
                             <div className="mb-4">
                                 <h4 className="font-semibold">Assumptions:</h4>
                                 <div className="whitespace-pre-wrap leading-relaxed">
-                                    <MarkdownRenderer content={data.assumptions} />
+                                    <ReactMarkdown>{data.assumptions}</ReactMarkdown>
                                 </div>
                             </div>
                         )}
                         <div>
                             <h4 className="font-semibold">Step-by-step Solution:</h4>
                             <div className="whitespace-pre-wrap leading-relaxed">
-                                <MarkdownRenderer content={data.solution} />
+                                <ReactMarkdown>{data.solution}</ReactMarkdown>
                             </div>
                         </div>
                     </div>
