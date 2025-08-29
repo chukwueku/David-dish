@@ -31,14 +31,14 @@ const MicroeconomicsContent = () => (
                          <div className="text-base text-muted-foreground leading-relaxed">
                             <p className="mb-4">Every economy faces fundamental problems due to the core issue of scarcity—unlimited human wants clashing with limited resources. This forces societies to make choices, which can be summarized by three key questions: What to produce, how to produce it, and for whom to produce it. Different economic systems (like capitalism or socialism) offer different ways to answer these questions.</p>
                             
-                            <h5 className="font-semibold text-md mb-2 text-foreground">1. What to Produce? (Allocation)</h5>
-                            <p className="mb-4">Societies must decide which goods and services to create with their limited resources. This involves trade-offs. The <strong className="text-foreground">Production Possibility Curve (PPC)</strong> is a key tool used to illustrate this, showing the maximum combination of two goods that can be produced. The curve's shape demonstrates the concept of <strong className="text-foreground">opportunity cost</strong>—the value of the next-best alternative that is given up.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">1. What to Produce? (Allocation of Resources)</h5>
+                            <p className="mb-4">Societies must decide which goods and services to create with their limited resources, leading to trade-offs. The <strong className="text-foreground">Production Possibility Curve (PPC)</strong> illustrates this by showing the maximum combination of two goods that can be produced with available resources. The curve's shape demonstrates <strong className="text-foreground">opportunity cost</strong>—the value of the next-best alternative given up when making a choice.</p>
 
-                            <h5 className="font-semibold text-md mb-2 text-foreground">2. How to Produce? (Production Method)</h5>
-                            <p className="mb-4">This question deals with the methods and technologies used for production. A society might choose a labor-intensive approach (using more human labor) or a capital-intensive one (relying on machinery and technology), depending on factors like input costs and available technology. An <strong className="text-foreground">isoquant curve</strong> is used to show different combinations of inputs (like labor and capital) that can produce the same quantity of a good.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">2. How to Produce? (Choice of Production Method)</h5>
+                            <p className="mb-4">This involves selecting the most efficient production techniques, whether labor-intensive (using more human labor) or capital-intensive (relying on machinery). This choice is influenced by technology and the relative prices of inputs. An <strong className="text-foreground">isoquant curve</strong> is used to show different combinations of inputs (like labor and capital) that yield the same quantity of output.</p>
                             
-                            <h5 className="font-semibold text-md mb-2 text-foreground">3. For Whom to Produce? (Distribution)</h5>
-                            <p className="mb-4">Once goods are produced, a society must determine how they are distributed among its population. This is largely tied to the distribution of income and wealth. In a market economy, this is determined by the payments people receive for the resources they supply (labor, capital, land). In centrally planned economies, the government typically dictates distribution.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">3. For Whom to Produce? (Distribution of Goods)</h5>
+                            <p className="mb-4">Once goods are produced, a society must decide how they are distributed among its population. This is tied to the distribution of income and wealth. In market economies, it's determined by payments for resources (wages, rent, profit), while in centrally planned economies, the government usually dictates distribution.</p>
                         </div>
                     </div>
                 </div>
@@ -81,7 +81,20 @@ const MicroeconomicsContent = () => (
                                     </ul>
                                 </li>
                             </ul>
-                            <p>It's important to distinguish between <strong className="text-foreground">demand</strong> (the entire relationship between price and quantity, represented by a demand curve) and <strong className="text-foreground">quantity demanded</strong> (a specific amount at a specific price, represented by a point on the curve).</p>
+                            
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Portraying the Demand Relationship</h5>
+                            <p className="mb-4">The relationship between price and quantity demanded can be shown using a <strong className="text-foreground">demand schedule</strong> (a table) or a <strong className="text-foreground">demand curve</strong> (a graph). The demand curve slopes downward, visually representing the Law of Demand. A key distinction is made between a <strong className="text-foreground">change in quantity demanded</strong>, which is a movement along the curve caused by a change in the good's own price, and a <strong className="text-foreground">change in demand</strong>, which is a shift of the entire curve caused by changes in other factors like income, tastes, or the prices of related goods.</p>
+
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Exceptions to the Law of Demand</h5>
+                            <p className="mb-4">In some rare cases, the Law of Demand does not apply:</p>
+                            <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li><strong className="text-foreground">Giffen Goods:</strong> These are cheap, inferior goods that make up a large portion of a poor household's income. If the price of a Giffen good rises, people may paradoxically buy more of it because they can no longer afford more expensive substitutes.</li>
+                                <li><strong className="text-foreground">Veblen Goods (Prestigious Goods):</strong> These are luxury items where a higher price increases their desirability as a status symbol, leading to higher demand (e.g., rare art, designer clothing).</li>
+                                <li><strong className="text-foreground">Future Price Expectations:</strong> If consumers expect a price to rise significantly in the future, they may buy more of the good now, even if its price is currently increasing.</li>
+                            </ul>
+
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Individual vs. Market Demand</h5>
+                            <p>The <strong className="text-foreground">market demand</strong> is the horizontal summation of all individual consumer demands. To derive the market demand curve, you add the quantities demanded by every individual at each price level. Therefore, the market demand is influenced by the same factors as individual demand, with the addition of the total number of consumers in the market.</p>
                         </div>
                     </div>
                 </div>
