@@ -26,7 +26,7 @@ const features = [
     href: "/modules/microeconomics"
   },
   {
-    title: "Study Tools",
+    title: "ECO-Dictionary",
     slug: "tools",
     description: "Flashcards, formulas, and other resources to supplement your learning.",
     icon: BookCopy,
