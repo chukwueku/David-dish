@@ -123,11 +123,6 @@ const MicroeconomicsContent = () => (
                         <div className="text-base text-muted-foreground leading-relaxed">
                             <p className="mb-4">In a free market, price acts as a regulator, coordinating the decisions of buyers and sellers. While consumers and producers have desired quantities they wish to buy or sell at various prices, these desires don't always align. <strong className="text-foreground">Equilibrium</strong> is the point where these opposing forces balance. The <strong className="text-foreground">equilibrium price</strong> is the unique price where the quantity demanded by consumers equals the quantity supplied by producers. This is also called the market-clearing price because there is no leftover surplus or unmet shortage.</p>
                             
-                            <div className="my-6">
-                                <Image src="https://picsum.photos/800/500" data-ai-hint="equilibrium graph" alt="Market equilibrium graph showing intersection of supply and demand curves, with equilibrium at Price=20 and Quantity=6,000. A surplus is shown at Price=30 and a shortage at Price=10." width={800} height={500} className="w-full h-auto rounded-lg border" />
-                                <p className="text-sm text-center mt-2 text-muted-foreground">Figure: Market Equilibrium</p>
-                            </div>
-
                             <h5 className="font-semibold text-md mb-2 text-foreground">Disequilibrium: Surplus and Shortage</h5>
                             <p className="mb-4">When the market price is not at equilibrium, a state of disequilibrium occurs:</p>
                             <ul className="list-disc pl-5 mb-4 space-y-2">
@@ -142,11 +137,6 @@ const MicroeconomicsContent = () => (
                                 <li><strong className="text-foreground">Change in Supply:</strong> An increase in supply (a rightward shift of the supply curve) results in a lower equilibrium price and a higher equilibrium quantity. A decrease in supply (a leftward shift) leads to a higher equilibrium price and a lower equilibrium quantity.</li>
                                 <li><strong className="text-foreground">Simultaneous Changes:</strong> When both curves shift, the effect on price and quantity depends on the direction and magnitude of the shifts. For example, if both demand and supply increase by the same amount, the equilibrium quantity will increase, but the price may remain unchanged.</li>
                             </ul>
-
-                            <div className="my-6">
-                                <Image src="https://picsum.photos/800/500" data-ai-hint="equilibrium graph" alt="Market equilibrium graph showing intersection of supply and demand curves, with equilibrium at Price=20 and Quantity=6,000. A surplus is shown at Price=30 and a shortage at Price=10." width={800} height={500} className="w-full h-auto rounded-lg border" />
-                                <p className="text-sm text-center mt-2 text-muted-foreground">Figure: Effects of Shifts in Supply and Demand</p>
-                            </div>
                         </div>
                     </div>
                 </div>
