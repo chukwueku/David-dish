@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { ArrowRight, BookOpen, Gamepad2, Trophy, User } from "lucide-react";
+import { ArrowRight, BookOpen, Gamepad2, Lightbulb, Trophy, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const features = [
@@ -12,11 +12,18 @@ const features = [
     href: "/dashboard" // Will link to modules page, but for now dashboard
   },
   {
+    title: "AI Tutor",
+    slug: "tutor",
+    description: "Use EcoLearn Pro's AI to explain concepts, solve problems, and more.",
+    icon: Lightbulb,
+    href: "/tutor"
+  },
+  {
     title: "Study Tools",
     slug: "tools",
     description: "Flashcards, formulas, and quick references",
     icon: BookOpen,
-    href: "/tutor"
+    href: "/dictionary"
   },
   {
     title: "Leaderboard",
