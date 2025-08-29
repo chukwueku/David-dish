@@ -14,74 +14,99 @@ export async function generateStaticParams() {
 
 const MicroeconomicsContent = () => (
     <div className="prose prose-lg max-w-none dark:prose-invert">
-        <h2 className="text-2xl font-bold mt-8 mb-4 border-b pb-2">Contents</h2>
-
-        <h3 className="text-xl font-semibold mt-6 mb-3">Unit 1: Introduction</h3>
-        <Accordion type="single" collapsible className="w-full">
-            <AccordionItem value="lesson-1-1">
-                <AccordionTrigger>Lesson 1: Nature and Methodology of Economics</AccordionTrigger>
-                <AccordionContent className="text-base text-muted-foreground leading-relaxed">
-                    <p className="mb-4">Economics is a social science that studies how people allocate scarce resources to satisfy unlimited wants. This fundamental conflict between limited means and endless desires forces individuals and societies to make choices, which is the core of all economic activity. The definition by Professor L. Robbins captures this essence: "Economics is the science which studies human behavior as a relationship between ends and scarce means which have alternative uses."</p>
-                    <h4 className="font-semibold text-lg mb-2 text-foreground">Methodology</h4>
-                    <p className="mb-4">Economics uses scientific methods, primarily deductive and inductive reasoning, to understand human behavior. Unlike natural sciences, it cannot rely on controlled laboratory experiments, as it deals with people. It formalizes patterns in economic behavior despite its inherent randomness.</p>
-                    <h4 className="font-semibold text-lg mb-2 text-foreground">Positive vs. Normative Economics</h4>
-                    <p className="mb-4"><strong className="text-foreground">Positive analysis</strong> describes "what is" in the economy, focusing on facts and cause-and-effect relationships without value judgments. <strong className="text-foreground">Normative analysis</strong>, conversely, deals with "what should be," incorporating value judgments and policy recommendations.</p>
-                    <h4 className="font-semibold text-lg mb-2 text-foreground">Microeconomics vs. Macroeconomics</h4>
-                    <p><strong className="text-foreground">Microeconomics</strong> focuses on individual economic agents like consumers and firms, analyzing their decision-making and interactions in specific markets. <strong className="text-foreground">Macroeconomics</strong> looks at the economy as a whole, studying aggregate variables such as GNP, inflation, and unemployment.</p>
+        <Accordion type="single" collapsible className="w-full" defaultValue="unit-1">
+            <AccordionItem value="unit-1">
+                <AccordionTrigger className="text-xl font-semibold mt-6 mb-3">Unit 1: Introduction</AccordionTrigger>
+                <AccordionContent>
+                    <Accordion type="single" collapsible className="w-full">
+                        <AccordionItem value="lesson-1-1">
+                            <AccordionTrigger>Lesson 1: Nature and Methodology of Economics</AccordionTrigger>
+                            <AccordionContent className="text-base text-muted-foreground leading-relaxed">
+                                <p className="mb-4">Economics is a social science that studies how people allocate scarce resources to satisfy unlimited wants. This fundamental conflict between limited means and endless desires forces individuals and societies to make choices, which is the core of all economic activity. The definition by Professor L. Robbins captures this essence: "Economics is the science which studies human behavior as a relationship between ends and scarce means which have alternative uses."</p>
+                                <h4 className="font-semibold text-lg mb-2 text-foreground">Methodology</h4>
+                                <p className="mb-4">Economics uses scientific methods, primarily deductive and inductive reasoning, to understand human behavior. Unlike natural sciences, it cannot rely on controlled laboratory experiments, as it deals with people. It formalizes patterns in economic behavior despite its inherent randomness.</p>
+                                <h4 className="font-semibold text-lg mb-2 text-foreground">Positive vs. Normative Economics</h4>
+                                <p className="mb-4"><strong className="text-foreground">Positive analysis</strong> describes "what is" in the economy, focusing on facts and cause-and-effect relationships without value judgments. <strong className="text-foreground">Normative analysis</strong>, conversely, deals with "what should be," incorporating value judgments and policy recommendations.</p>
+                                <h4 className="font-semibold text-lg mb-2 text-foreground">Microeconomics vs. Macroeconomics</h4>
+                                <p><strong className="text-foreground">Microeconomics</strong> focuses on individual economic agents like consumers and firms, analyzing their decision-making and interactions in specific markets. <strong className="text-foreground">Macroeconomics</strong> looks at the economy as a whole, studying aggregate variables such as GNP, inflation, and unemployment.</p>
+                            </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="lesson-1-2">
+                            <AccordionTrigger>Lesson 2: The Basic Problems of an Economy</AccordionTrigger>
+                            <AccordionContent className="text-base text-muted-foreground leading-relaxed">
+                                Content for this lesson will be available soon.
+                            </AccordionContent>
+                        </AccordionItem>
+                    </Accordion>
                 </AccordionContent>
             </AccordionItem>
-            <AccordionItem value="lesson-1-2">
-                <AccordionTrigger>Lesson 2: The Basic Problems of an Economy</AccordionTrigger>
-                 <AccordionContent className="text-base text-muted-foreground leading-relaxed">
-                    Content for this lesson will be available soon.
+            <AccordionItem value="unit-2">
+                <AccordionTrigger className="text-xl font-semibold mt-6 mb-3">Unit 2: Demand and Supply</AccordionTrigger>
+                <AccordionContent>
+                    <ul className="list-disc pl-6 mb-4 space-y-1 text-base text-muted-foreground">
+                        <li>Lesson 1: Theory of Demand</li>
+                        <li>Lesson 2: Theory of Supply</li>
+                        <li>Lesson 3: Price Determination: Equilibrium of Demand and Supply</li>
+                    </ul>
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="unit-3">
+                <AccordionTrigger className="text-xl font-semibold mt-6 mb-3">Unit 3: Elasticity of Demand</AccordionTrigger>
+                <AccordionContent>
+                     <ul className="list-disc pl-6 mb-4 space-y-1 text-base text-muted-foreground">
+                        <li>Lesson 1: Elasticity of Demand</li>
+                    </ul>
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="unit-4">
+                <AccordionTrigger className="text-xl font-semibold mt-6 mb-3">Unit 4: Consumer Behavior</AccordionTrigger>
+                <AccordionContent>
+                    <ul className="list-disc pl-6 mb-4 space-y-1 text-base text-muted-foreground">
+                        <li>Lesson 1: Introduction</li>
+                        <li>Lesson 2: The Cardinal Utility Approach</li>
+                        <li>Lesson 3: Ordinal Utility Theory Indifference curves</li>
+                    </ul>
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="unit-5">
+                <AccordionTrigger className="text-xl font-semibold mt-6 mb-3">Unit 5: Production, Cost and Supply</AccordionTrigger>
+                <AccordionContent>
+                    <ul className="list-disc pl-6 mb-4 space-y-1 text-base text-muted-foreground">
+                        <li>Lesson 1: Concepts Related to Production</li>
+                        <li>Lesson 2: Short-run and Long-run Cost Curves</li>
+                        <li>Lesson 3: Laws of Returns</li>
+                    </ul>
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="unit-6">
+                <AccordionTrigger className="text-xl font-semibold mt-6 mb-3">Unit 6: Perfect Competition</AccordionTrigger>
+                <AccordionContent>
+                    <ul className="list-disc pl-6 mb-4 space-y-1 text-base text-muted-foreground">
+                        <li>Lesson 1: Characteristics of Perfect Competition, AR & MR Curves in Perfect Competition</li>
+                        <li>Lesson 2: Equilibrium of a Competitive Firm</li>
+                    </ul>
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="unit-7">
+                <AccordionTrigger className="text-xl font-semibold mt-6 mb-3">Unit 7: Monopoly</AccordionTrigger>
+                <AccordionContent>
+                    <ul className="list-disc pl-6 mb-4 space-y-1 text-base text-muted-foreground">
+                        <li>Lesson 1: Nature of Monopoly Market and AR and MR Curves in Monopoly Market</li>
+                        <li>Lesson 2: Price and Output Determination under Monopoly: Equilibrium of Monopolist</li>
+                        <li>Lesson 3: Monopoly Power, Regulating the Monopoly and the Comparison between Competitive and Monopoly Markets</li>
+                    </ul>
+                </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="unit-8">
+                <AccordionTrigger className="text-xl font-semibold mt-6 mb-3">Unit 8: Monopolistic Competition and Oligopoly</AccordionTrigger>
+                <AccordionContent>
+                    <ul className="list-disc pl-6 mb-4 space-y-1 text-base text-muted-foreground">
+                        <li>Lesson 1: Monopolistic Competition</li>
+                        <li>Lesson 2: Oligopoly</li>
+                    </ul>
                 </AccordionContent>
             </AccordionItem>
         </Accordion>
-
-        <h3 className="text-xl font-semibold mt-6 mb-3">Unit 2: Demand and Supply</h3>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-            <li>Lesson 1: Theory of Demand</li>
-            <li>Lesson 2: Theory of Supply</li>
-            <li>Lesson 3: Price Determination: Equilibrium of Demand and Supply</li>
-        </ul>
-
-        <h3 className="text-xl font-semibold mt-6 mb-3">Unit 3: Elasticity of Demand</h3>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-            <li>Lesson 1: Elasticity of Demand</li>
-        </ul>
-        
-        <h3 className="text-xl font-semibold mt-6 mb-3">Unit-4: Consumer Behavior</h3>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-            <li>Lesson 1: Introduction</li>
-            <li>Lesson 2: The Cardinal Utility Approach</li>
-            <li>Lesson 3: Ordinal Utility Theory Indifference curves</li>
-        </ul>
-
-        <h3 className="text-xl font-semibold mt-6 mb-3">Unit-5: Production, Cost and Supply</h3>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-            <li>Lesson 1: Concepts Related to Production</li>
-            <li>Lesson 2: Short-run and Long-run Cost Curves</li>
-            <li>Lesson 3: Laws of Returns</li>
-        </ul>
-        
-        <h3 className="text-xl font-semibold mt-6 mb-3">Unit 6: Perfect Competition</h3>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-            <li>Lesson 1: Characteristics of Perfect Competition, AR & MR Curves in Perfect Competition</li>
-            <li>Lesson 2: Equilibrium of a Competitive Firm</li>
-        </ul>
-
-        <h3 className="text-xl font-semibold mt-6 mb-3">Unit 7: Monopoly</h3>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-            <li>Lesson 1: Nature of Monopoly Market and AR and MR Curves in Monopoly Market</li>
-            <li>Lesson 2: Price and Output Determination under Monopoly: Equilibrium of Monopolist</li>
-            <li>Lesson 3: Monopoly Power, Regulating the Monopoly and the Comparison between Competitive and Monopoly Markets</li>
-        </ul>
-
-        <h3 className="text-xl font-semibold mt-6 mb-3">Unit 8 Monopolistic Competition and Oligopoly</h3>
-        <ul className="list-disc pl-6 mb-4 space-y-1">
-            <li>Lesson 1: Monopolistic Competition</li>
-            <li>Lesson 2: Oligopoly</li>
-        </ul>
     </div>
 );
 
@@ -149,6 +174,7 @@ export default function ModulePage({ params }: { params: { slug: string } }) {
                     </div>
                 </CardHeader>
                 <CardContent>
+                    <h2 className="text-2xl font-bold mb-4 border-b pb-2">Contents</h2>
                     {module.slug === 'microeconomics' ? (
                         <MicroeconomicsContent />
                     ) : (
