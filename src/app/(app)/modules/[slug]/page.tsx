@@ -76,8 +76,8 @@ const MicroeconomicsContent = () => (
                                     </ul>
                                 </li>
                             </ul>
-                            <h5 className="font-semibold text-md mb-2 text-foreground">Portraying the Demand Relationship</h5>
-                            <p className="mb-4">The relationship between price and quantity demanded can be shown using a <strong className="text-foreground">demand schedule</strong> (a table) or a <strong className="text-foreground">demand curve</strong> (a graph). The demand curve slopes downward, visually representing the Law of Demand. A key distinction is made between a <strong className="text-foreground">change in quantity demanded</strong>, which is a movement along the curve caused by a change in the good's own price, and a <strong className="text-foreground">change in demand</strong>, which is a shift of the entire curve caused by changes in other factors like income, tastes, or the prices of related goods.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Representing the Demand Relationship</h5>
+                            <p className="mb-4">The relationship between price and quantity demanded can be shown using a <strong className="text-foreground">demand schedule</strong> (a table) or a <strong className="text-foreground">demand curve</strong> (a graph). The demand curve slopes downward, visually representing the Law of Demand. It's crucial to distinguish between a <strong className="text-foreground">change in quantity demanded</strong> (a movement along the curve due to a price change) and a <strong className="text-foreground">change in demand</strong> (a shift of the entire curve due to other factors). A demand curve is also known as a willingness-and-ability-to-pay curve.</p>
                             <h5 className="font-semibold text-md mb-2 text-foreground">Exceptions to the Law of Demand</h5>
                             <p className="mb-4">In some rare cases, the Law of Demand does not apply:</p>
                             <ul className="list-disc pl-5 mb-4 space-y-2">
@@ -86,7 +86,7 @@ const MicroeconomicsContent = () => (
                                 <li><strong className="text-foreground">Future Price Expectations:</strong> If consumers expect a price to rise significantly in the future, they may buy more of the good now, even if its price is currently increasing.</li>
                             </ul>
                             <h5 className="font-semibold text-md mb-2 text-foreground">Individual vs. Market Demand</h5>
-                            <p>The <strong className="text-foreground">market demand</strong> is the horizontal summation of all individual consumer demands. To derive the market demand curve, you add the quantities demanded by every individual at each price level. Therefore, the market demand is influenced by the same factors as individual demand, with the addition of the total number of consumers in the market.</p>
+                            <p>The <strong className="text-foreground">market demand</strong> is the horizontal summation of all individual consumer demands. To derive the market demand curve, you add the quantities demanded by every individual at each price level. Therefore, the market demand is influenced by the same factors as individual demand, with the addition of the total number of consumers in the market. Changes in market demand, caused by factors other than the good's own price, will shift the entire market demand curve.</p>
                         </div>
                     </div>
                     <div>
@@ -104,6 +104,7 @@ const MicroeconomicsContent = () => (
                                     </ul>
                                 </li>
                                 <li><strong className="text-foreground">Prices of Factors of Production:</strong> An increase in the cost of inputs like labor, raw materials, or capital will increase the cost of production, leading to a decrease in supply.</li>
+                                 <li><strong className="text-foreground">The Goals of the Firm:</strong> While profit maximization is the primary goal, firms might also consider risk, size, or social image, which can influence their supply decisions.</li>
                                 <li><strong className="text-foreground">The State of Technology:</strong> Technological advancements that lower production costs or improve efficiency will increase supply.</li>
                                 <li><strong className="text-foreground">Expected Future Prices:</strong> If producers expect the price of their product to rise in the future, they may reduce the current supply to sell more later at the higher price.</li>
                                 <li><strong className="text-foreground">Number of Suppliers:</strong> An increase in the number of firms in the market leads to a greater market supply.</li>
@@ -112,15 +113,9 @@ const MicroeconomicsContent = () => (
                             <h5 className="font-semibold text-md mb-2 text-foreground">The Law of Supply</h5>
                             <p className="mb-4">The <strong className="text-foreground">Law of Supply</strong> states that, other things being equal, there is a direct relationship between the price of a good and the quantity supplied. As the price rises, the quantity supplied increases, and as the price falls, the quantity supplied decreases. This occurs because producers are willing to incur higher opportunity costs to produce more of a good only if they are compensated with a higher price.</p>
                             <h5 className="font-semibold text-md mb-2 text-foreground">Representing the Supply Relationship</h5>
-                            <p className="mb-4">The relationship between price and quantity supplied is depicted using a <strong className="text-foreground">supply schedule</strong> (a table) and a <strong className="text-foreground">supply curve</strong> (a graph). The supply curve is typically upward-sloping, illustrating the Law of Supply.</p>
-                            <h5 className="font-semibold text-md mb-2 text-foreground">Change in Quantity Supplied vs. Change in Supply</h5>
-                            <p className="mb-4">It is crucial to distinguish between a <strong className="text-foreground">change in quantity supplied</strong> and a <strong className="text-foreground">change in supply</strong>:</p>
-                             <ul className="list-disc pl-5 mb-4 space-y-2">
-                                <li>A <strong className="text-foreground">change in quantity supplied</strong> is a movement along a single supply curve caused by a change in the commodity's own price.</li>
-                                <li>A <strong className="text-foreground">change in supply</strong> is a shift of the entire supply curve (either leftward or rightward) caused by a change in any of the other determinants of supply, such as technology, input prices, or taxes.</li>
-                            </ul>
-                            <h5 className="font-semibold text-md mb-2 text-foreground">Market Supply</h5>
-                            <p>The <strong className="text-foreground">market supply</strong> is the horizontal summation of the quantities supplied by all individual producers in the market at each price. The determinants of market supply are the same as those for individual supply, with the number of suppliers being a key factor.</p>
+                             <p className="mb-4">The relationship between price and quantity supplied is depicted using a <strong className="text-foreground">supply schedule</strong> (a table) and a <strong className="text-foreground">supply curve</strong> (a graph). The supply curve is typically upward-sloping. It's vital to differentiate between a <strong className="text-foreground">change in quantity supplied</strong> (a movement along the curve from a price change) and a <strong className="text-foreground">change in supply</strong> (a shift of the entire curve from other factors).</p>
+                             <h5 className="font-semibold text-md mb-2 text-foreground">Market Supply</h5>
+                            <p>The <strong className="text-foreground">market supply</strong> is the horizontal summation of the quantities supplied by all individual producers in the market at each price. Its determinants are the same as for individual supply, but also include the total number of suppliers. Changes in these determinants can shift the entire market supply curve.</p>
                         </div>
                     </div>
                      <div>
@@ -129,7 +124,7 @@ const MicroeconomicsContent = () => (
                             <p className="mb-4">In a free market, price acts as a regulator, coordinating the decisions of buyers and sellers. While consumers and producers have desired quantities they wish to buy or sell at various prices, these desires don't always align. <strong className="text-foreground">Equilibrium</strong> is the point where these opposing forces balance. The <strong className="text-foreground">equilibrium price</strong> is the unique price where the quantity demanded by consumers equals the quantity supplied by producers. This is also called the market-clearing price because there is no leftover surplus or unmet shortage.</p>
                             
                             <div className="my-6">
-                                <Image src="https://picsum.photos/800/500" data-ai-hint="equilibrium graph" alt="Market equilibrium graph showing intersection of supply and demand curves" width={800} height={500} className="w-full h-auto rounded-lg border" />
+                                <Image src="https://picsum.photos/800/500" data-ai-hint="equilibrium graph" alt="Market equilibrium graph showing intersection of supply and demand curves, with equilibrium at Price=20 and Quantity=6. A surplus is shown at Price=30 and a shortage at Price=10." width={800} height={500} className="w-full h-auto rounded-lg border" />
                                 <p className="text-sm text-center mt-2 text-muted-foreground">Figure: Market Equilibrium</p>
                             </div>
 
