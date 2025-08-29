@@ -32,3 +32,66 @@ export const DICTIONARY_TERMS = [
   { term: "Opportunity Cost", definition: "The loss of potential gain from other alternatives when one alternative is chosen." },
   { term: "Law of Supply and Demand", definition: "A theory that explains the interaction between the sellers of a resource and the buyers for that resource. The theory defines what effect the relationship between the availability of a particular product and the desire (or demand) for that product has on its price." },
 ];
+
+export const MICROECONOMICS_QUESTIONS = [
+    {
+        unit: "Unit 1: Introduction to Economics",
+        question: "What is the fundamental economic problem that all societies face?",
+        options: ["Unlimited resources and limited wants", "Scarcity of resources and unlimited wants", "Technological advancement", "Distribution of income"],
+        correctAnswer: "Scarcity of resources and unlimited wants"
+    },
+    {
+        unit: "Unit 1: Introduction to Economics",
+        question: "The opportunity cost of a decision is defined as the value of the:",
+        options: ["Chosen alternative", "Best foregone alternative", "Sum of all alternatives", "Price of the chosen good"],
+        correctAnswer: "Best foregone alternative"
+    },
+    {
+        unit: "Unit 1: Introduction to Economics",
+        question: "A Production Possibility Curve (PPC) that is bowed outwards from the origin illustrates:",
+        options: ["Constant opportunity cost", "Decreasing opportunity cost", "Increasing opportunity cost", "Zero opportunity cost"],
+        correctAnswer: "Increasing opportunity cost"
+    },
+    {
+        unit: "Unit 2: Demand and Supply",
+        question: "According to the Law of Demand, what is the relationship between the price of a good and the quantity demanded?",
+        options: ["Direct relationship", "Inverse relationship", "No relationship", "Logarithmic relationship"],
+        correctAnswer: "Inverse relationship"
+    },
+    {
+        unit: "Unit 2: Demand and Supply",
+        question: "If the price of coffee (a substitute for tea) increases, what will happen to the demand for tea?",
+        options: ["Demand for tea will decrease", "Demand for tea will increase", "Demand for tea will remain unchanged", "Supply of tea will increase"],
+        correctAnswer: "Demand for tea will increase"
+    },
+    {
+        unit: "Unit 2: Demand and Supply",
+        question: "A movement along the supply curve is caused by a change in:",
+        options: ["Technology", "The price of the good itself", "The price of inputs", "The number of suppliers"],
+        correctAnswer: "The price of the good itself"
+    },
+    {
+        unit: "Unit 2: Demand and Supply",
+        question: "Market equilibrium occurs when:",
+        options: ["Quantity supplied is greater than quantity demanded", "Quantity demanded is greater than quantity supplied", "Quantity demanded equals quantity supplied", "The price is at its lowest possible point"],
+        correctAnswer: "Quantity demanded equals quantity supplied"
+    },
+    {
+        unit: "Unit 2: Demand and Supply",
+        question: "If the market price is above the equilibrium price, what will occur?",
+        options: ["A shortage (excess demand)", "A surplus (excess supply)", "An increase in demand", "A decrease in supply"],
+        correctAnswer: "A surplus (excess supply)"
+    },
+    {
+        unit: "Unit 1: Introduction to Economics",
+        question: "Which of the following is considered a 'how to produce' question?",
+        options: ["Choosing between producing more cars or more computers", "Deciding between using more machinery or more workers", "Determining who gets the produced goods", "Setting the price of a product"],
+        correctAnswer: "Deciding between using more machinery or more workers"
+    },
+    {
+        unit: "Unit 2: Demand and Supply",
+        question: "Which of the following would cause the entire demand curve for a normal good to shift to the right?",
+        options: ["A decrease in the price of the good", "An increase in consumer income", "An increase in the price of a complementary good", "A decrease in the population"],
+        correctAnswer: "An increase in consumer income"
+    }
+];

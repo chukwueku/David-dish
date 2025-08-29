@@ -1,12 +1,16 @@
 import { notFound } from "next/navigation";
 import { STUDY_MODULES } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Gamepad2 } from "lucide-react";
 import Link from "next/link";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
+import { redirect } from 'next/navigation';
 
 export default function GameSubjectPage({ params }: { params: { slug: string } }) {
+    if (params.slug === 'microeconomics') {
+        redirect('/game/microeconomics');
+    }
+    
     const module = STUDY_MODULES.find((m) => m.slug === params.slug);
 
     if (!module) {
