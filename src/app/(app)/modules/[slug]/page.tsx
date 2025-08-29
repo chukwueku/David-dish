@@ -1,4 +1,5 @@
 
+
 import { STUDY_MODULES } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -27,14 +28,26 @@ const MicroeconomicsContent = () => (
                     </div>
                     <div>
                         <h4 className="font-semibold text-lg text-foreground">Lesson 2: The Basic Problems of an Economy</h4>
-                        <div className="text-base text-muted-foreground leading-relaxed">
-                            <p className="mb-4">Due to the fundamental issue of scarcity—unlimited wants clashing with limited resources—every economy must answer three basic questions:</p>
-                            <ol className="list-decimal pl-6 space-y-2">
-                                <li><strong>What to produce?</strong> This addresses the allocation of resources. Societies must decide which goods and services to produce and in what quantities. This choice involves opportunity costs, which can be illustrated by the Production Possibility Curve (PPC), showing the trade-offs between producing different combinations of goods.</li>
-                                <li><strong>How to produce?</strong> This concerns the method of production. Goods and services can be produced using different combinations of inputs, such as labor-intensive methods (more labor, less capital) or capital-intensive methods (more capital, less labor). The choice depends on technology and the relative prices of inputs.</li>
-                                <li><strong>For whom to produce?</strong> This is the problem of distribution. Once goods are produced, a society must decide how they are distributed among its members. This is often determined by the distribution of income and wealth in the society.</li>
-                            </ol>
-                            <p className="mt-4">Different economic systems offer different solutions to these problems. In a <strong className="text-foreground">capitalist economy</strong>, the market mechanism and price signals provide the answers. In a <strong className="text-foreground">socialist economy</strong>, a central authority makes these decisions. Most countries today operate as <strong className="text-foreground">mixed economies</strong>, combining elements of both systems.</p>
+                         <div className="text-base text-muted-foreground leading-relaxed">
+                            <p className="mb-4">Due to the fundamental issue of scarcity—unlimited wants clashing with limited resources—every economy must answer three basic questions. Different economic systems (capitalist, socialist, mixed) provide different mechanisms to answer them.</p>
+                            
+                            <h5 className="font-semibold text-md mb-2 text-foreground">1. What to Produce?</h5>
+                            <p className="mb-4">This addresses the allocation of resources. Societies must decide which goods and services to produce and in what quantities. This choice involves trade-offs and can be visualized using a Production Possibility Curve (PPC), which shows the maximum combination of two goods that can be produced with available resources. Every point on the curve represents an efficient production level, and the curve's bowed-out shape illustrates the concept of increasing opportunity cost.</p>
+                            <div className="my-6 flex justify-center">
+                                <Image src="https://picsum.photos/600/400" data-ai-hint="production possibility curve" alt="Production Possibility Curve" width={600} height={400} className="rounded-lg border shadow-sm" />
+                            </div>
+
+                            <h5 className="font-semibold text-md mb-2 text-foreground">2. How to Produce?</h5>
+                            <p className="mb-4">This concerns the method of production. Goods can be produced using different combinations of inputs, such as labor-intensive methods (more labor, less capital) or capital-intensive methods (more capital, less labor). The choice depends on the available technology and the relative prices of inputs. This decision is often illustrated with an isoquant, a curve showing all combinations of inputs that yield the same level of output.</p>
+                            <div className="my-6 flex justify-center">
+                                <Image src="https://picsum.photos/600/400" data-ai-hint="isoquant curve graph" alt="Isoquant Curve" width={600} height={400} className="rounded-lg border shadow-sm" />
+                            </div>
+                            
+                            <h5 className="font-semibold text-md mb-2 text-foreground">3. For Whom to Produce?</h5>
+                            <p className="mb-4">This is the problem of distribution. Once goods are produced, a society must decide how they are distributed among its members. This is largely determined by the distribution of income and wealth. In market economies, this depends on the payments received for the resources (labor, capital, land) that individuals supply.</p>
+                            <div className="my-6 flex justify-center">
+                                <Image src="https://picsum.photos/600/400" data-ai-hint="income distribution chart" alt="Income Distribution" width={600} height={400} className="rounded-lg border shadow-sm" />
+                            </div>
                         </div>
                     </div>
                 </div>
