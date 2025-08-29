@@ -7,19 +7,20 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { getExplanation, getSolution, getReadings } from './actions';
+import { getExplanation, getSolution, getReadings, getAdvancedSolution } from './actions';
 import { Loader2, Volume2 } from 'lucide-react';
 import { ExplainEconomicConceptOutput } from '@/ai/flows/explain-economic-concept';
-import { SolveEconomicsProblemOutput } from '@/ai/flows/solve-economics-problem';
+import { SolveEconomicsProblemOutput, AdvancedSolveEconomicsProblemOutput } from '@/ai/flows/solve-economics-problem';
 import { SuggestFurtherReadingsOutput } from '@/ai/flows/suggest-further-readings';
 
-type TutorMode = 'explain' | 'solve' | 'suggest';
+type TutorMode = 'explain' | 'solve' | 'suggest' | 'advanced-solve';
 
 export default function TutorPage() {
     const [mode, setMode] = useState<TutorMode>('explain');
     const [input, setInput] = useState('');
+    const [context, setContext] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const [result, setResult] = useState<ExplainEconomicConceptOutput | SolveEconomicsProblemOutput | SuggestFurtherReadingsOutput | null>(null);
+    const [result, setResult] = useState<ExplainEconomicConceptOutput | SolveEconomicsProblemOutput | SuggestFurtherReadingsOutput | AdvancedSolveEconomicsProblemOutput | null>(null);
     const { toast } = useToast();
     const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
@@ -39,6 +40,8 @@ export default function TutorPage() {
                 response = await getExplanation({ concept: input });
             } else if (mode === 'solve') {
                 response = await getSolution({ problem: input });
+            } else if (mode === 'advanced-solve') {
+                response = await getAdvancedSolution({ problem: input, context: context });
             } else {
                 response = await getReadings({ topic: input });
             }
@@ -101,6 +104,32 @@ export default function TutorPage() {
                 </div>
             );
         }
+        if (mode === 'advanced-solve') {
+            const data = result as AdvancedSolveEconomicsProblemOutput;
+            return (
+                <div className="space-y-4">
+                    <div>
+                        <h3 className="text-xl font-semibold mb-2">Advanced Solution</h3>
+                         {data.model && (
+                            <div className="mb-4">
+                                <h4 className="font-semibold">Model:</h4>
+                                <p className="whitespace-pre-wrap leading-relaxed">{data.model}</p>
+                            </div>
+                        )}
+                        {data.assumptions && (
+                            <div className="mb-4">
+                                <h4 className="font-semibold">Assumptions:</h4>
+                                <p className="whitespace-pre-wrap leading-relaxed">{data.assumptions}</p>
+                            </div>
+                        )}
+                        <div>
+                            <h4 className="font-semibold">Step-by-step Solution:</h4>
+                            <p className="whitespace-pre-wrap leading-relaxed">{data.solution}</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
         if (mode === 'suggest') {
             const data = result as SuggestFurtherReadingsOutput;
             return (
@@ -116,8 +145,16 @@ export default function TutorPage() {
     const placeholders = {
         explain: "e.g., 'Law of Supply and Demand'",
         solve: "e.g., 'Calculate the price elasticity of demand if...' or provide an equation.",
-        suggest: "e.g., 'Behavioral Economics'"
+        suggest: "e.g., 'Behavioral Economics'",
+        'advanced-solve': "e.g., 'Using the provided dataset, run a regression to determine the effect of interest rates on GDP...'",
     };
+
+    const handleModeChange = (value: string) => {
+        setMode(value as TutorMode);
+        setInput('');
+        setContext('');
+        setResult(null);
+    }
 
     return (
         <div className="grid md:grid-cols-2 gap-8 items-start">
@@ -128,10 +165,11 @@ export default function TutorPage() {
                 </CardHeader>
                 <CardContent>
                     <form onSubmit={handleSubmit}>
-                        <Tabs value={mode} onValueChange={(value) => setMode(value as TutorMode)} className="w-full">
-                            <TabsList className="grid w-full grid-cols-3">
+                        <Tabs value={mode} onValueChange={handleModeChange} className="w-full">
+                            <TabsList className="grid w-full grid-cols-4">
                                 <TabsTrigger value="explain">Explain</TabsTrigger>
                                 <TabsTrigger value="solve">Solve</TabsTrigger>
+                                <TabsTrigger value="advanced-solve">Advanced</TabsTrigger>
                                 <TabsTrigger value="suggest">Suggest</TabsTrigger>
                             </TabsList>
                         </Tabs>
@@ -142,9 +180,21 @@ export default function TutorPage() {
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 placeholder={placeholders[mode]}
-                                rows={5}
+                                rows={mode === 'advanced-solve' ? 8 : 5}
                                 required
                             />
+                            {mode === 'advanced-solve' && (
+                                <>
+                                    <Label htmlFor="tutor-context">Additional Context (Optional)</Label>
+                                     <Textarea
+                                        id="tutor-context"
+                                        value={context}
+                                        onChange={(e) => setContext(e.target.value)}
+                                        placeholder="e.g., Provide data sets, variable definitions, or specific conditions."
+                                        rows={4}
+                                    />
+                                </>
+                            )}
                         </div>
                         <Button type="submit" disabled={isLoading} className="mt-4 w-full">
                             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

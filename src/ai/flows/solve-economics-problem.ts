@@ -47,3 +47,53 @@ const solveEconomicsProblemFlow = ai.defineFlow(
     return output!;
   }
 );
+
+// New Advanced Flow
+const AdvancedSolveEconomicsProblemInputSchema = z.object({
+  problem: z.string().describe('The advanced economics, econometrics, or statistics problem to be solved.'),
+  context: z.string().optional().describe('Any additional context, data, or variables for the problem.'),
+});
+export type AdvancedSolveEconomicsProblemInput = z.infer<typeof AdvancedSolveEconomicsProblemInputSchema>;
+
+const AdvancedSolveEconomicsProblemOutputSchema = z.object({
+  solution: z.string().describe('A detailed, step-by-step solution, including formulas, calculations, and explanations.'),
+  model: z.string().optional().describe('The econometric model used, if applicable.'),
+  assumptions: z.string().optional().describe('Any assumptions made to solve the problem.'),
+});
+export type AdvancedSolveEconomicsProblemOutput = z.infer<typeof AdvancedSolveEconomicsProblemOutputSchema>;
+
+export async function solveAdvancedEconomicsProblem(input: AdvancedSolveEconomicsProblemInput): Promise<AdvancedSolveEconomicsProblemOutput> {
+  return solveAdvancedEconomicsProblemFlow(input);
+}
+
+const advancedPrompt = ai.definePrompt({
+  name: 'solveAdvancedEconomicsProblemPrompt',
+  input: {schema: AdvancedSolveEconomicsProblemInputSchema},
+  output: {schema: AdvancedSolveEconomicsProblemOutputSchema},
+  prompt: `You are an expert in economics, statistics, and econometrics. Your task is to solve a complex problem, providing a detailed, step-by-step explanation suitable for an advanced student or researcher.
+
+Problem: {{{problem}}}
+
+{{#if context}}
+Additional Context/Data:
+{{{context}}}
+{{/if}}
+
+Please provide the following in your response:
+1.  **Model (if applicable):** Clearly state the economic or econometric model you are using.
+2.  **Assumptions:** List any assumptions you are making to solve the problem.
+3.  **Step-by-Step Solution:** Break down the solution into clear, logical steps. Include all relevant formulas, calculations, and interpretations of the results. Your final output for the solution should be a single string.
+`,
+});
+
+const solveAdvancedEconomicsProblemFlow = ai.defineFlow(
+  {
+    name: 'solveAdvancedEconomicsProblemFlow',
+    inputSchema: AdvancedSolveEconomicsProblemInputSchema,
+    outputSchema: AdvancedSolveEconomicsProblemOutputSchema,
+  },
+  async input => {
+    const {output} = await advancedPrompt(input);
+    return output!;
+  }
+);
