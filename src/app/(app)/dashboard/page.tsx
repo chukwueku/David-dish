@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { ArrowRight, BookOpen, Gamepad2, Lightbulb, Trophy, User } from "lucide-react";
+import { ArrowRight, BookOpen, Gamepad2, Lightbulb, Trophy, User, BookCopy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const features = [
@@ -19,10 +19,17 @@ const features = [
     href: "/tutor"
   },
   {
+    title: "Study Guide",
+    slug: "study-guide",
+    description: "Select a subject to start your personalized study session.",
+    icon: BookOpen,
+    href: "/modules/microeconomics"
+  },
+  {
     title: "Study Tools",
     slug: "tools",
-    description: "Flashcards, formulas, quick references and study modules",
-    icon: BookOpen,
+    description: "Flashcards, formulas, and other resources to supplement your learning.",
+    icon: BookCopy,
     href: "/dictionary"
   },
   {
