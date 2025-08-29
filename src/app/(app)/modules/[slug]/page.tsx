@@ -29,14 +29,11 @@ const MicroeconomicsContent = () => (
                     <div>
                         <h4 className="font-semibold text-lg text-foreground">Lesson 2: The Basic Problems of an Economy</h4>
                          <div className="text-base text-muted-foreground leading-relaxed">
-                             <p className="mb-4">Every economy must confront fundamental challenges that arise from the core issue of scarcity—unlimited human wants versus limited resources. This tension forces societies to make critical choices, which can be broken down into three key questions: What to produce? How to produce it? And for whom to produce it? Different economic systems, such as capitalism, socialism, or mixed economies, provide different frameworks for answering these questions.</p>
-                            
+                            <p className="mb-4">Every economy must confront fundamental challenges that arise from the core issue of scarcity—unlimited human wants versus limited resources. This tension forces societies to make critical choices, which can be broken down into three key questions: What to produce? How to produce it? And for whom to produce it? Different economic systems, such as capitalism, socialism, or mixed economies, provide different frameworks for answering these questions.</p>
                             <h5 className="font-semibold text-md mb-2 text-foreground">1. What to Produce? (Allocation of Resources)</h5>
                             <p className="mb-4">Societies must decide which goods and services to create with their finite resources. This decision involves trade-offs, as producing more of one good means producing less of another. The <strong className="text-foreground">Production Possibility Curve (PPC)</strong> is a graphical tool used to illustrate this concept. It shows the maximum combination of two goods that can be produced with available technology and resources. The curve's downward slope demonstrates the concept of <strong className="text-foreground">opportunity cost</strong>—the value of the next-best alternative that must be given up to produce more of a particular good.</p>
-
                             <h5 className="font-semibold text-md mb-2 text-foreground">2. How to Produce? (Choice of Production Method)</h5>
                             <p className="mb-4">This question deals with selecting the most efficient production techniques. A society must decide whether to use <strong className="text-foreground">labor-intensive methods</strong> (relying more on human workers) or <strong className="text-foreground">capital-intensive methods</strong> (relying more on machinery and technology). This choice is influenced by the availability and relative prices of inputs like labor and capital. An <strong className="text-foreground">isoquant curve</strong> is used to show the different combinations of inputs that can produce the same level of output, helping firms identify the most cost-effective method.</p>
-                            
                             <h5 className="font-semibold text-md mb-2 text-foreground">3. For Whom to Produce? (Distribution of Goods)</h5>
                             <p className="mb-4">Once goods and services are produced, a society must determine how they are distributed among its population. This is fundamentally a question of income and wealth distribution. In a market economy, this is determined by the payments individuals receive for their resources (wages, rent, interest, and profit). In a centrally planned economy, the government typically dictates how output is distributed. This problem addresses issues of equity and fairness within a society.</p>
                         </div>
@@ -52,7 +49,6 @@ const MicroeconomicsContent = () => (
                         <h4 className="font-semibold text-lg text-foreground">Lesson 1: Theory of Demand</h4>
                         <div className="text-base text-muted-foreground leading-relaxed">
                             <p className="mb-4">In economics, <strong className="text-foreground">demand</strong> is more than just a desire for a product; it represents the wants that consumers are both willing and able to satisfy. For demand to be effective, three conditions must be met: a consumer must have a want for the item, be willing to obtain it, and possess the necessary purchasing power to buy it.</p>
-                            
                             <h5 className="font-semibold text-md mb-2 text-foreground">Determinants of Demand</h5>
                             <p className="mb-4">The quantity demanded of a good is influenced by several factors:</p>
                             <ul className="list-disc pl-5 mb-4 space-y-2">
@@ -68,7 +64,6 @@ const MicroeconomicsContent = () => (
                                 <li><strong className="text-foreground">Population:</strong> An increase in population generally leads to a higher demand for goods and services.</li>
                                 <li><strong className="text-foreground">Expectations:</strong> Beliefs about future prices, quality, or availability can influence current demand. For example, if a price drop is expected, current demand may fall.</li>
                             </ul>
-
                             <h5 className="font-semibold text-md mb-2 text-foreground">The Law of Demand</h5>
                             <p className="mb-4">The <strong className="text-foreground">Law of Demand</strong> states that, other things being equal, there is an inverse relationship between the price of a good and the quantity demanded. As the price falls, the quantity demanded rises, and as the price rises, the quantity demanded falls. This principle is based on several factors:</p>
                             <ul className="list-disc pl-5 mb-4 space-y-2">
@@ -81,10 +76,8 @@ const MicroeconomicsContent = () => (
                                     </ul>
                                 </li>
                             </ul>
-                            
                             <h5 className="font-semibold text-md mb-2 text-foreground">Portraying the Demand Relationship</h5>
                             <p className="mb-4">The relationship between price and quantity demanded can be shown using a <strong className="text-foreground">demand schedule</strong> (a table) or a <strong className="text-foreground">demand curve</strong> (a graph). The demand curve slopes downward, visually representing the Law of Demand. A key distinction is made between a <strong className="text-foreground">change in quantity demanded</strong>, which is a movement along the curve caused by a change in the good's own price, and a <strong className="text-foreground">change in demand</strong>, which is a shift of the entire curve caused by changes in other factors like income, tastes, or the prices of related goods.</p>
-
                             <h5 className="font-semibold text-md mb-2 text-foreground">Exceptions to the Law of Demand</h5>
                             <p className="mb-4">In some rare cases, the Law of Demand does not apply:</p>
                             <ul className="list-disc pl-5 mb-4 space-y-2">
@@ -92,7 +85,6 @@ const MicroeconomicsContent = () => (
                                 <li><strong className="text-foreground">Veblen Goods (Prestigious Goods):</strong> These are luxury items where a higher price increases their desirability as a status symbol, leading to higher demand (e.g., rare art, designer clothing).</li>
                                 <li><strong className="text-foreground">Future Price Expectations:</strong> If consumers expect a price to rise significantly in the future, they may buy more of the good now, even if its price is currently increasing.</li>
                             </ul>
-
                             <h5 className="font-semibold text-md mb-2 text-foreground">Individual vs. Market Demand</h5>
                             <p>The <strong className="text-foreground">market demand</strong> is the horizontal summation of all individual consumer demands. To derive the market demand curve, you add the quantities demanded by every individual at each price level. Therefore, the market demand is influenced by the same factors as individual demand, with the addition of the total number of consumers in the market.</p>
                         </div>
@@ -101,7 +93,6 @@ const MicroeconomicsContent = () => (
                         <h4 className="font-semibold text-lg text-foreground">Lesson 2: Theory of Supply</h4>
                         <div className="text-base text-muted-foreground leading-relaxed">
                             <p className="mb-4">In economics, <strong className="text-foreground">supply</strong> refers to the amount of a product that a producer is willing and able to produce and offer for sale at various prices over a specific period. It's important to distinguish desired sales (quantity supplied) from actual sales (quantity exchanged), as they may not always be equal.</p>
-                            
                             <h5 className="font-semibold text-md mb-2 text-foreground">Determinants of Quantity Supplied</h5>
                             <p className="mb-4">The quantity of a good that firms plan to produce and sell is influenced by several key factors:</p>
                             <ul className="list-disc pl-5 mb-4 space-y-2">
@@ -118,22 +109,49 @@ const MicroeconomicsContent = () => (
                                 <li><strong className="text-foreground">Number of Suppliers:</strong> An increase in the number of firms in the market leads to a greater market supply.</li>
                                 <li><strong className="text-foreground">Taxes and Subsidies:</strong> Taxes on production increase costs and reduce supply, while subsidies lower costs and increase supply.</li>
                             </ul>
-
                             <h5 className="font-semibold text-md mb-2 text-foreground">The Law of Supply</h5>
                             <p className="mb-4">The <strong className="text-foreground">Law of Supply</strong> states that, other things being equal, there is a direct relationship between the price of a good and the quantity supplied. As the price rises, the quantity supplied increases, and as the price falls, the quantity supplied decreases. This occurs because producers are willing to incur higher opportunity costs to produce more of a good only if they are compensated with a higher price.</p>
-
                             <h5 className="font-semibold text-md mb-2 text-foreground">Representing the Supply Relationship</h5>
                             <p className="mb-4">The relationship between price and quantity supplied is depicted using a <strong className="text-foreground">supply schedule</strong> (a table) and a <strong className="text-foreground">supply curve</strong> (a graph). The supply curve is typically upward-sloping, illustrating the Law of Supply.</p>
-                            
                             <h5 className="font-semibold text-md mb-2 text-foreground">Change in Quantity Supplied vs. Change in Supply</h5>
                             <p className="mb-4">It is crucial to distinguish between a <strong className="text-foreground">change in quantity supplied</strong> and a <strong className="text-foreground">change in supply</strong>:</p>
                              <ul className="list-disc pl-5 mb-4 space-y-2">
                                 <li>A <strong className="text-foreground">change in quantity supplied</strong> is a movement along a single supply curve caused by a change in the commodity's own price.</li>
                                 <li>A <strong className="text-foreground">change in supply</strong> is a shift of the entire supply curve (either leftward or rightward) caused by a change in any of the other determinants of supply, such as technology, input prices, or taxes.</li>
                             </ul>
-
                             <h5 className="font-semibold text-md mb-2 text-foreground">Market Supply</h5>
                             <p>The <strong className="text-foreground">market supply</strong> is the horizontal summation of the quantities supplied by all individual producers in the market at each price. The determinants of market supply are the same as those for individual supply, with the number of suppliers being a key factor.</p>
+                        </div>
+                    </div>
+                     <div>
+                        <h4 className="font-semibold text-lg text-foreground">Lesson 3: Price Determination: Equilibrium of Demand and Supply</h4>
+                        <div className="text-base text-muted-foreground leading-relaxed">
+                            <p className="mb-4">In a free market, price acts as a regulator, coordinating the decisions of buyers and sellers. While consumers and producers have desired quantities they wish to buy or sell at various prices, these desires don't always align. <strong className="text-foreground">Equilibrium</strong> is the point where these opposing forces balance. The <strong className="text-foreground">equilibrium price</strong> is the unique price where the quantity demanded by consumers equals the quantity supplied by producers. This is also called the market-clearing price because there is no leftover surplus or unmet shortage.</p>
+                            
+                            <div className="my-6">
+                                <Image src="https://picsum.photos/800/500" data-ai-hint="equilibrium graph" alt="Market equilibrium graph showing intersection of supply and demand curves" width={800} height={500} className="w-full h-auto rounded-lg border" />
+                                <p className="text-sm text-center mt-2 text-muted-foreground">Figure: Market Equilibrium</p>
+                            </div>
+
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Disequilibrium: Surplus and Shortage</h5>
+                            <p className="mb-4">When the market price is not at equilibrium, a state of disequilibrium occurs:</p>
+                            <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li><strong className="text-foreground">Excess Supply (Surplus):</strong> If the price is set above the equilibrium price, producers will supply more of the good than consumers are willing to buy. This surplus creates downward pressure on the price as sellers compete to offload their excess inventory. The price will fall until it reaches equilibrium.</li>
+                                <li><strong className="text-foreground">Excess Demand (Shortage):</strong> If the price is below the equilibrium price, consumers will demand more of the good than producers are supplying. This shortage leads to upward pressure on the price, as buyers may be willing to pay more to get the product. The price will rise until it reaches equilibrium.</li>
+                            </ul>
+
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Effects of Changes in Demand and Supply</h5>
+                            <p className="mb-4">The equilibrium point can change if either the demand or supply curve shifts:</p>
+                            <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li><strong className="text-foreground">Change in Demand:</strong> An increase in demand (a rightward shift of the demand curve) leads to a higher equilibrium price and a higher equilibrium quantity. A decrease in demand (a leftward shift) causes a lower equilibrium price and quantity.</li>
+                                <li><strong className="text-foreground">Change in Supply:</strong> An increase in supply (a rightward shift of the supply curve) results in a lower equilibrium price and a higher equilibrium quantity. A decrease in supply (a leftward shift) leads to a higher equilibrium price and a lower equilibrium quantity.</li>
+                                <li><strong className="text-foreground">Simultaneous Changes:</strong> When both curves shift, the effect on price and quantity depends on the direction and magnitude of the shifts. For example, if both demand and supply increase by the same amount, the equilibrium quantity will increase, but the price may remain unchanged.</li>
+                            </ul>
+
+                            <div className="my-6">
+                                <Image src="https://picsum.photos/800/500" data-ai-hint="supply demand shifts" alt="Graph showing shifts in supply and demand curves and the impact on equilibrium" width={800} height={500} className="w-full h-auto rounded-lg border" />
+                                <p className="text-sm text-center mt-2 text-muted-foreground">Figure: Effects of Shifts in Supply and Demand</p>
+                            </div>
                         </div>
                     </div>
                 </div>
