@@ -1,41 +1,47 @@
+
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarInset,
-  SidebarTrigger,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-} from "@/components/ui/sidebar";
-import { STUDY_MODULES, TOOLS_LINKS } from "@/lib/data";
-import { AppLogo } from "@/components/app-logo";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Separator } from "@/components/ui/separator";
-import { LayoutDashboard } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
+import { useRouter, usePathname } from "next/navigation";
+import React from "react";
 import { AppSidebar } from "@/components/app-sidebar";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import { Loader2 } from "lucide-react";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const { user, loading } = useAuth();
+  const router = useRouter();
   const pathname = usePathname();
+
+  React.useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+    }
+  }, [user, loading, router]);
+  
+  if (loading) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null;
+  }
 
   return (
     <>
       <AppSidebar />
-      <SidebarInset>
-        <header className="flex h-14 items-center gap-4 border-b bg-card px-4 sticky top-0 z-30 lg:h-[60px] lg:px-6">
-            <SidebarTrigger className="md:hidden" />
+      <main className="flex-1 overflow-y-auto p-4 lg:p-6 md:ml-[16rem]">
+        <header className="flex h-14 items-center gap-4 border-b bg-card px-4 sticky top-0 z-30 lg:h-[60px] lg:px-6 md:hidden">
+            <SidebarTrigger />
         </header>
-        <main className="flex-1 overflow-y-auto p-4 lg:p-6">
-            {children}
-        </main>
-      </SidebarInset>
+        <div className="py-6">
+          {children}
+        </div>
+      </main>
     </>
   );
 }

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -17,19 +18,15 @@ import {
 import { STUDY_MODULES, TOOLS_LINKS } from "@/lib/data";
 import { AppLogo } from "@/components/app-logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Separator } from "@/components/ui/separator";
 import { LayoutDashboard } from "lucide-react";
 import React from "react";
+import { useUser } from "@/hooks/use-auth";
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const [isMounted, setIsMounted] = React.useState(false);
+  const user = useUser();
 
-  React.useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  if (!isMounted) {
+  if (!user) {
     return null;
   }
 
@@ -80,17 +77,19 @@ export function AppSidebar() {
           </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <Separator className="my-2 bg-sidebar-border" />
-        <div className="flex items-center gap-3 p-2">
-          <Avatar className="h-9 w-9">
-            <AvatarImage src="https://picsum.photos/100" data-ai-hint="person avatar" alt="User Avatar" />
-            <AvatarFallback>U</AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col text-sm">
-              <span className="font-medium text-sidebar-foreground">Alex Doe</span>
-              <span className="text-xs text-sidebar-foreground/70">alex.doe@example.com</span>
-          </div>
-        </div>
+        <SidebarSeparator />
+        <Link href="/profile">
+            <div className="flex items-center gap-3 p-2 hover:bg-sidebar-accent rounded-md cursor-pointer transition-colors">
+              <Avatar className="h-9 w-9">
+                <AvatarImage src={user.photoURL ?? "https://picsum.photos/100"} data-ai-hint="person avatar" alt="User Avatar" />
+                <AvatarFallback>{user.name?.charAt(0) ?? 'U'}</AvatarFallback>
+              </Avatar>
+              <div className="flex flex-col text-sm">
+                  <span className="font-medium text-sidebar-foreground">{user.name}</span>
+                  <span className="text-xs text-sidebar-foreground/70">{user.email}</span>
+              </div>
+            </div>
+        </Link>
       </SidebarFooter>
     </Sidebar>
   );
