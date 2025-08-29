@@ -8,10 +8,10 @@ import { AppLogo } from "@/components/app-logo";
 const features = [
   {
     title: "Play Game",
-    slug: "modules",
+    slug: "game",
     description: "Choose subjects and start your study challenge",
     icon: Gamepad2,
-    href: "/dashboard" // Will link to modules page, but for now dashboard
+    href: "/game"
   },
   {
     title: "AI Tutor",

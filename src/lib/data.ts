@@ -11,6 +11,7 @@ export const STUDY_MODULES = [
 ];
 
 export const TOOLS_LINKS = [
+    { href: "/game", label: "Play Game", icon: Gamepad2 },
     { href: "/tutor", label: "AI Tutor", icon: Lightbulb },
     { href: "/problem-solver", label: "Problem Solver", icon: Calculator },
     { href: "/dictionary", label: "Dictionary", icon: BookCopy },
