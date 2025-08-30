@@ -22,36 +22,14 @@ type Question = {
     correctAnswer: string;
 };
 
-// Fisher-Yates shuffle algorithm for options
-const shuffleOptions = <T,>(array: T[]): T[] => {
+// Fisher-Yates shuffle algorithm
+const shuffleArray = <T,>(array: T[]): T[] => {
     const newArray = [...array];
     for (let i = newArray.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
     }
     return newArray;
-};
-
-// Custom shuffle for questions as per user request: reverse and interleave
-const customShuffleQuestions = (array: Question[]): Question[] => {
-    if (array.length < 2) {
-        return array;
-    }
-    const reversed = [...array].reverse();
-    const middle = Math.ceil(reversed.length / 2);
-    const firstHalf = reversed.slice(0, middle);
-    const secondHalf = reversed.slice(middle);
-    
-    const result: Question[] = [];
-    for (let i = 0; i < middle; i++) {
-        if (i < firstHalf.length) {
-            result.push(firstHalf[i]);
-        }
-        if (i < secondHalf.length) {
-            result.push(secondHalf[i]);
-        }
-    }
-    return result;
 };
 
 
@@ -68,7 +46,7 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
 
     useEffect(() => {
         if (currentQuestion) {
-            setShuffledOptions(shuffleOptions(currentQuestion.options));
+            setShuffledOptions(shuffleArray(currentQuestion.options));
         }
     }, [currentQuestion]);
 
@@ -99,7 +77,7 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
         setIsFinished(false);
         // Re-shuffle options for the first question
         if (questions.length > 0) {
-            setShuffledOptions(shuffleOptions(questions[0].options));
+            setShuffledOptions(shuffleArray(questions[0].options));
         }
     };
     
@@ -203,7 +181,7 @@ export default function MicroeconomicsGamePage() {
     
     const handleStartQuiz = (lesson: {title: string, questions: Question[], questionCount: number}) => {
         if(lesson.questionCount > 0) {
-            const shuffledQuestions = customShuffleQuestions(lesson.questions);
+            const shuffledQuestions = shuffleArray(lesson.questions);
             setSelectedLesson({title: lesson.title, questions: shuffledQuestions});
         }
     }
