@@ -54,7 +54,7 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
     }, [currentQuestion]);
 
     const handleFinish = async () => {
-        // Temporarily disable scoring to prevent permission errors
+        // Temporarily disable scoring to prevent permission errors.
         // const response = await saveQuizScore(score);
         // if (response.success) {
         //     toast({
@@ -276,5 +276,3 @@ export default function MicroeconomicsGamePage() {
         </div>
     );
 }
-
-    
