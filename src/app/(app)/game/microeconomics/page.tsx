@@ -54,20 +54,19 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
     }, [currentQuestion]);
 
     const handleFinish = async () => {
-        // Temporarily disable scoring to prevent permission errors.
-        // const response = await saveQuizScore(score);
-        // if (response.success) {
-        //     toast({
-        //         title: "Score Saved!",
-        //         description: `You earned ${score} points!`,
-        //     });
-        // } else {
-        //     toast({
-        //         variant: 'destructive',
-        //         title: "Error",
-        //         description: response.error,
-        //     });
-        // }
+        const response = await saveQuizScore(score);
+        if (response.success) {
+            toast({
+                title: "Score Saved!",
+                description: `You earned ${score} points!`,
+            });
+        } else {
+            toast({
+                variant: 'destructive',
+                title: "Error",
+                description: response.error,
+            });
+        }
         setIsFinished(true);
     };
 
