@@ -15,6 +15,8 @@ import { Badge } from "@/components/ui/badge";
 import { CheckCircle, XCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ArrowRight } from "lucide-react";
+import { saveQuizScore } from "./actions";
+import { useToast } from "@/hooks/use-toast";
 
 type Question = {
     question: string;
@@ -40,6 +42,7 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
     const [score, setScore] = useState(0);
     const [isFinished, setIsFinished] = useState(false);
     const [shuffledOptions, setShuffledOptions] = useState<string[]>([]);
+    const { toast } = useToast();
 
     const currentQuestion = questions[currentQuestionIndex];
     const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
@@ -49,6 +52,23 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
             setShuffledOptions(shuffleArray(currentQuestion.options));
         }
     }, [currentQuestion]);
+
+    const handleFinish = async () => {
+        const response = await saveQuizScore(score);
+        if (response.success) {
+            toast({
+                title: "Score Saved!",
+                description: `You earned ${score} points!`,
+            });
+        } else {
+            toast({
+                variant: 'destructive',
+                title: "Error",
+                description: response.error,
+            });
+        }
+        setIsFinished(true);
+    };
 
     const handleNext = () => {
         if (!isAnswered) {
@@ -64,7 +84,7 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
             if (currentQuestionIndex < questions.length - 1) {
                 setCurrentQuestionIndex(prev => prev + 1);
             } else {
-                setIsFinished(true);
+                handleFinish();
             }
         }
     };
@@ -75,7 +95,6 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
         setIsAnswered(false);
         setScore(0);
         setIsFinished(false);
-        // Re-shuffle options for the first question
         if (questions.length > 0) {
             setShuffledOptions(shuffleArray(questions[0].options));
         }
@@ -98,7 +117,7 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
                     <p className="text-4xl font-bold mb-2">
                         {score} / {questions.length}
                     </p>
-                    <p className="text-muted-foreground mb-6">You scored {Math.round((score / questions.length) * 100)}%</p>
+                    <p className="text-muted-foreground mb-6">You scored {Math.round((score / questions.length) * 100)}% and earned {score} points!</p>
                     <div className="flex gap-4 justify-center">
                         <Button onClick={handleQuizRestart}>Play Again</Button>
                         <Button asChild variant="outline" onClick={handleRestartAndChooseLesson}>
