@@ -1,13 +1,19 @@
-
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Users can read public data of other users for leaderboards
     match /users/{userId} {
+      // Allow users to read their own document.
+      // Allow any authenticated user to read public fields for leaderboards/profiles.
       allow read: if request.auth != null;
+
+      // Allow new users to create their own document upon signup.
       allow create: if request.auth.uid == userId;
-      allow update: if request.auth.uid == userId && request.resource.data.points == resource.data.points + 1;
+
+      // Allow users to update only their own document.
+      allow update: if request.auth.uid == userId;
+      
+      // Do not allow client-side deletes.
+      allow delete: if false;
     }
   }
 }
