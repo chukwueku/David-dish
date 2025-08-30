@@ -142,6 +142,8 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
         )
     }
 
+    const cn = (...classes: (string | undefined | null | false)[]) => classes.filter(Boolean).join(' ');
+
     return (
         <Card className="w-full max-w-2xl mx-auto mt-6">
             <CardHeader>
@@ -273,5 +275,3 @@ export default function MicroeconomicsGamePage() {
         </div>
     );
 }
-
-const cn = (...classes: (string | undefined | null | false)[]) => classes.filter(Boolean).join(' ');
