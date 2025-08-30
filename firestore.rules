@@ -1,23 +1,28 @@
-
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
     // Users collection rules
     match /users/{userId} {
-      // Allow any authenticated user to read the users collection for the leaderboard.
-      // Allow users to read their own document.
+      // Allow any authenticated user to read user data (for leaderboards, etc.)
+      // but you might want to restrict what fields can be read in a real app.
       allow read: if request.auth != null;
 
-      // Allow a new user to create their own document when signing up.
+      // Allow a new user to create their own user document upon signup.
       // The new document's ID must match the authenticated user's ID.
       allow create: if request.auth != null && request.auth.uid == userId;
 
-      // Allow a user to update only their own points.
-      // They cannot change their name, email, or any other field after creation.
-      allow update: if request.auth != null 
-                    && request.auth.uid == userId 
-                    && request.resource.data.points == resource.data.points + 1;
+      // Allow a user to update only their own document.
+      // Specifically, they can only update the 'points' field.
+      allow update: if request.auth != null && request.auth.uid == userId
+                    && request.resource.data.points == resource.data.points + incomingData().points
+                    && request.resource.data.keys().hasAll(['uid', 'email', 'name', 'username', 'points', 'completedModules', 'photoURL'])
+                    && incomingData().keys().hasOnly(['points']);
+    }
+
+    // Helper function to get incoming data during an update
+    function incomingData() {
+      return request.resource.data;
     }
   }
 }
