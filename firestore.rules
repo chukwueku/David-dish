@@ -2,12 +2,15 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Users can read the full collection of users for the leaderboard
-    // but can only create, update, or delete their own user document.
     match /users/{userId} {
+      // Allow any authenticated user to read any user's public data for the leaderboard.
       allow read: if request.auth != null;
+      
+      // Allow users to create their own user document, but not someone else's.
       allow create: if request.auth.uid == userId;
-      allow update, delete: if request.auth.uid == userId;
+
+      // Allow users to update only their own document.
+      allow update: if request.auth.uid == userId;
     }
   }
 }
