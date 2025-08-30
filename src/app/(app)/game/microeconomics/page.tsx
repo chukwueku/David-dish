@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { notFound } from "next/navigation";
 import { MICROECONOMICS_STRUCTURE, STUDY_MODULES } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -22,15 +22,33 @@ type Question = {
     correctAnswer: string;
 };
 
+// Fisher-Yates shuffle algorithm
+const shuffleArray = <T,>(array: T[]): T[] => {
+    const newArray = [...array];
+    for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+    }
+    return newArray;
+};
+
+
 const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], lessonTitle: string, onRestart: () => void }) => {
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
     const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
     const [isAnswered, setIsAnswered] = useState(false);
     const [score, setScore] = useState(0);
     const [isFinished, setIsFinished] = useState(false);
+    const [shuffledOptions, setShuffledOptions] = useState<string[]>([]);
 
     const currentQuestion = questions[currentQuestionIndex];
     const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
+
+    useEffect(() => {
+        if (currentQuestion) {
+            setShuffledOptions(shuffleArray(currentQuestion.options));
+        }
+    }, [currentQuestion]);
 
     const handleNext = () => {
         if (!isAnswered) {
@@ -57,7 +75,17 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
         setIsAnswered(false);
         setScore(0);
         setIsFinished(false);
+        // Re-shuffle for the new game
+        if (questions.length > 0) {
+            setShuffledOptions(shuffleArray(questions[0].options));
+        }
     };
+    
+    const handleRestartAndChooseLesson = () => {
+        handleQuizRestart();
+        onRestart();
+    }
+
 
     if (isFinished) {
         return (
@@ -73,13 +101,26 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
                     <p className="text-muted-foreground mb-6">You scored {Math.round((score / questions.length) * 100)}%</p>
                     <div className="flex gap-4 justify-center">
                         <Button onClick={handleQuizRestart}>Play Again</Button>
-                        <Button asChild variant="outline" onClick={onRestart}>
+                        <Button asChild variant="outline" onClick={handleRestartAndChooseLesson}>
                             <Link href="#">Choose another lesson</Link>
                         </Button>
                     </div>
                 </CardContent>
             </Card>
         );
+    }
+    
+    if (!currentQuestion) {
+        return (
+             <Card className="w-full max-w-lg text-center mt-6">
+                <CardHeader>
+                    <CardTitle className="text-2xl">Loading Quiz...</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground">Please wait while we prepare your questions.</p>
+                </CardContent>
+            </Card>
+        )
     }
 
     return (
@@ -100,7 +141,7 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
                     onValueChange={setSelectedAnswer}
                     disabled={isAnswered}
                 >
-                    {currentQuestion.options.map((option) => {
+                    {shuffledOptions.map((option) => {
                         const isSelected = selectedAnswer === option;
                         const isCorrectAnswer = currentQuestion.correctAnswer === option;
                         let stateClass = '';
@@ -140,7 +181,8 @@ export default function MicroeconomicsGamePage() {
     
     const handleStartQuiz = (lesson: {title: string, questions: Question[], questionCount: number}) => {
         if(lesson.questionCount > 0) {
-            setSelectedLesson({title: lesson.title, questions: lesson.questions});
+            const shuffledQuestions = shuffleArray(lesson.questions);
+            setSelectedLesson({title: lesson.title, questions: shuffledQuestions});
         }
     }
 
