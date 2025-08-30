@@ -1,14 +1,16 @@
-
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Users can read public data of other users for leaderboards, but only write to their own document.
     match /users/{userId} {
+      // Anyone can read public user data for leaderboards
       allow read: if request.auth != null;
-      allow create, update: if request.auth.uid == userId;
-    }
+      
+      // Users can create their own profile
+      allow create: if request.auth != null && request.auth.uid == userId;
 
+      // Users can only update their own profile
+      allow update: if request.auth != null && request.auth.uid == userId;
+    }
   }
 }
