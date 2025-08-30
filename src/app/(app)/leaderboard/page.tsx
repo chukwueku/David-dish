@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -109,7 +108,7 @@ export default function LeaderboardPage() {
                                     <TableCell>
                                         <div className="flex items-center gap-3">
                                             <Avatar className="h-9 w-9">
-                                                <AvatarImage src={user.photoURL ?? `https://i.pravatar.cc/150?u=${user.uid}`} data-ai-hint="person avatar" alt={user.name} />
+                                                <AvatarImage src={user.photoURL ?? `https://picsum.photos/100?u=${user.uid}`} data-ai-hint="person avatar" alt={user.name} />
                                                 <AvatarFallback>{user.name?.charAt(0) ?? 'U'}</AvatarFallback>
                                             </Avatar>
                                             <div className="flex flex-col">

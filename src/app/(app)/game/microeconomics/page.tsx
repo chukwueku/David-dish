@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from "react";
@@ -54,12 +53,13 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
     }, [currentQuestion]);
 
     const handleFinish = async () => {
-        if (score > 0) {
-            const response = await saveQuizScore(score);
+        const pointsEarned = score;
+        if (pointsEarned > 0) {
+            const response = await saveQuizScore(pointsEarned);
             if (response.success) {
                 toast({
                     title: "Score Saved!",
-                    description: `You earned ${score} points!`,
+                    description: `You earned ${pointsEarned} points!`,
                 });
             } else {
                 toast({
