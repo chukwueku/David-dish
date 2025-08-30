@@ -2,22 +2,16 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Default to denying all access.
-    match /{document=**} {
-      allow read, write: if false;
-    }
-
     match /users/{userId} {
-      // Allow reading the full user list for the leaderboard if authenticated.
-      // Allow reading a single user document (e.g., for profile) if authenticated.
-      allow read: if request.auth != null;
-
-      // Allow creating a user document only if the user is creating their own.
+      // Allow authenticated users to read the list of users for the leaderboard.
+      allow list: if request.auth != null;
+      // Allow authenticated users to read their own document.
+      allow read: if request.auth.uid == userId;
+      // Allow users to create their own document upon signup.
       allow create: if request.auth.uid == userId;
-      
-      // Allow updating a user document only if it's the user's own document
-      // and they are only changing the 'points' field.
-      allow update: if request.auth.uid == userId && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points']);
+      // Allow users to update only the 'points' field in their own document.
+      allow update: if request.auth.uid == userId 
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points']);
     }
   }
 }
