@@ -54,19 +54,20 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
     }, [currentQuestion]);
 
     const handleFinish = async () => {
-        const response = await saveQuizScore(score);
-        if (response.success) {
-            toast({
-                title: "Score Saved!",
-                description: `You earned ${score} points!`,
-            });
-        } else {
-            toast({
-                variant: 'destructive',
-                title: "Error",
-                description: response.error,
-            });
-        }
+        // Temporarily disable scoring to prevent permission errors
+        // const response = await saveQuizScore(score);
+        // if (response.success) {
+        //     toast({
+        //         title: "Score Saved!",
+        //         description: `You earned ${score} points!`,
+        //     });
+        // } else {
+        //     toast({
+        //         variant: 'destructive',
+        //         title: "Error",
+        //         description: response.error,
+        //     });
+        // }
         setIsFinished(true);
     };
 
@@ -117,7 +118,7 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
                     <p className="text-4xl font-bold mb-2">
                         {score} / {questions.length}
                     </p>
-                    <p className="text-muted-foreground mb-6">You scored {Math.round((score / questions.length) * 100)}% and earned {score} points!</p>
+                    <p className="text-muted-foreground mb-6">You scored {Math.round((score / questions.length) * 100)}%!</p>
                     <div className="flex gap-4 justify-center">
                         <Button onClick={handleQuizRestart}>Play Again</Button>
                         <Button asChild variant="outline" onClick={handleRestartAndChooseLesson}>
@@ -275,3 +276,5 @@ export default function MicroeconomicsGamePage() {
         </div>
     );
 }
+
+    
