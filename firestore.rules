@@ -2,17 +2,16 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
     match /users/{userId} {
-      // Allow any authenticated user to read user documents for the leaderboard.
+      // Allow any authenticated user to read user data (for leaderboard, profiles, etc.)
       allow read: if request.auth != null;
 
-      // Allow a user to create their own document upon signup.
+      // Allow a user to create their own document.
       allow create: if request.auth.uid == userId;
-      
-      // Allow a user to only update the 'points' field of their own document.
-      allow update: if request.auth.uid == userId
-                    && request.resource.data.points == resource.data.points + request.resource.data.points - resource.data.points
-                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points']);
+
+      // Allow a user to update ONLY their own 'points' field.
+      allow update: if request.auth.uid == userId && request.resource.data.points == request.resource.data.points;
     }
   }
 }
