@@ -1,23 +1,18 @@
-
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // By default, deny all reads and writes
-    match /{document=**} {
-      allow read, write: if false;
-    }
 
     // Rules for the 'users' collection
     match /users/{userId} {
-      // Allow anyone to read user data for profiles and leaderboards
+      // Allow anyone who is authenticated to read the user documents (for the leaderboard)
       allow read: if request.auth != null;
 
-      // Allow a user to create their own document
-      allow create: if request.auth != null && request.auth.uid == userId;
+      // Allow a user to create their own document upon signup
+      allow create: if request.auth.uid == userId;
 
-      // Allow a user to update their own document, but only the 'points' field
-      allow update: if request.auth != null && request.auth.uid == userId && request.resource.data.keys().hasOnly(['points']);
+      // Allow a user to update only their own document
+      allow update: if request.auth.uid == userId;
     }
   }
 }
