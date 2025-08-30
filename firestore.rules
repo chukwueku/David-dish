@@ -1,14 +1,15 @@
-
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Users can read the full user list for the leaderboard, but only specific public fields.
+    // This rule is commented out as we've disabled the live leaderboard for now.
+    // match /users/{userId} {
+    //   allow read: if request.auth != null;
+    // }
 
-    // Allow users to read their own data, and allow authenticated users to read public user data for leaderboards.
-    // Restrict writes to only allow users to create/update their own data.
+    // A user can read, create and update their own document.
     match /users/{userId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == userId;
+      allow read, create, update: if request.auth != null && request.auth.uid == userId;
     }
   }
 }
