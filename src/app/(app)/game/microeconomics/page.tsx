@@ -32,13 +32,13 @@ const shuffleOptions = <T,>(array: T[]): T[] => {
     return newArray;
 };
 
-// Custom shuffle for questions as per user request
+// Custom shuffle for questions as per user request: reverse and interleave
 const customShuffleQuestions = (array: Question[]): Question[] => {
     if (array.length < 2) {
         return array;
     }
     const reversed = [...array].reverse();
-    const middle = Math.ceil(array.length / 2);
+    const middle = Math.ceil(reversed.length / 2);
     const firstHalf = reversed.slice(0, middle);
     const secondHalf = reversed.slice(middle);
     
