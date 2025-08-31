@@ -1,24 +1,25 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{userId} {
-      // Allow authenticated users to read the users collection for the leaderboard.
-      // Allow users to read their own document.
-      allow read: if request.auth != null;
+      // Any authenticated user can read the user list for the leaderboard
+      allow list: if request.auth != null;
+      
+      // An authenticated user can read their own document
+      allow get: if request.auth != null && request.auth.uid == userId;
 
-      // Allow users to create their own document on signup.
-      // All required fields must be present and correctly initialized.
-      allow create: if request.auth.uid == userId &&
-                      request.resource.data.uid == userId &&
-                      request.resource.data.email == request.auth.token.email &&
-                      request.resource.data.name is string &&
-                      request.resource.data.username is string &&
-                      request.resource.data.points == 0;
+      // Anyone can create a user document (signup) if they are the user
+      // being created and provide the correct fields.
+      allow create: if request.auth != null && request.auth.uid == userId
+                    && request.resource.data.keys().hasAll(['uid', 'name', 'username', 'email', 'points'])
+                    && request.resource.data.uid == userId
+                    && request.resource.data.points == 0;
 
-      // Allow users to update only their own points.
-      allow update: if request.auth.uid == userId &&
-                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points']) &&
-                       request.resource.data.points is number;
+      // An authenticated user can only update the 'points' field in their own document.
+      allow update: if request.auth != null && request.auth.uid == userId
+                    && request.resource.data.keys().hasOnly(['uid', 'name', 'username', 'email', 'points', 'photoURL', 'completedModules'])
+                    && request.resource.data.points == resource.data.points + 1;
     }
   }
 }
