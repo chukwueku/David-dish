@@ -1,29 +1,17 @@
-
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{userId} {
-      // Allow anyone to create their own user document upon signup.
-      // The new user's ID must match the authenticated user's ID.
-      // We check that the incoming data has the required fields.
-      allow create: if request.auth != null && request.auth.uid == userId
-                      && request.resource.data.uid == userId
-                      && 'name' in request.resource.data
-                      && 'username' in request.resource-data
-                      && 'email' in request.resource.data
-                      && request.resource.data.points == 0;
+      // Authenticated users can query/list users for the leaderboard.
+      // Users can read their own profile data after logging in.
+      allow read: if request.auth != null && (request.auth.uid == userId || request.query.limit <= 10);
 
-      // Allow authenticated users to read any user's public data for leaderboard/profiles.
-      // Allow a user to read their own document.
-      allow read: if request.auth != null;
+      // New users can create their own document upon signup.
+      allow create: if request.auth.uid == userId;
 
-      // Allow a user to only update the 'points' field in their own document.
-      allow update: if request.auth != null && request.auth.uid == userId
-                       && request.resource.data.points == resource.data.points + 1;
-
-      // Do not allow users to be deleted.
-      allow delete: if false;
+      // Users can only update the 'points' field in their own document.
+      allow update: if request.auth.uid == userId && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points']);
     }
   }
 }
