@@ -1,17 +1,24 @@
+
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // Rules for the 'users' collection
     match /users/{userId} {
-      // Authenticated users can query/list users for the leaderboard.
-      // Users can read their own profile data after logging in.
-      allow read: if request.auth != null && (request.auth.uid == userId || request.query.limit <= 10);
+      // Allow anyone who is authenticated to read the list of users for the leaderboard
+      allow list: if request.auth != null;
+      
+      // Allow a user to read their own document
+      allow get: if request.auth != null && request.auth.uid == userId;
 
-      // New users can create their own document upon signup.
-      allow create: if request.auth.uid == userId;
+      // Allow a user to create their own document upon signup
+      allow create: if request.auth != null && request.auth.uid == userId;
 
-      // Users can only update the 'points' field in their own document.
-      allow update: if request.auth.uid == userId && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points']);
+      // Allow a user to update ONLY their 'points'
+      allow update: if request.auth != null 
+                    && request.auth.uid == userId
+                    && request.resource.data.keys().hasOnly(['points']);
     }
   }
 }
