@@ -17,7 +17,6 @@ export const TOOLS_LINKS = [
     { href: "/dictionary", label: "Dictionary", icon: BookCopy },
     { href: "/case-studies", label: "Case Studies", icon: Briefcase },
     { href: "/quizzes", label: "Quizzes", icon: CheckSquare },
-    { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
     { href: "/profile", label: "Profile", icon: User },
 ]
 

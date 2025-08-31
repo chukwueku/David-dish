@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { ArrowRight, BookOpen, Gamepad2, Lightbulb, Trophy, User, BookCopy } from "lucide-react";
+import { ArrowRight, BookOpen, Gamepad2, Lightbulb, User, BookCopy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { AppLogo } from "@/components/app-logo";
@@ -33,13 +33,6 @@ const features = [
     description: "Flashcards, formulas, and other resources to supplement your learning.",
     icon: BookCopy,
     href: "/dictionary"
-  },
-  {
-    title: "Leaderboard",
-    slug: "leaderboard",
-    description: "Compete with students worldwide",
-    icon: Trophy,
-    href: "/leaderboard"
   },
   {
     title: "Profile",
