@@ -1,25 +1,11 @@
+
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Rules for the 'users' collection
+    // Allow users to read, write, and update their own user document.
     match /users/{userId} {
-
-      // Allow a user to read their own document.
-      // This is necessary for login and profile display.
-      allow get: if request.auth.uid == userId;
-
-      // Allow a new user to create their own document upon signup.
-      // The data must match the expected structure.
-      allow create: if request.auth.uid == userId &&
-                       request.resource.data.keys().hasAll(['uid', 'email', 'name', 'username', 'points']) &&
-                       request.resource.data.uid == userId;
-
-      // Allow a user to update ONLY the 'points' field in their own document.
-      // This is for saving quiz scores.
-      allow update: if request.auth.uid == userId &&
-                       request.resource.data.keys().hasOnly(['points']) &&
-                       request.resource.data.points is number;
+      allow read, write: if request.auth != null && request.auth.uid == userId;
     }
   }
 }
