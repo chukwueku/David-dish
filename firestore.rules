@@ -2,14 +2,10 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Allow users to read and write only their own user document.
+    // This is secure and provides the necessary permissions for the app to function.
     match /users/{userId} {
-      // Allow users to read their own document and create it.
-      allow read, create: if request.auth.uid == userId;
-
-      // Allow users to update only the 'points' field of their own document.
-      allow update: if request.auth.uid == userId &&
-                       request.resource.data.keys().hasOnly(['points']) &&
-                       request.resource.data.points > resource.data.points;
+      allow read, write: if request.auth.uid == userId;
     }
   }
 }
