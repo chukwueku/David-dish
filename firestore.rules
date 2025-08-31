@@ -3,23 +3,22 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{userId} {
-      // Any authenticated user can read the user list for the leaderboard
-      allow list: if request.auth != null;
-      
-      // An authenticated user can read their own document
-      allow get: if request.auth != null && request.auth.uid == userId;
+      // Allow any authenticated user to get any user document. This is needed for the leaderboard.
+      // Allow any authenticated user to list users for the leaderboard query.
+      allow list, get: if request.auth != null;
 
-      // Anyone can create a user document (signup) if they are the user
-      // being created and provide the correct fields.
-      allow create: if request.auth != null && request.auth.uid == userId
-                    && request.resource.data.keys().hasAll(['uid', 'name', 'username', 'email', 'points'])
-                    && request.resource.data.uid == userId
-                    && request.resource.data.points == 0;
-
-      // An authenticated user can only update the 'points' field in their own document.
-      allow update: if request.auth != null && request.auth.uid == userId
-                    && request.resource.data.keys().hasOnly(['uid', 'name', 'username', 'email', 'points', 'photoURL', 'completedModules'])
-                    && request.resource.data.points == resource.data.points + 1;
+      // A user can create their own document on signup.
+      // The incoming data must contain all the required fields.
+      allow create: if request.auth.uid == userId &&
+                       request.resource.data.uid == userId &&
+                       request.resource.data.email == request.auth.token.email &&
+                       request.resource.data.name is string &&
+                       request.resource.data.username is string &&
+                       request.resource.data.points == 0;
+                       
+      // A user can only update the 'points' field of their own document.
+      allow update: if request.auth.uid == userId &&
+                       request.resource.data.points == request.resource.data.points + 1;
     }
   }
 }
