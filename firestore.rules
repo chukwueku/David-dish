@@ -1,24 +1,24 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Rules for the 'users' collection
     match /users/{userId} {
-
-      // Any authenticated user can read user data for profiles and leaderboards.
+      // Allow authenticated users to read the users collection for the leaderboard.
+      // Allow users to read their own document.
       allow read: if request.auth != null;
 
-      // A user can only create their own document.
-      // The incoming data must contain the required fields.
-      allow create: if request.auth.uid == userId
-                    && request.resource.data.keys().hasAll(['uid', 'email', 'name', 'username', 'points'])
-                    && request.resource.data.uid == userId
-                    && request.resource.data.points == 0;
+      // Allow users to create their own document on signup.
+      // All required fields must be present and correctly initialized.
+      allow create: if request.auth.uid == userId &&
+                      request.resource.data.uid == userId &&
+                      request.resource.data.email == request.auth.token.email &&
+                      request.resource.data.name is string &&
+                      request.resource.data.username is string &&
+                      request.resource.data.points == 0;
 
-      // A user can only update their own document, and only the 'points' field.
-      allow update: if request.auth.uid == userId
-                    && request.resource.data.points == resource.data.points + request.resource.data.points.diff(resource.data.points) // a bit of a hack to check for increment
-                    && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'username', 'points', 'photoURL', 'completedModules']); // Ensure no other fields are being added/changed except points. PhotoURL and completedModules are allowed to exist but not change here.
+      // Allow users to update only their own points.
+      allow update: if request.auth.uid == userId &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points']) &&
+                       request.resource.data.points is number;
     }
   }
 }
