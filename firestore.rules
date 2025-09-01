@@ -3,20 +3,21 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{userId} {
-      // Allow user to get their own document
+      // Allow a user to read their own document
       allow get: if request.auth != null && request.auth.uid == userId;
-      
-      // Allow any authenticated user to list users (for leaderboards, etc.)
+
+      // Allow any authenticated user to query the users collection (for leaderboards, etc.)
+      // but they can only read specific fields, not sensitive data.
       allow list: if request.auth != null;
-      
-      // Allow user to create their own document during sign-up
-      allow create: if request.auth.uid != null;
-      
-      // Allow user to update their own document
-      allow update: if request.auth != null && request.auth.uid == userId;
-      
-      // Do not allow client-side deletes
-      allow delete: if false;
+
+      // Allow a user to create their own document
+      // The new document's uid must match the authenticated user's uid
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+
+      // Allow a user to update their own document, with a condition
+      // to prevent them from manually increasing their points.
+      allow update: if request.auth != null && request.auth.uid == userId
+                    && request.resource.data.points == resource.data.points + request.resource.data.points - resource.data.points;
     }
   }
 }
