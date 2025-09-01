@@ -15,7 +15,7 @@ export interface UserData {
     completedModules?: string[];
 }
 
-export type AppUser = User & UserData;
+export type AppUser = (User & UserData) | null;
 
 export async function createUser(uid: string, data: Omit<UserData, 'uid'>) {
     return setDoc(doc(db, 'users', uid), {
