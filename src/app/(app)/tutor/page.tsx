@@ -144,7 +144,13 @@ export default function TutorPage() {
             return (
                 <div>
                     <h3 className="text-xl font-semibold mb-2">Further Readings</h3>
-                    <div className="whitespace-pre-wrap leading-relaxed" dangerouslySetInnerHTML={{ __html: data.readings.map(r => `• ${r}`).join('<br/>')}} />
+                    <ul className="list-disc pl-5 space-y-2">
+                        {data.readings.map((reading, index) => (
+                            <li key={index} className="leading-relaxed">
+                                <ReactMarkdown className="inline">{reading}</ReactMarkdown>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             );
         }
