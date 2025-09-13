@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { ArrowRight, BookOpen, Gamepad2, Lightbulb, User, BookCopy, Trophy, CheckSquare } from "lucide-react";
@@ -7,7 +8,7 @@ import { EconEduLogo } from "@/components/app-logo";
 
 const features = [
   {
-    title: "Play Game / Quizzes",
+    title: "Challenge Quiz",
     slug: "game",
     description: "Choose a subject and test your knowledge with quizzes.",
     icon: Gamepad2,
