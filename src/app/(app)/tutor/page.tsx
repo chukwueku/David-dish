@@ -12,7 +12,6 @@ import { Loader2, Volume2 } from 'lucide-react';
 import { ExplainEconomicConceptOutput } from '@/ai/flows/explain-economic-concept';
 import { SolveEconomicsProblemOutput, AdvancedSolveEconomicsProblemOutput } from '@/ai/flows/solve-economics-problem';
 import { SuggestFurtherReadingsOutput } from '@/ai/flows/suggest-further-readings';
-import ReactMarkdown from 'react-markdown';
 
 type TutorMode = 'explain' | 'solve' | 'suggest' | 'advanced-solve';
 
@@ -102,7 +101,7 @@ export default function TutorPage() {
                 <div>
                     <h3 className="text-xl font-semibold mb-2">Solution</h3>
                     <div className="whitespace-pre-wrap leading-relaxed">
-                        <ReactMarkdown>{data.solution}</ReactMarkdown>
+                        {data.solution}
                     </div>
                 </div>
             );
@@ -117,7 +116,7 @@ export default function TutorPage() {
                             <div className="mb-4">
                                 <h4 className="font-semibold">Model:</h4>
                                 <div className="whitespace-pre-wrap leading-relaxed">
-                                   <ReactMarkdown>{data.model}</ReactMarkdown>
+                                   {data.model}
                                 </div>
                             </div>
                         )}
@@ -125,14 +124,14 @@ export default function TutorPage() {
                             <div className="mb-4">
                                 <h4 className="font-semibold">Assumptions:</h4>
                                 <div className="whitespace-pre-wrap leading-relaxed">
-                                    <ReactMarkdown>{data.assumptions}</ReactMarkdown>
+                                    {data.assumptions}
                                 </div>
                             </div>
                         )}
                         <div>
                             <h4 className="font-semibold">Step-by-step Solution:</h4>
                             <div className="whitespace-pre-wrap leading-relaxed">
-                                <ReactMarkdown>{data.solution}</ReactMarkdown>
+                                {data.solution}
                             </div>
                         </div>
                     </div>
@@ -146,8 +145,8 @@ export default function TutorPage() {
                     <h3 className="text-xl font-semibold mb-2">Further Readings</h3>
                     <ul className="list-disc pl-5 space-y-2">
                         {data.readings.map((reading, index) => (
-                            <li key={index} className="leading-relaxed">
-                                <ReactMarkdown className="inline">{reading}</ReactMarkdown>
+                            <li key={index} className="leading-relaxed whitespace-pre-wrap">
+                                {reading}
                             </li>
                         ))}
                     </ul>
