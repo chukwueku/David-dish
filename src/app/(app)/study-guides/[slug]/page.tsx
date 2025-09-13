@@ -307,6 +307,77 @@ const MacroeconomicsContent = () => (
     </Accordion>
 );
 
+const DevelopmentEconomicsContent = () => (
+    <Accordion type="single" collapsible className="w-full" defaultValue="part-1">
+        <AccordionItem value="part-1">
+            <AccordionTrigger className="text-xl font-semibold">Part One: Basic Problems</AccordionTrigger>
+            <AccordionContent>
+                <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Economics of Development: Concepts & Approaches</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Economic Growth & Income Distribution: The Kuznets Hypothesis; Sustainable Development</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Characteristics of underdeveloped countries; Obstacles to development</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Factors of economic growth (economic and non-economic)</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Patterns of structural change (Chenery’s)</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Meaning & characteristics of modern economic growth</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-2">
+            <AccordionTrigger className="text-xl font-semibold">Part Two: Theories of Economic Development</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Classical, Ricardian, Malthusian, Millian theories etc.</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Marxian, Schumpeterian, Keynesian theories; stages of growth (Rostow etc); dual economy models; migration/unemployment models like Harris-Todaro; dependency and other underdevelopment theories.</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-3">
+            <AccordionTrigger className="text-xl font-semibold">Part Three: Growth Models</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Harrod-Domar, Solow model, technical change, steady state, Golden rule etc.</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-4">
+            <AccordionTrigger className="text-xl font-semibold">Part Four: Domestic Measures for Development</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Capital formation; role of agriculture & industry; monetary and fiscal policy; population, human capital; entrepreneurship; state’s role.</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-5">
+            <AccordionTrigger className="text-xl font-semibold">Part Five: International Measures</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Foreign trade & development, foreign aid & capital, multinationals, New International Economic Order, etc.</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-6">
+            <AccordionTrigger className="text-xl font-semibold">Part Six: Problems of Development Planning</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Economic planning, shadow prices, cost-benefit analysis; transfer of technology; investment criteria; impact of WTO etc.</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+    </Accordion>
+);
+
 
 const DefaultModuleContent = ({ module }: { module: (typeof STUDY_MODULES)[0] }) => (
     <>
@@ -382,6 +453,8 @@ export default function StudyGuidePage({ params }: { params: { slug: string } })
                         <MicroeconomicsContent />
                     ) : module.slug === 'macroeconomics' ? (
                         <MacroeconomicsContent />
+                    ) : module.slug === 'development-economics' ? (
+                        <DevelopmentEconomicsContent />
                     ) : (
                         <DefaultModuleContent module={module} />
                     )}
@@ -390,3 +463,5 @@ export default function StudyGuidePage({ params }: { params: { slug: string } })
         </div>
     );
 }
+
+    
