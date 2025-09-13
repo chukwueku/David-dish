@@ -7,6 +7,30 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import Image from 'next/image';
 import Link from "next/link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ReadAloudButton } from "@/components/read-aloud-button";
+
+const lesson1Content = `Economics is a social science that studies how people allocate scarce resources to satisfy unlimited wants. This fundamental conflict between limited means and endless desires forces individuals and societies to make choices, which is the core of all economic activity. The definition by Professor L. Robbins captures this essence: "Economics is the science which studies human behavior as a relationship between ends and scarce means which have alternative uses."
+
+Methodology
+Economics uses scientific methods, primarily deductive and inductive reasoning, to understand human behavior. Unlike natural sciences, it cannot rely on controlled laboratory experiments, as it deals with people. It formalizes patterns in economic behavior despite its inherent randomness.
+
+Positive vs. Normative Economics
+Positive analysis describes "what is" in the economy, focusing on facts and cause-and-effect relationships without value judgments. Normative analysis, conversely, deals with "what should be," incorporating value judgments and policy recommendations.
+
+Microeconomics vs. Macroeconomics
+Microeconomics focuses on individual economic agents like consumers and firms, analyzing their decision-making and interactions in specific markets. Macroeconomics looks at the economy as a whole, studying aggregate variables such as GNP, inflation, and unemployment.`;
+
+const lesson2Content = `Every economy must confront fundamental challenges arising from scarcity—unlimited wants versus limited resources. This tension forces societies to make critical choices, which break down into three key questions: What to produce, how to produce it, and for whom? Different economic systems, like capitalism or socialism, offer frameworks for answering these questions.
+
+1. What to Produce? (Allocation of Resources)
+Societies must decide which goods and services to create with their finite resources. This involves trade-offs, as producing more of one good means producing less of another. The Production Possibility Curve (PPC) graphically illustrates this, showing the maximum combination of two goods that can be produced with available resources. The curve's downward slope demonstrates opportunity cost—the value of the next-best alternative forgone.
+
+2. How to Produce? (Choice of Production Method)
+This question deals with selecting the most efficient production techniques. A society must decide between labor-intensive methods (more human workers) or capital-intensive methods (more machinery). This choice is influenced by the availability and cost of inputs like labor and capital. An isoquant curve shows different input combinations that yield the same output, helping firms find the most cost-effective method.
+
+3. For Whom to Produce? (Distribution of Goods)
+Once goods are produced, a society must determine their distribution among the population, which is fundamentally about income and wealth. In a market economy, this is determined by payments for resources (wages, rent, profit). In a planned economy, the government dictates distribution. This problem addresses equity and fairness.`;
+
 
 const MicroeconomicsContent = () => (
     <Accordion type="single" collapsible className="w-full" defaultValue="unit-1">
@@ -15,28 +39,18 @@ const MicroeconomicsContent = () => (
             <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
                 <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4">
                     <div>
-                        <h4 className="font-semibold text-lg text-foreground">Lesson 1: Nature and Methodology of Economics</h4>
-                        <div className="text-base text-muted-foreground leading-relaxed">
-                            <p className="mb-4">Economics is a social science that studies how people allocate scarce resources to satisfy unlimited wants. This fundamental conflict between limited means and endless desires forces individuals and societies to make choices, which is the core of all economic activity. The definition by Professor L. Robbins captures this essence: "Economics is the science which studies human behavior as a relationship between ends and scarce means which have alternative uses."</p>
-                            <h5 className="font-semibold text-md mb-2 text-foreground">Methodology</h5>
-                            <p className="mb-4">Economics uses scientific methods, primarily deductive and inductive reasoning, to understand human behavior. Unlike natural sciences, it cannot rely on controlled laboratory experiments, as it deals with people. It formalizes patterns in economic behavior despite its inherent randomness.</p>
-                            <h5 className="font-semibold text-md mb-2 text-foreground">Positive vs. Normative Economics</h5>
-                            <p className="mb-4"><strong className="text-foreground">Positive analysis</strong> describes "what is" in the economy, focusing on facts and cause-and-effect relationships without value judgments. <strong className="text-foreground">Normative analysis</strong>, conversely, deals with "what should be," incorporating value judgments and policy recommendations.</p>
-                            <h5 className="font-semibold text-md mb-2 text-foreground">Microeconomics vs. Macroeconomics</h5>
-                            <p><strong className="text-foreground">Microeconomics</strong> focuses on individual economic agents like consumers and firms, analyzing their decision-making and interactions in specific markets. <strong className="text-foreground">Macroeconomics</strong> looks at the economy as a whole, studying aggregate variables such as GNP, inflation, and unemployment.</p>
+                        <div className="flex items-center gap-2">
+                           <h4 className="font-semibold text-lg text-foreground">Lesson 1: Nature and Methodology of Economics</h4>
+                           <ReadAloudButton textToRead={lesson1Content} />
                         </div>
+                        <div className="text-base text-muted-foreground leading-relaxed whitespace-pre-wrap">{lesson1Content}</div>
                     </div>
                     <div>
-                        <h4 className="font-semibold text-lg text-foreground">Lesson 2: The Basic Problems of an Economy</h4>
-                         <div className="text-base text-muted-foreground leading-relaxed">
-                            <p className="mb-4">Every economy must confront fundamental challenges arising from scarcity—unlimited wants versus limited resources. This tension forces societies to make critical choices, which break down into three key questions: What to produce, how to produce it, and for whom? Different economic systems, like capitalism or socialism, offer frameworks for answering these questions.</p>
-                            <h5 className="font-semibold text-md mb-2 text-foreground">1. What to Produce? (Allocation of Resources)</h5>
-                            <p className="mb-4">Societies must decide which goods and services to create with their finite resources. This involves trade-offs, as producing more of one good means producing less of another. The <strong className="text-foreground">Production Possibility Curve (PPC)</strong> graphically illustrates this, showing the maximum combination of two goods that can be produced with available resources. The curve's downward slope demonstrates <strong className="text-foreground">opportunity cost</strong>—the value of the next-best alternative forgone.</p>
-                            <h5 className="font-semibold text-md mb-2 text-foreground">2. How to Produce? (Choice of Production Method)</h5>
-                            <p className="mb-4">This question deals with selecting the most efficient production techniques. A society must decide between <strong className="text-foreground">labor-intensive methods</strong> (more human workers) or <strong className="text-foreground">capital-intensive methods</strong> (more machinery). This choice is influenced by the availability and cost of inputs like labor and capital. An <strong className="text-foreground">isoquant curve</strong> shows different input combinations that yield the same output, helping firms find the most cost-effective method.</p>
-                            <h5 className="font-semibold text-md mb-2 text-foreground">3. For Whom to Produce? (Distribution of Goods)</h5>
-                            <p className="mb-4">Once goods are produced, a society must determine their distribution among the population, which is fundamentally about income and wealth. In a market economy, this is determined by payments for resources (wages, rent, profit). In a planned economy, the government dictates distribution. This problem addresses equity and fairness.</p>
+                        <div className="flex items-center gap-2">
+                           <h4 className="font-semibold text-lg text-foreground">Lesson 2: The Basic Problems of an Economy</h4>
+                           <ReadAloudButton textToRead={lesson2Content} />
                         </div>
+                         <div className="text-base text-muted-foreground leading-relaxed whitespace-pre-wrap">{lesson2Content}</div>
                     </div>
                 </div>
             </AccordionContent>
