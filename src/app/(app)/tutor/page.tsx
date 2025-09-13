@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -22,8 +23,7 @@ export default function TutorPage() {
     const [isLoading, setIsLoading] = useState(false);
     const [result, setResult] = useState<ExplainEconomicConceptOutput | SolveEconomicsProblemOutput | SuggestFurtherReadingsOutput | AdvancedSolveEconomicsProblemOutput | null>(null);
     const [audioSrc, setAudioSrc] = useState<string | null>(null);
-    const { toast } = useToast();
-    const audioRef = React.useRef<HTMLAudioElement | null>(null);
+    const audioRef = useRef<HTMLAudioElement | null>(null);
 
     useEffect(() => {
         if (audioSrc) {
@@ -98,7 +98,7 @@ export default function TutorPage() {
                 <div>
                     <div className="flex justify-between items-center mb-2">
                         <h3 className="text-xl font-semibold">Explanation</h3>
-                        {data.audioExplanation && (
+                        {audioSrc && (
                             <Button variant="outline" size="icon" onClick={playAudio} aria-label="Play audio explanation">
                                 <Volume2 className="h-4 w-4" />
                             </Button>
@@ -111,11 +111,20 @@ export default function TutorPage() {
         if (mode === 'solve') {
             const data = result as SolveEconomicsProblemOutput;
             return (
-                <div>
+                <div className="space-y-4">
                     <h3 className="text-xl font-semibold mb-2">Solution</h3>
-                    <div className="whitespace-pre-wrap leading-relaxed">
-                        {data.solution}
-                    </div>
+                    <p className="leading-relaxed whitespace-pre-wrap">{data.explanation}</p>
+                    {data.solutionImage && (
+                        <div className="p-4 bg-gray-900 rounded-lg">
+                            <Image 
+                                src={data.solutionImage} 
+                                alt="Mathematical solution" 
+                                width={800} 
+                                height={400} 
+                                className="w-full h-auto"
+                            />
+                        </div>
+                    )}
                 </div>
             );
         }
