@@ -1,22 +1,29 @@
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { ArrowRight, BookOpen, Gamepad2, Lightbulb, User, BookCopy } from "lucide-react";
+import { ArrowRight, BookOpen, Gamepad2, Lightbulb, User, BookCopy, Trophy, CheckSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { EconEduLogo } from "@/components/app-logo";
 
 const features = [
   {
-    title: "Play Game",
+    title: "Play Game / Quizzes",
     slug: "game",
-    description: "Choose subjects and start your study challenge",
+    description: "Choose a subject and test your knowledge with quizzes.",
     icon: Gamepad2,
     href: "/game"
   },
   {
+    title: "Leaderboard",
+    slug: "leaderboard",
+    description: "See how you rank against other students.",
+    icon: Trophy,
+    href: "/leaderboard"
+  },
+  {
     title: "AI Tutor",
     slug: "tutor",
-    description: "Use EcoLearn Pro's AI to explain concepts, solve problems, and more.",
+    description: "Use our AI to explain concepts, solve problems, and more.",
     icon: Lightbulb,
     href: "/tutor"
   },
@@ -29,15 +36,15 @@ const features = [
   },
   {
     title: "ECO-Dictionary",
-    slug: "tools",
-    description: "Flashcards, formulas, and other resources to supplement your learning.",
+    slug: "dictionary",
+    description: "Look up economic terms and definitions.",
     icon: BookCopy,
     href: "/dictionary"
   },
   {
     title: "Profile",
     slug: "profile",
-    description: "View your profile and progress",
+    description: "View your profile and progress.",
     icon: User,
     href: "/profile"
   }

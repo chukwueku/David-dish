@@ -34,16 +34,12 @@ export function AppSidebar() {
     }
   }, [user, loading, router]);
   
-  if (loading) {
+  if (loading || !user) {
     return (
-      <div className="flex h-screen w-full items-center justify-center">
+       <div className="hidden md:flex h-screen w-[16rem] items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin" />
       </div>
     );
-  }
-
-  if (!user) {
-    return null;
   }
 
   return (
