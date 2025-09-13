@@ -9,6 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import { getSolution } from './actions';
 import { Loader2 } from 'lucide-react';
 import { SolveEconomicsProblemOutput } from '@/ai/flows/solve-economics-problem';
+import Image from 'next/image';
 
 export default function ProblemSolverPage() {
     const [problem, setProblem] = useState('');
@@ -26,7 +27,7 @@ export default function ProblemSolverPage() {
         try {
             const response = await getSolution({ problem });
 
-            if (response.success) {
+            if (response.success && response.data) {
                 setSolution(response.data);
             } else {
                 toast({
@@ -87,8 +88,19 @@ export default function ProblemSolverPage() {
                             </div>
                         )}
                         {solution && (
-                            <div className="max-w-none whitespace-pre-wrap leading-relaxed">
-                                {solution.solution}
+                            <div className="space-y-4">
+                                <p className="leading-relaxed whitespace-pre-wrap">{solution.explanation}</p>
+                                {solution.solutionImage && (
+                                    <div className="p-4 bg-gray-900 rounded-lg">
+                                        <Image 
+                                            src={solution.solutionImage} 
+                                            alt="Mathematical solution" 
+                                            width={800} 
+                                            height={400} 
+                                            className="w-full h-auto"
+                                        />
+                                    </div>
+                                )}
                             </div>
                         )}
                     </CardContent>
