@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -21,8 +21,17 @@ export default function TutorPage() {
     const [context, setContext] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [result, setResult] = useState<ExplainEconomicConceptOutput | SolveEconomicsProblemOutput | SuggestFurtherReadingsOutput | AdvancedSolveEconomicsProblemOutput | null>(null);
+    const [audioSrc, setAudioSrc] = useState<string | null>(null);
     const { toast } = useToast();
     const audioRef = React.useRef<HTMLAudioElement | null>(null);
+
+    useEffect(() => {
+        if (audioSrc) {
+            audioRef.current = new Audio(audioSrc);
+        } else {
+            audioRef.current = null;
+        }
+    }, [audioSrc]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -30,9 +39,7 @@ export default function TutorPage() {
 
         setIsLoading(true);
         setResult(null);
-        if (audioRef.current) {
-          audioRef.current = null;
-        }
+        setAudioSrc(null);
 
         let response;
         try {
@@ -48,9 +55,8 @@ export default function TutorPage() {
 
             if (response.success) {
                 setResult(response.data);
-                if (mode === 'explain' && (response.data as ExplainEconomicConceptOutput).audioExplanation) {
-                  const audio = new Audio((response.data as ExplainEconomicConceptOutput).audioExplanation);
-                  audioRef.current = audio;
+                if (mode === 'explain' && response.data?.audioExplanation) {
+                  setAudioSrc(response.data.audioExplanation);
                 }
             } else {
                 toast({
@@ -168,6 +174,7 @@ export default function TutorPage() {
         setInput('');
         setContext('');
         setResult(null);
+        setAudioSrc(null);
     }
 
     return (
