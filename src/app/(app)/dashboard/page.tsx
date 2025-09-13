@@ -3,7 +3,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { ArrowRight, BookOpen, Gamepad2, Lightbulb, User, BookCopy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { AppLogo } from "@/components/app-logo";
+import { EconEduLogo } from "@/components/app-logo";
 
 const features = [
   {
@@ -48,7 +48,7 @@ export default function DashboardPage() {
     <div className="flex flex-col items-center justify-center h-full p-4">
       <div className="w-full max-w-md space-y-4">
         <div className="flex justify-center mb-8">
-            <AppLogo className="text-foreground" />
+            <EconEduLogo className="text-foreground" />
         </div>
       {features.map((feature) => (
         <Card key={feature.slug} className="bg-card/80 backdrop-blur-sm transition-all hover:shadow-lg">
