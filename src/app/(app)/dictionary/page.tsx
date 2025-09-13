@@ -10,6 +10,7 @@ import { DefineEconomicTermOutput } from '@/ai/flows/define-economic-term';
 
 export default function DictionaryPage() {
     const [searchTerm, setSearchTerm] = useState('');
+    const [submittedSearchTerm, setSubmittedSearchTerm] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [result, setResult] = useState<DefineEconomicTermOutput | null>(null);
     const { toast } = useToast();
@@ -19,16 +20,17 @@ export default function DictionaryPage() {
 
         setIsLoading(true);
         setResult(null);
+        setSubmittedSearchTerm(searchTerm);
 
         try {
             const response = await getDefinition({ term: searchTerm });
-            if (response.success) {
+            if (response.success && response.data) {
                 setResult(response.data);
             } else {
                 toast({
                     variant: 'destructive',
                     title: 'Error',
-                    description: response.error,
+                    description: response.error || 'Failed to get definition.',
                 });
             }
         } catch (error) {
@@ -76,7 +78,7 @@ export default function DictionaryPage() {
             {(isLoading || result) && (
                 <Card>
                     <CardHeader>
-                        <CardTitle>{isLoading ? 'Searching...' : `Definition of ${searchTerm}`}</CardTitle>
+                        <CardTitle>{isLoading ? 'Searching...' : `Definition of ${submittedSearchTerm}`}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         {isLoading && (
@@ -84,7 +86,7 @@ export default function DictionaryPage() {
                                 <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
                             </div>
                         )}
-                        {result && (
+                        {result && result.definition && (
                             <div className="prose prose-lg max-w-none dark:prose-invert leading-relaxed">
                                 <p>{result.definition}</p>
                             </div>
