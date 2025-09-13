@@ -1,12 +1,13 @@
+
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Loader2, Play, Square, Volume2 } from 'lucide-react';
+import { Loader2, Square, Volume2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { textToSpeech } from '@/ai/flows/text-to-speech';
 
-export function ReadAloudButton({ textToRead }: { textToRead: string }) {
+export function TextToSpeech({ text }: { text: string }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [audioSrc, setAudioSrc] = useState<string | null>(null);
@@ -29,11 +30,11 @@ export function ReadAloudButton({ textToRead }: { textToRead: string }) {
   }, [audioSrc]);
 
   const getAudio = async () => {
-    if (!textToRead) return;
+    if (!text) return;
 
     setIsLoading(true);
     try {
-      const response = await textToSpeech({ text: textToRead });
+      const response = await textToSpeech({ text: text });
       if (response.audio) {
         setAudioSrc(response.audio);
       } else {

@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import Image from 'next/image';
 import Link from "next/link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ReadAloudButton } from "@/components/read-aloud-button";
+import { TextToSpeech } from "@/components/text-to-speech";
 
 const lesson1Content = `Economics is a social science that studies how people allocate scarce resources to satisfy unlimited wants. This fundamental conflict between limited means and endless desires forces individuals and societies to make choices, which is the core of all economic activity. The definition by Professor L. Robbins captures this essence: "Economics is the science which studies human behavior as a relationship between ends and scarce means which have alternative uses."
 
@@ -41,14 +41,14 @@ const MicroeconomicsContent = () => (
                     <div>
                         <div className="flex items-center gap-2">
                            <h4 className="font-semibold text-lg text-foreground">Lesson 1: Nature and Methodology of Economics</h4>
-                           <ReadAloudButton textToRead={lesson1Content} />
+                           <TextToSpeech text={lesson1Content} />
                         </div>
                         <div className="text-base text-muted-foreground leading-relaxed whitespace-pre-wrap">{lesson1Content}</div>
                     </div>
                     <div>
                         <div className="flex items-center gap-2">
                            <h4 className="font-semibold text-lg text-foreground">Lesson 2: The Basic Problems of an Economy</h4>
-                           <ReadAloudButton textToRead={lesson2Content} />
+                           <TextToSpeech text={lesson2Content} />
                         </div>
                          <div className="text-base text-muted-foreground leading-relaxed whitespace-pre-wrap">{lesson2Content}</div>
                     </div>
