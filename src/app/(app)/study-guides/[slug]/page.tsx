@@ -1,5 +1,6 @@
 
 
+
 import { STUDY_MODULES } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -9,29 +10,6 @@ import Link from "next/link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { TextToSpeech } from "@/components/text-to-speech";
 
-const lesson1Content = `Economics is a social science that studies how people allocate scarce resources to satisfy unlimited wants. This fundamental conflict between limited means and endless desires forces individuals and societies to make choices, which is the core of all economic activity. The definition by Professor L. Robbins captures this essence: "Economics is the science which studies human behavior as a relationship between ends and scarce means which have alternative uses."
-
-Methodology
-Economics uses scientific methods, primarily deductive and inductive reasoning, to understand human behavior. Unlike natural sciences, it cannot rely on controlled laboratory experiments, as it deals with people. It formalizes patterns in economic behavior despite its inherent randomness.
-
-Positive vs. Normative Economics
-Positive analysis describes "what is" in the economy, focusing on facts and cause-and-effect relationships without value judgments. Normative analysis, conversely, deals with "what should be," incorporating value judgments and policy recommendations.
-
-Microeconomics vs. Macroeconomics
-Microeconomics focuses on individual economic agents like consumers and firms, analyzing their decision-making and interactions in specific markets. Macroeconomics looks at the economy as a whole, studying aggregate variables such as GNP, inflation, and unemployment.`;
-
-const lesson2Content = `Every economy must confront fundamental challenges arising from scarcity—unlimited wants versus limited resources. This tension forces societies to make critical choices, which break down into three key questions: What to produce, how to produce it, and for whom? Different economic systems, like capitalism or socialism, offer frameworks for answering these questions.
-
-1. What to Produce? (Allocation of Resources)
-Societies must decide which goods and services to create with their finite resources. This involves trade-offs, as producing more of one good means producing less of another. The Production Possibility Curve (PPC) graphically illustrates this, showing the maximum combination of two goods that can be produced with available resources. The curve's downward slope demonstrates opportunity cost—the value of the next-best alternative forgone.
-
-2. How to Produce? (Choice of Production Method)
-This question deals with selecting the most efficient production techniques. A society must decide between labor-intensive methods (more human workers) or capital-intensive methods (more machinery). This choice is influenced by the availability and cost of inputs like labor and capital. An isoquant curve shows different input combinations that yield the same output, helping firms find the most cost-effective method.
-
-3. For Whom to Produce? (Distribution of Goods)
-Once goods are produced, a society must determine their distribution among the population, which is fundamentally about income and wealth. In a market economy, this is determined by payments for resources (wages, rent, profit). In a planned economy, the government dictates distribution. This problem addresses equity and fairness.`;
-
-
 const MicroeconomicsContent = () => (
     <Accordion type="single" collapsible className="w-full" defaultValue="unit-1">
         <AccordionItem value="unit-1">
@@ -39,18 +17,28 @@ const MicroeconomicsContent = () => (
             <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
                 <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4">
                     <div>
-                        <div className="flex items-center gap-2">
-                           <h4 className="font-semibold text-lg text-foreground">Lesson 1: Nature and Methodology of Economics</h4>
-                           <TextToSpeech text={lesson1Content} />
+                        <h4 className="font-semibold text-lg text-foreground">Lesson 1: Nature and Methodology of Economics</h4>
+                        <div className="text-base text-muted-foreground leading-relaxed">
+                            <p className="mb-4">Economics is a social science that studies how people allocate scarce resources to satisfy unlimited wants. This fundamental conflict between limited means and endless desires forces individuals and societies to make choices, which is the core of all economic activity. The definition by Professor L. Robbins captures this essence: "Economics is the science which studies human behavior as a relationship between ends and scarce means which have alternative uses."</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Methodology</h5>
+                            <p className="mb-4">Economics uses scientific methods, primarily deductive and inductive reasoning, to understand human behavior. Unlike natural sciences, it cannot rely on controlled laboratory experiments, as it deals with people. It formalizes patterns in economic behavior despite its inherent randomness.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Positive vs. Normative Economics</h5>
+                            <p className="mb-4"><strong className="text-foreground">Positive analysis</strong> describes "what is" in the economy, focusing on facts and cause-and-effect relationships without value judgments. <strong className="text-foreground">Normative analysis</strong>, conversely, deals with "what should be," incorporating value judgments and policy recommendations.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Microeconomics vs. Macroeconomics</h5>
+                            <p><strong className="text-foreground">Microeconomics</strong> focuses on individual economic agents like consumers and firms, analyzing their decision-making and interactions in specific markets. <strong className="text-foreground">Macroeconomics</strong> looks at the economy as a whole, studying aggregate variables such as GNP, inflation, and unemployment.</p>
                         </div>
-                        <div className="text-base text-muted-foreground leading-relaxed whitespace-pre-wrap">{lesson1Content}</div>
                     </div>
                     <div>
-                        <div className="flex items-center gap-2">
-                           <h4 className="font-semibold text-lg text-foreground">Lesson 2: The Basic Problems of an Economy</h4>
-                           <TextToSpeech text={lesson2Content} />
+                        <h4 className="font-semibold text-lg text-foreground">Lesson 2: The Basic Problems of an Economy</h4>
+                         <div className="text-base text-muted-foreground leading-relaxed">
+                            <p className="mb-4">Every economy must confront fundamental challenges arising from scarcity—unlimited wants versus limited resources. This tension forces societies to make critical choices, which break down into three key questions: What to produce, how to produce it, and for whom? Different economic systems, like capitalism or socialism, offer frameworks for answering these questions.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">1. What to Produce? (Allocation of Resources)</h5>
+                            <p className="mb-4">Societies must decide which goods and services to create with their finite resources. This involves trade-offs, as producing more of one good means producing less of another. The <strong className="text-foreground">Production Possibility Curve (PPC)</strong> graphically illustrates this, showing the maximum combination of two goods that can be produced with available resources. The curve's downward slope demonstrates <strong className="text-foreground">opportunity cost</strong>—the value of the next-best alternative forgone.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">2. How to Produce? (Choice of Production Method)</h5>
+                            <p className="mb-4">This question deals with selecting the most efficient production techniques. A society must decide between <strong className="text-foreground">labor-intensive methods</strong> (more human workers) or <strong className="text-foreground">capital-intensive methods</strong> (more machinery). This choice is influenced by the availability and cost of inputs like labor and capital. An <strong className="text-foreground">isoquant curve</strong> shows different input combinations that yield the same output, helping firms find the most cost-effective method.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">3. For Whom to Produce? (Distribution of Goods)</h5>
+                            <p className="mb-4">Once goods are produced, a society must determine their distribution among the population, which is fundamentally about income and wealth. In a market economy, this is determined by payments for resources (wages, rent, profit). In a planned economy, the government dictates distribution. This problem addresses equity and fairness.</p>
                         </div>
-                         <div className="text-base text-muted-foreground leading-relaxed whitespace-pre-wrap">{lesson2Content}</div>
                     </div>
                 </div>
             </AccordionContent>
@@ -211,7 +199,7 @@ const MacroeconomicsContent = () => (
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-2">
-            <AccordionTrigger className="text-xl font-semibold">Part II – National Income & Accounting</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part II – National Income &amp; Accounting</AccordionTrigger>
             <AccordionContent>
                  <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
                     <h4 className="font-semibold text-lg text-foreground">Methods of measuring GDP/GNP</h4>
@@ -239,7 +227,7 @@ const MacroeconomicsContent = () => (
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-4">
-            <AccordionTrigger className="text-xl font-semibold">Part IV – Money, Inflation & Business Cycles</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part IV – Money, Inflation &amp; Business Cycles</AccordionTrigger>
             <AccordionContent>
                  <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
                     <h4 className="font-semibold text-lg text-foreground">Theories of money and interest</h4>
@@ -285,7 +273,7 @@ const MacroeconomicsContent = () => (
                     <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
                     <h4 className="font-semibold text-lg text-foreground">Monetarist vs. Keynesian approaches</h4>
                     <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">New Classical & New Keynesian economics</h4>
+                    <h4 className="font-semibold text-lg text-foreground">New Classical &amp; New Keynesian economics</h4>
                     <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
                     <h4 className="font-semibold text-lg text-foreground">Rational expectations, Real Business Cycle theory</h4>
                     <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
@@ -327,9 +315,9 @@ const DevelopmentEconomicsContent = () => (
             <AccordionTrigger className="text-xl font-semibold">Part One: Basic Problems</AccordionTrigger>
             <AccordionContent>
                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
-                    <h4 className="font-semibold text-lg text-foreground">Economics of Development: Concepts & Approaches</h4>
+                    <h4 className="font-semibold text-lg text-foreground">Economics of Development: Concepts &amp; Approaches</h4>
                     <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Economic Growth & Income Distribution: The Kuznets Hypothesis; Sustainable Development</h4>
+                    <h4 className="font-semibold text-lg text-foreground">Economic Growth &amp; Income Distribution: The Kuznets Hypothesis; Sustainable Development</h4>
                     <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
                     <h4 className="font-semibold text-lg text-foreground">Characteristics of underdeveloped countries; Obstacles to development</h4>
                     <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
@@ -337,7 +325,7 @@ const DevelopmentEconomicsContent = () => (
                     <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
                     <h4 className="font-semibold text-lg text-foreground">Patterns of structural change (Chenery’s)</h4>
                     <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Meaning & characteristics of modern economic growth</h4>
+                    <h4 className="font-semibold text-lg text-foreground">Meaning &amp; characteristics of modern economic growth</h4>
                     <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
                 </div>
             </AccordionContent>
@@ -366,7 +354,7 @@ const DevelopmentEconomicsContent = () => (
             <AccordionTrigger className="text-xl font-semibold">Part Four: Domestic Measures for Development</AccordionTrigger>
             <AccordionContent>
                  <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
-                    <h4 className="font-semibold text-lg text-foreground">Capital formation; role of agriculture & industry; monetary and fiscal policy; population, human capital; entrepreneurship; state’s role.</h4>
+                    <h4 className="font-semibold text-lg text-foreground">Capital formation; role of agriculture &amp; industry; monetary and fiscal policy; population, human capital; entrepreneurship; state’s role.</h4>
                     <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
                 </div>
             </AccordionContent>
@@ -375,7 +363,7 @@ const DevelopmentEconomicsContent = () => (
             <AccordionTrigger className="text-xl font-semibold">Part Five: International Measures</AccordionTrigger>
             <AccordionContent>
                  <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
-                    <h4 className="font-semibold text-lg text-foreground">Foreign trade & development, foreign aid & capital, multinationals, New International Economic Order, etc.</h4>
+                    <h4 className="font-semibold text-lg text-foreground">Foreign trade &amp; development, foreign aid &amp; capital, multinationals, New International Economic Order, etc.</h4>
                     <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
                 </div>
             </AccordionContent>
@@ -477,5 +465,7 @@ export default function StudyGuidePage({ params }: { params: { slug: string } })
         </div>
     );
 }
+
+    
 
     
