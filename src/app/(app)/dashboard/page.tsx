@@ -21,11 +21,11 @@ const features = [
     href: "/tutor"
   },
   {
-    title: "Study Guide",
-    slug: "study-guide",
+    title: "Study Guides",
+    slug: "study-guides",
     description: "Select a subject to start your personalized study session.",
     icon: BookOpen,
-    href: "/modules/microeconomics"
+    href: "/study-guides"
   },
   {
     title: "ECO-Dictionary",

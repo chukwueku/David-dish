@@ -1,0 +1,392 @@
+
+
+import { STUDY_MODULES } from "@/lib/data";
+import { notFound } from "next/navigation";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import Image from 'next/image';
+import Link from "next/link";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+
+const MicroeconomicsContent = () => (
+    <Accordion type="single" collapsible className="w-full" defaultValue="unit-1">
+        <AccordionItem value="unit-1">
+            <AccordionTrigger className="text-xl font-semibold">Unit 1: Introduction</AccordionTrigger>
+            <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4">
+                    <div>
+                        <h4 className="font-semibold text-lg text-foreground">Lesson 1: Nature and Methodology of Economics</h4>
+                        <div className="text-base text-muted-foreground leading-relaxed">
+                            <p className="mb-4">Economics is a social science that studies how people allocate scarce resources to satisfy unlimited wants. This fundamental conflict between limited means and endless desires forces individuals and societies to make choices, which is the core of all economic activity. The definition by Professor L. Robbins captures this essence: "Economics is the science which studies human behavior as a relationship between ends and scarce means which have alternative uses."</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Methodology</h5>
+                            <p className="mb-4">Economics uses scientific methods, primarily deductive and inductive reasoning, to understand human behavior. Unlike natural sciences, it cannot rely on controlled laboratory experiments, as it deals with people. It formalizes patterns in economic behavior despite its inherent randomness.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Positive vs. Normative Economics</h5>
+                            <p className="mb-4"><strong className="text-foreground">Positive analysis</strong> describes "what is" in the economy, focusing on facts and cause-and-effect relationships without value judgments. <strong className="text-foreground">Normative analysis</strong>, conversely, deals with "what should be," incorporating value judgments and policy recommendations.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Microeconomics vs. Macroeconomics</h5>
+                            <p><strong className="text-foreground">Microeconomics</strong> focuses on individual economic agents like consumers and firms, analyzing their decision-making and interactions in specific markets. <strong className="text-foreground">Macroeconomics</strong> looks at the economy as a whole, studying aggregate variables such as GNP, inflation, and unemployment.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold text-lg text-foreground">Lesson 2: The Basic Problems of an Economy</h4>
+                         <div className="text-base text-muted-foreground leading-relaxed">
+                            <p className="mb-4">Every economy must confront fundamental challenges arising from scarcity—unlimited wants versus limited resources. This tension forces societies to make critical choices, which break down into three key questions: What to produce, how to produce it, and for whom? Different economic systems, like capitalism or socialism, offer frameworks for answering these questions.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">1. What to Produce? (Allocation of Resources)</h5>
+                            <p className="mb-4">Societies must decide which goods and services to create with their finite resources. This involves trade-offs, as producing more of one good means producing less of another. The <strong className="text-foreground">Production Possibility Curve (PPC)</strong> graphically illustrates this, showing the maximum combination of two goods that can be produced with available resources. The curve's downward slope demonstrates <strong className="text-foreground">opportunity cost</strong>—the value of the next-best alternative forgone.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">2. How to Produce? (Choice of Production Method)</h5>
+                            <p className="mb-4">This question deals with selecting the most efficient production techniques. A society must decide between <strong className="text-foreground">labor-intensive methods</strong> (more human workers) or <strong className="text-foreground">capital-intensive methods</strong> (more machinery). This choice is influenced by the availability and cost of inputs like labor and capital. An <strong className="text-foreground">isoquant curve</strong> shows different input combinations that yield the same output, helping firms find the most cost-effective method.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">3. For Whom to Produce? (Distribution of Goods)</h5>
+                            <p className="mb-4">Once goods are produced, a society must determine their distribution among the population, which is fundamentally about income and wealth. In a market economy, this is determined by payments for resources (wages, rent, profit). In a planned economy, the government dictates distribution. This problem addresses equity and fairness.</p>
+                        </div>
+                    </div>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="unit-2">
+            <AccordionTrigger className="text-xl font-semibold">Unit 2: Demand and Supply</AccordionTrigger>
+            <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4">
+                    <div>
+                        <h4 className="font-semibold text-lg text-foreground">Lesson 1: Theory of Demand</h4>
+                        <div className="text-base text-muted-foreground leading-relaxed">
+                            <p className="mb-4">In economics, <strong className="text-foreground">demand</strong> is more than just a desire for a product; it represents the wants that consumers are both willing and able to satisfy. For demand to be effective, three conditions must be met: a consumer must have a want for the item, be willing to obtain it, and possess the necessary purchasing power to buy it.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Determinants of Demand</h5>
+                            <p className="mb-4">The quantity demanded of a good is influenced by several factors:</p>
+                            <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li><strong className="text-foreground">The Commodity's Own Price:</strong> This is the most significant factor. Generally, a lower price leads to a higher quantity demanded, and vice-versa.</li>
+                                <li><strong className="text-foreground">Prices of Related Goods:</strong>
+                                    <ul className="list-disc pl-5 mt-2">
+                                        <li><strong className="text-foreground">Substitutes:</strong> Goods that can be used in place of another (e.g., beef and chicken). If the price of a substitute rises, the demand for the original good increases.</li>
+                                        <li><strong className="text-foreground">Complements:</strong> Goods used together (e.g., cars and gasoline). If the price of a complement rises, the demand for the original good decreases.</li>
+                                    </ul>
+                                </li>
+                                <li><strong className="text-foreground">Income:</strong> For most goods (normal goods), as consumer income rises, demand increases.</li>
+                                <li><strong className="text-foreground">Tastes and Preferences:</strong> An individual's preference for a product directly affects their demand for it.</li>
+                                <li><strong className="text-foreground">Population:</strong> An increase in population generally leads to a higher demand for goods and services.</li>
+                                <li><strong className="text-foreground">Expectations:</strong> Beliefs about future prices, quality, or availability can influence current demand. For example, if a price drop is expected, current demand may fall.</li>
+                            </ul>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">The Law of Demand</h5>
+                            <p className="mb-4">The <strong className="text-foreground">Law of Demand</strong> states that, other things being equal, there is an inverse relationship between the price of a good and the quantity demanded. As the price falls, the quantity demanded rises, and as the price rises, the quantity demanded falls. This principle is based on several factors:</p>
+                            <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li><strong className="text-foreground">Common Sense:</strong> People are naturally inclined to buy more of a product at a lower price.</li>
+                                <li><strong className="text-foreground">Diminishing Marginal Utility:</strong> Each additional unit of a product consumed provides less satisfaction than the previous one. Therefore, consumers will only buy more if the price is reduced.</li>
+                                <li><strong className="text-foreground">Income and Substitution Effects:</strong>
+                                    <ul className="list-disc pl-5 mt-2">
+                                        <li><strong className="text-foreground">Income Effect:</strong> A lower price increases a consumer's purchasing power, allowing them to buy more of the product.</li>
+                                        <li><strong className="text-foreground">Substitution Effect:</strong> A lower price makes a product more attractive relative to its more expensive substitutes, encouraging consumers to switch.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Representing the Demand Relationship</h5>
+                            <p className="mb-4">The relationship between price and quantity demanded can be shown using a <strong className="text-foreground">demand schedule</strong> (a table) or a <strong className="text-foreground">demand curve</strong> (a graph). The demand curve slopes downward, visually representing the Law of Demand. It's crucial to distinguish between a <strong className="text-foreground">change in quantity demanded</strong> (a movement along the curve due to a price change) and a <strong className="text-foreground">change in demand</strong> (a shift of the entire curve due to other factors). A demand curve is also known as a willingness-and-ability-to-pay curve.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Exceptions to the Law of Demand</h5>
+                            <p className="mb-4">In some rare cases, the Law of Demand does not apply:</p>
+                            <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li><strong className="text-foreground">Giffen Goods:</strong> These are cheap, inferior goods that make up a large portion of a poor household's income. If the price of a Giffen good rises, people may paradoxically buy more of it because they can no longer afford more expensive substitutes.</li>
+                                <li><strong className="text-foreground">Veblen Goods (Prestigious Goods):</strong> These are luxury items where a higher price increases their desirability as a status symbol, leading to higher demand (e.g., rare art, designer clothing).</li>
+                                <li><strong className="text-foreground">Future Price Expectations:</strong> If consumers expect a price to rise significantly in the future, they may buy more of the good now, even if its price is currently increasing.</li>
+                            </ul>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Individual vs. Market Demand</h5>
+                            <p>The <strong className="text-foreground">market demand</strong> is the horizontal summation of all individual consumer demands. To derive the market demand curve, you add the quantities demanded by every individual at each price level. Therefore, the market demand is influenced by the same factors as individual demand, with the addition of the total number of consumers in the market. Changes in market demand, caused by factors other than the good's own price, will shift the entire market demand curve.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold text-lg text-foreground">Lesson 2: Theory of Supply</h4>
+                        <div className="text-base text-muted-foreground leading-relaxed">
+                            <p className="mb-4">In economics, <strong className="text-foreground">supply</strong> refers to the amount of a product that a producer is willing and able to produce and offer for sale at various prices over a specific period. It's important to distinguish desired sales (quantity supplied) from actual sales (quantity exchanged), as they may not always be equal.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Determinants of Quantity Supplied</h5>
+                            <p className="mb-4">The quantity of a good that firms plan to produce and sell is influenced by several key factors:</p>
+                            <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li><strong className="text-foreground">The Commodity's Own Price:</strong> This is the primary determinant. A higher price typically incentivizes producers to supply a larger quantity of the good.</li>
+                                <li><strong className="text-foreground">Prices of Related Goods in Production:</strong>
+                                    <ul className="list-disc pl-5 mt-2">
+                                        <li><strong className="text-foreground">Substitutes in Production:</strong> If the price of a substitute good (e.g., potatoes) rises, producers may shift resources to produce more of it, thereby decreasing the supply of the original good (e.g., wheat).</li>
+                                        <li><strong className="text-foreground">Complements in Production:</strong> These are goods produced together (e.g., beef and cowhide). An increase in the price of one complement increases the supply of the other.</li>
+                                    </ul>
+                                </li>
+                                <li><strong className="text-foreground">Prices of Factors of Production:</strong> An increase in the cost of inputs like labor, raw materials, or capital will increase the cost of production, leading to a decrease in supply.</li>
+                                 <li><strong className="text-foreground">The Goals of the Firm:</strong> While profit maximization is the primary goal, firms might also consider risk, size, or social image, which can influence their supply decisions.</li>
+                                <li><strong className="text-foreground">The State of Technology:</strong> Technological advancements that lower production costs or improve efficiency will increase supply.</li>
+                                <li><strong className="text-foreground">Expected Future Prices:</strong> If producers expect the price of their product to rise in the future, they may reduce the current supply to sell more later at the higher price.</li>
+                                <li><strong className="text-foreground">Number of Suppliers:</strong> An increase in the number of firms in the market leads to a greater market supply.</li>
+                                <li><strong className="text-foreground">Taxes and Subsidies:</strong> Taxes on production increase costs and reduce supply, while subsidies lower costs and increase supply.</li>
+                            </ul>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">The Law of Supply</h5>
+                            <p className="mb-4">The <strong className="text-foreground">Law of Supply</strong> states that, other things being equal, there is a direct relationship between the price of a good and the quantity supplied. As the price rises, the quantity supplied increases, and as the price falls, the quantity supplied decreases. This occurs because producers are willing to incur higher opportunity costs to produce more of a good only if they are compensated with a higher price.</p>
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Representing the Supply Relationship</h5>
+                             <p className="mb-4">The relationship between price and quantity supplied is depicted using a <strong className="text-foreground">supply schedule</strong> (a table) and a <strong className="text-foreground">supply curve</strong> (a graph). The supply curve is typically upward-sloping. It's vital to differentiate between a <strong className="text-foreground">change in quantity supplied</strong> (a movement along the curve from a price change) and a <strong className="text-foreground">change in supply</strong> (a shift of the entire curve from other factors).</p>
+                             <h5 className="font-semibold text-md mb-2 text-foreground">Market Supply</h5>
+                            <p>The <strong className="text-foreground">market supply</strong> is the horizontal summation of the quantities supplied by all individual producers in the market at each price. Its determinants are the same as for individual supply, but also include the total number of suppliers. Changes in these determinants can shift the entire market supply curve.</p>
+                        </div>
+                    </div>
+                     <div>
+                        <h4 className="font-semibold text-lg text-foreground">Lesson 3: Price Determination: Equilibrium of Demand and Supply</h4>
+                        <div className="text-base text-muted-foreground leading-relaxed">
+                            <p className="mb-4">In a free market, price acts as a regulator, coordinating the decisions of buyers and sellers. While consumers and producers have desired quantities they wish to buy or sell at various prices, these desires don't always align. <strong className="text-foreground">Equilibrium</strong> is the point where these opposing forces balance. The <strong className="text-foreground">equilibrium price</strong> is the unique price where the quantity demanded by consumers equals the quantity supplied by producers. This is also called the market-clearing price because there is no leftover surplus or unmet shortage.</p>
+                            
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Disequilibrium: Surplus and Shortage</h5>
+                            <p className="mb-4">When the market price is not at equilibrium, a state of disequilibrium occurs:</p>
+                            <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li><strong className="text-foreground">Excess Supply (Surplus):</strong> If the price is set above the equilibrium price, producers will supply more of the good than consumers are willing to buy. This surplus creates downward pressure on the price as sellers compete to offload their excess inventory. The price will fall until it reaches equilibrium.</li>
+                                <li><strong className="text-foreground">Excess Demand (Shortage):</strong> If the price is below the equilibrium price, consumers will demand more of the good than producers are supplying. This shortage leads to upward pressure on the price, as buyers may be willing to pay more to get the product. The price will rise until it reaches equilibrium.</li>
+                            </ul>
+
+                            <h5 className="font-semibold text-md mb-2 text-foreground">Effects of Changes in Demand and Supply</h5>
+                            <p className="mb-4">The equilibrium point can change if either the demand or supply curve shifts:</p>
+                            <ul className="list-disc pl-5 mb-4 space-y-2">
+                                <li><strong className="text-foreground">Change in Demand:</strong> An increase in demand (a rightward shift of the demand curve) leads to a higher equilibrium price and a higher equilibrium quantity. A decrease in demand (a leftward shift) causes a lower equilibrium price and quantity.</li>
+                                <li><strong className="text-foreground">Change in Supply:</strong> An increase in supply (a rightward shift of the supply curve) results in a lower equilibrium price and a higher equilibrium quantity. A decrease in supply (a leftward shift) leads to a higher equilibrium price and a lower equilibrium quantity.</li>
+                                <li><strong className="text-foreground">Simultaneous Changes:</strong> When both curves shift, the effect on price and quantity depends on the direction and magnitude of the shifts. For example, if both demand and supply increase by the same amount, the equilibrium quantity will increase, but the price may remain unchanged.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="unit-3">
+            <AccordionTrigger className="text-xl font-semibold">Unit 3: Elasticity of Demand</AccordionTrigger>
+            <AccordionContent>
+                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="unit-4">
+            <AccordionTrigger className="text-xl font-semibold">Unit 4: Consumer Behavior</AccordionTrigger>
+            <AccordionContent>
+                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            </AccordionContent>
+        </AccordionItem>
+         <AccordionItem value="unit-5">
+            <AccordionTrigger className="text-xl font-semibold">Unit 5: Production, Cost and Supply</AccordionTrigger>
+            <AccordionContent>
+                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="unit-6">
+            <AccordionTrigger className="text-xl font-semibold">Unit 6: Perfect Competition</AccordionTrigger>
+            <AccordionContent>
+                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="unit-7">
+            <AccordionTrigger className="text-xl font-semibold">Unit 7: Monopoly</AccordionTrigger>
+            <AccordionContent>
+                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="unit-8">
+            <AccordionTrigger className="text-xl font-semibold">Unit 8: Monopolistic Competition and Oligopoly</AccordionTrigger>
+            <AccordionContent>
+                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            </AccordionContent>
+        </AccordionItem>
+    </Accordion>
+);
+
+const MacroeconomicsContent = () => (
+    <Accordion type="single" collapsible className="w-full" defaultValue="part-1">
+        <AccordionItem value="part-1">
+            <AccordionTrigger className="text-xl font-semibold">Part I – Introduction</AccordionTrigger>
+            <AccordionContent>
+                <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Meaning, scope, and importance of macroeconomics</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Micro vs. macroeconomics</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">National income: concepts, measurement, and limitations</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-2">
+            <AccordionTrigger className="text-xl font-semibold">Part II – National Income & Accounting</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Methods of measuring GDP/GNP</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Problems in measurement</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Circular flow of income</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-3">
+            <AccordionTrigger className="text-xl font-semibold">Part III – Macroeconomic Theories</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Classical theory of employment</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Keynesian theory of income and employment</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Consumption function, investment function</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                     <h4 className="font-semibold text-lg text-foreground">Multiplier and accelerator</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-4">
+            <AccordionTrigger className="text-xl font-semibold">Part IV – Money, Inflation & Business Cycles</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Theories of money and interest</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Inflation, deflation, stagflation</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Business cycles: causes and theories</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-5">
+            <AccordionTrigger className="text-xl font-semibold">Part V – Growth Models</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Harrod–Domar model</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Solow–Swan model</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Endogenous growth theory</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-6">
+            <AccordionTrigger className="text-xl font-semibold">Part VI – Macroeconomic Policies</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Monetary policy: tools and effectiveness</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Fiscal policy: objectives and instruments</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Stabilization policies</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-7">
+            <AccordionTrigger className="text-xl font-semibold">Part VII – Modern Macroeconomics</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">IS–LM analysis</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Monetarist vs. Keynesian approaches</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">New Classical & New Keynesian economics</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Rational expectations, Real Business Cycle theory</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-8">
+            <AccordionTrigger className="text-xl font-semibold">Part VIII – Open Economy Macroeconomics</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Balance of payments</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Exchange rate determination</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Mundell–Fleming model</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-9">
+            <AccordionTrigger className="text-xl font-semibold">Part IX – Contemporary Issues</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Complex multipliers</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Saving–investment dynamics</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Policy debates in modern macroeconomics</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+    </Accordion>
+);
+
+
+const DefaultModuleContent = ({ module }: { module: (typeof STUDY_MODULES)[0] }) => (
+    <>
+        <p className="text-lg text-muted-foreground mb-6">This is a comprehensive study module for {module.title}. Below you will find chapters, subtopics, practice problems, and real-world applications to help you master this area of economics.</p>
+        
+        <div className="aspect-video overflow-hidden rounded-lg border">
+            <Image
+                src="https://picsum.photos/1200/400"
+                data-ai-hint="economics chart"
+                alt="Abstract chart representing economic data"
+                width={1200}
+                height={400}
+                className="object-cover w-full h-full"
+            />
+        </div>
+
+        <h2 className="text-2xl font-bold mt-8 mb-4 border-b pb-2">Chapter 1: Introduction to {module.title}</h2>
+        <p className="mb-4 leading-relaxed">This chapter provides a foundational understanding of the key principles and concepts within {module.title}. We will explore the basic terminology, theoretical frameworks, and historical context that are essential for further study in this field.</p>
+
+        <h3 className="text-xl font-semibold mt-6 mb-3">1.1 Core Concepts</h3>
+        <p className="mb-4 leading-relaxed">Here, we delve into the fundamental ideas that form the backbone of {module.title}. Understanding these core concepts is crucial for analyzing economic behavior and market dynamics. We will cover topics such as scarcity, opportunity cost, and the forces of supply and demand.</p>
+
+        <h2 className="text-2xl font-bold mt-8 mb-4 border-b pb-2">Chapter 2: Advanced Topics</h2>
+        <p className="leading-relaxed">Building on the introductory material, this chapter explores more complex theories and applications. We will examine advanced models, policy implications, and contemporary research areas, providing a deeper and more nuanced perspective on the subject.</p>
+    </>
+);
+
+
+export default function StudyGuidePage({ params }: { params: { slug: string } }) {
+    const module = STUDY_MODULES.find((m) => m.slug === params.slug);
+
+    if (!module) {
+        notFound();
+    }
+    
+    return (
+        <div className="space-y-6">
+            <Breadcrumb>
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                        <BreadcrumbLink asChild>
+                          <Link href="/dashboard">Dashboard</Link>
+                        </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                     <BreadcrumbItem>
+                        <BreadcrumbLink asChild>
+                          <Link href="/study-guides">Study Guides</Link>
+                        </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                        <BreadcrumbPage>{module.title}</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </Breadcrumb>
+            
+            <Card>
+                <CardHeader>
+                    <div className="flex items-center gap-4">
+                        <div className="bg-muted p-3 rounded-full">
+                           <module.icon className="w-10 h-10 text-primary" />
+                        </div>
+                        <div>
+                            <CardTitle className="text-3xl">{module.title}</CardTitle>
+                            <CardDescription className="text-base mt-1">{module.description}</CardDescription>
+                        </div>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                    <h2 className="text-2xl font-bold mb-4 border-b pb-2">Contents</h2>
+                    {module.slug === 'microeconomics' ? (
+                        <MicroeconomicsContent />
+                    ) : module.slug === 'macroeconomics' ? (
+                        <MacroeconomicsContent />
+                    ) : (
+                        <DefaultModuleContent module={module} />
+                    )}
+                </CardContent>
+            </Card>
+        </div>
+    );
+}

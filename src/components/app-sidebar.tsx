@@ -49,12 +49,12 @@ export function AppSidebar() {
           <SidebarSeparator />
 
           <SidebarGroup>
-              <SidebarGroupLabel>Study Modules</SidebarGroupLabel>
+              <SidebarGroupLabel>Study Guides</SidebarGroupLabel>
               <SidebarMenu>
                   {STUDY_MODULES.map((module) => (
                       <SidebarMenuItem key={module.slug}>
-                          <SidebarMenuButton href={`/modules/${module.slug}`} isActive={pathname === `/modules/${module.slug}`} asChild tooltip={{children: module.title}}>
-                              <Link href={`/modules/${module.slug}`}><module.icon /><span>{module.title}</span></Link>
+                          <SidebarMenuButton href={`/study-guides/${module.slug}`} isActive={pathname === `/study-guides/${module.slug}`} asChild tooltip={{children: module.title}}>
+                              <Link href={`/study-guides/${module.slug}`}><module.icon /><span>{module.title}</span></Link>
                           </SidebarMenuButton>
                       </SidebarMenuItem>
                   ))}
