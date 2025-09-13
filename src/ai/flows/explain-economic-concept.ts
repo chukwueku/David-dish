@@ -33,6 +33,26 @@ const prompt = ai.definePrompt({
   name: 'explainEconomicConceptPrompt',
   input: {schema: ExplainEconomicConceptInputSchema},
   output: {schema: ExplainEconomicConceptOutputSchema},
+  config: {
+    safetySettings: [
+        {
+            category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+        {
+            category: 'HARM_CATEGORY_HATE_SPEECH',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+        {
+            category: 'HARM_CATEGORY_HARASSMENT',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+        {
+            category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+    ],
+  },
   prompt: `You are an AI tutor specializing in economics. Your task is to explain the economic concept provided by the student in simple and easy-to-understand terms.
 
 Economic Concept: {{{concept}}}

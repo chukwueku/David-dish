@@ -29,6 +29,26 @@ const prompt = ai.definePrompt({
   name: 'solveEconomicsProblemPrompt',
   input: {schema: SolveEconomicsProblemInputSchema},
   output: {schema: SolveEconomicsProblemOutputSchema},
+  config: {
+    safetySettings: [
+        {
+            category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+        {
+            category: 'HARM_CATEGORY_HATE_SPEECH',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+        {
+            category: 'HARM_CATEGORY_HARASSMENT',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+        {
+            category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+    ],
+  },
   prompt: `You are an expert economics tutor. Your goal is to help students improve their problem-solving skills by walking them through the solution step by step.
 
   Solve the following economics problem, showing each step clearly. IMPORTANT: Your entire response must be a single string. Each new step in your solution MUST start on a new line (use '\\n').
@@ -70,6 +90,26 @@ const advancedPrompt = ai.definePrompt({
   name: 'solveAdvancedEconomicsProblemPrompt',
   input: {schema: AdvancedSolveEconomicsProblemInputSchema},
   output: {schema: AdvancedSolveEconomicsProblemOutputSchema},
+  config: {
+    safetySettings: [
+        {
+            category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+        {
+            category: 'HARM_CATEGORY_HATE_SPEECH',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+        {
+            category: 'HARM_CATEGORY_HARASSMENT',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+        {
+            category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+    ],
+  },
   prompt: `You are an expert in economics, statistics, and econometrics. Your task is to solve a complex problem, providing a detailed, step-by-step explanation suitable for an advanced student or researcher.
 
 Problem: {{{problem}}}
