@@ -53,9 +53,9 @@ export default function TutorPage() {
                 response = await getReadings({ topic: input });
             }
 
-            if (response.success) {
+            if (response.success && response.data) {
                 setResult(response.data);
-                if (mode === 'explain' && response.data?.audioExplanation) {
+                if (mode === 'explain' && 'audioExplanation' in response.data && response.data.audioExplanation) {
                   setAudioSrc(response.data.audioExplanation);
                 }
             } else {
@@ -78,7 +78,14 @@ export default function TutorPage() {
     
     const playAudio = () => {
         if (audioRef.current) {
-            audioRef.current.play();
+            audioRef.current.play().catch(err => {
+                console.error("Audio play failed:", err);
+                toast({
+                    variant: 'destructive',
+                    title: 'Audio Error',
+                    description: 'Could not play audio.',
+                });
+            });
         }
     };
 
@@ -97,7 +104,7 @@ export default function TutorPage() {
                             </Button>
                         )}
                     </div>
-                    <p className="whitespace-pre-wrap leading-relaxed">{data.explanation}</p>
+                    <div className="whitespace-pre-wrap leading-relaxed">{data.explanation}</div>
                 </div>
             );
         }
@@ -187,11 +194,11 @@ export default function TutorPage() {
                 <CardContent>
                     <form onSubmit={handleSubmit}>
                         <Tabs value={mode} onValueChange={handleModeChange} className="w-full">
-                            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4">
-                                <TabsTrigger value="explain">Explain</TabsTrigger>
-                                <TabsTrigger value="solve">Solve</TabsTrigger>
-                                <TabsTrigger value="advanced-solve">Advanced</TabsTrigger>
-                                <TabsTrigger value="suggest">Suggest</TabsTrigger>
+                            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto">
+                                <TabsTrigger value="explain" className="py-2">Explain</TabsTrigger>
+                                <TabsTrigger value="solve" className="py-2">Solve</TabsTrigger>
+                                <TabsTrigger value="advanced-solve" className="py-2">Advanced</TabsTrigger>
+                                <TabsTrigger value="suggest" className="py-2">Suggest</TabsTrigger>
                             </TabsList>
                         </Tabs>
                         <div className="grid w-full items-center gap-4 mt-4">
