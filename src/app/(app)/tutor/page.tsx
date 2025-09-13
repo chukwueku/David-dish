@@ -24,6 +24,7 @@ export default function TutorPage() {
     const [result, setResult] = useState<ExplainEconomicConceptOutput | SolveEconomicsProblemOutput | SuggestFurtherReadingsOutput | AdvancedSolveEconomicsProblemOutput | null>(null);
     const [audioSrc, setAudioSrc] = useState<string | null>(null);
     const audioRef = useRef<HTMLAudioElement | null>(null);
+    const { toast } = useToast();
 
     useEffect(() => {
         if (audioSrc) {
