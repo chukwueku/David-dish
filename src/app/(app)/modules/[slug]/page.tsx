@@ -181,6 +181,132 @@ const MicroeconomicsContent = () => (
     </Accordion>
 );
 
+const MacroeconomicsContent = () => (
+    <Accordion type="single" collapsible className="w-full" defaultValue="part-1">
+        <AccordionItem value="part-1">
+            <AccordionTrigger className="text-xl font-semibold">Part I – Introduction</AccordionTrigger>
+            <AccordionContent>
+                <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Meaning, scope, and importance of macroeconomics</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Micro vs. macroeconomics</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">National income: concepts, measurement, and limitations</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-2">
+            <AccordionTrigger className="text-xl font-semibold">Part II – National Income & Accounting</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Methods of measuring GDP/GNP</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Problems in measurement</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Circular flow of income</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-3">
+            <AccordionTrigger className="text-xl font-semibold">Part III – Macroeconomic Theories</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Classical theory of employment</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Keynesian theory of income and employment</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Consumption function, investment function</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                     <h4 className="font-semibold text-lg text-foreground">Multiplier and accelerator</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-4">
+            <AccordionTrigger className="text-xl font-semibold">Part IV – Money, Inflation & Business Cycles</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Theories of money and interest</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Inflation, deflation, stagflation</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Business cycles: causes and theories</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-5">
+            <AccordionTrigger className="text-xl font-semibold">Part V – Growth Models</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Harrod–Domar model</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Solow–Swan model</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Endogenous growth theory</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-6">
+            <AccordionTrigger className="text-xl font-semibold">Part VI – Macroeconomic Policies</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Monetary policy: tools and effectiveness</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Fiscal policy: objectives and instruments</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Stabilization policies</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-7">
+            <AccordionTrigger className="text-xl font-semibold">Part VII – Modern Macroeconomics</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">IS–LM analysis</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Monetarist vs. Keynesian approaches</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">New Classical & New Keynesian economics</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Rational expectations, Real Business Cycle theory</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-8">
+            <AccordionTrigger className="text-xl font-semibold">Part VIII – Open Economy Macroeconomics</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Balance of payments</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Exchange rate determination</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Mundell–Fleming model</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-9">
+            <AccordionTrigger className="text-xl font-semibold">Part IX – Contemporary Issues</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Complex multipliers</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Saving–investment dynamics</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Policy debates in modern macroeconomics</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+    </Accordion>
+);
+
 
 const DefaultModuleContent = ({ module }: { module: (typeof STUDY_MODULES)[0] }) => (
     <>
@@ -248,6 +374,8 @@ export default function ModulePage({ params }: { params: { slug: string } }) {
                     <h2 className="text-2xl font-bold mb-4 border-b pb-2">Contents</h2>
                     {module.slug === 'microeconomics' ? (
                         <MicroeconomicsContent />
+                    ) : module.slug === 'macroeconomics' ? (
+                        <MacroeconomicsContent />
                     ) : (
                         <DefaultModuleContent module={module} />
                     )}
