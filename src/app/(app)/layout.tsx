@@ -1,36 +1,10 @@
 
-"use client";
-
-import { useAuth } from "@/hooks/use-auth";
-import { useRouter, usePathname } from "next/navigation";
-import React from "react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { Loader2 } from "lucide-react";
+import React from "react";
+import Loading from "./loading";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const { user, loading } = useAuth();
-  const router = useRouter();
-  const pathname = usePathname();
-
-  React.useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login');
-    }
-  }, [user, loading, router]);
-  
-  if (loading) {
-    return (
-      <div className="flex h-screen w-full items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin" />
-      </div>
-    );
-  }
-
-  if (!user) {
-    return null;
-  }
-
   return (
     <>
       <AppSidebar />
@@ -39,7 +13,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <SidebarTrigger />
         </header>
         <div className="py-6">
-          {children}
+          <React.Suspense fallback={<Loading />}>
+            {children}
+          </React.Suspense>
         </div>
       </main>
     </>
