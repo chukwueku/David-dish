@@ -31,7 +31,7 @@ const prompt = ai.definePrompt({
   output: {schema: SolveEconomicsProblemOutputSchema},
   prompt: `You are an expert economics tutor. Your goal is to help students improve their problem-solving skills by walking them through the solution step by step.
 
-  Solve the following economics problem, showing each step clearly:
+  Solve the following economics problem, showing each step clearly. IMPORTANT: Each new step must start on a new paragraph.
 
   Problem: {{{problem}}}`,
 });
@@ -82,7 +82,7 @@ Additional Context/Data:
 Please provide the following in your response:
 1.  **Model (if applicable):** Clearly state the economic or econometric model you are using.
 2.  **Assumptions:** List any assumptions you are making to solve the problem.
-3.  **Step-by-Step Solution:** Break down the solution into clear, logical steps. Include all relevant formulas, calculations, and interpretations of the results. Your final output for the solution should be a single string.
+3.  **Step-by-Step Solution:** Break down the solution into clear, logical steps. Include all relevant formulas, calculations, and interpretations of the results. Your final output for the solution should be a single string. IMPORTANT: Each new step must start on a new paragraph.
 4.  **Data Formatting:** If you need to present data in a table, YOU MUST use Markdown table format.
 `,
 });
