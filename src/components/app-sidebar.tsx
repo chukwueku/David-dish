@@ -21,6 +21,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LayoutDashboard } from "lucide-react";
 import React from "react";
 import { useUser } from "@/hooks/use-auth";
+import { ThemeSwitcher } from "./theme-switcher";
 
 export function AppSidebar() {
   const pathname = usePathname();
@@ -78,18 +79,21 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter>
         <SidebarSeparator />
-        <Link href="/profile">
-            <div className="flex items-center gap-3 p-2 hover:bg-sidebar-accent rounded-md cursor-pointer transition-colors">
-              <Avatar className="h-9 w-9">
-                <AvatarImage src={user.photoURL ?? "https://picsum.photos/100"} data-ai-hint="person avatar" alt="User Avatar" />
-                <AvatarFallback>{user.name?.charAt(0) ?? 'U'}</AvatarFallback>
-              </Avatar>
-              <div className="flex flex-col text-sm">
-                  <span className="font-medium text-sidebar-foreground">{user.name}</span>
-                  <span className="text-xs text-sidebar-foreground/70">{user.email}</span>
-              </div>
-            </div>
-        </Link>
+        <div className="flex items-center gap-2 p-2">
+            <Link href="/profile" className="flex-1">
+                <div className="flex items-center gap-3 hover:bg-sidebar-accent rounded-md cursor-pointer transition-colors p-1">
+                  <Avatar className="h-9 w-9">
+                    <AvatarImage src={user.photoURL ?? "https://picsum.photos/100"} data-ai-hint="person avatar" alt="User Avatar" />
+                    <AvatarFallback>{user.name?.charAt(0) ?? 'U'}</AvatarFallback>
+                  </Avatar>
+                  <div className="flex flex-col text-sm">
+                      <span className="font-medium text-sidebar-foreground">{user.name}</span>
+                      <span className="text-xs text-sidebar-foreground/70">{user.email}</span>
+                  </div>
+                </div>
+            </Link>
+            <ThemeSwitcher />
+        </div>
       </SidebarFooter>
     </Sidebar>
   );
