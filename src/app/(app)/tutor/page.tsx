@@ -187,7 +187,7 @@ export default function TutorPage() {
                 <CardContent>
                     <form onSubmit={handleSubmit}>
                         <Tabs value={mode} onValueChange={handleModeChange} className="w-full">
-                            <TabsList className="grid w-full grid-cols-4">
+                            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4">
                                 <TabsTrigger value="explain">Explain</TabsTrigger>
                                 <TabsTrigger value="solve">Solve</TabsTrigger>
                                 <TabsTrigger value="advanced-solve">Advanced</TabsTrigger>
