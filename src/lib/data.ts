@@ -14,6 +14,7 @@ export const TOOLS_LINKS = [
     { href: "/game", label: "Play Game", icon: Gamepad2 },
     { href: "/tutor", label: "AI Tutor", icon: Lightbulb },
     { href: "/dictionary", label: "Dictionary", icon: BookCopy },
+    { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
     { href: "/case-studies", label: "Case Studies", icon: Briefcase },
     { href: "/quizzes", label: "Quizzes", icon: CheckSquare },
     { href: "/profile", label: "Profile", icon: User },
@@ -318,4 +319,5 @@ export const MICROECONOMICS_STRUCTURE = MICROECONOMICS_UNITS.map(unit => ({
         questions: lesson.questions,
     }))
 }));
+
 
