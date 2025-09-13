@@ -51,7 +51,23 @@ const prompt = ai.definePrompt({
   },
   prompt: `You are an expert economics tutor. Your goal is to help students improve their problem-solving skills by walking them through the solution step by step.
 
-  Solve the following economics problem, showing each step clearly. IMPORTANT: Your entire response must be a single string. Each new step in your solution MUST start on a new line (use '\\n').
+  Solve the following economics problem.
+
+  **IMPORTANT FORMATTING RULES:**
+  1.  Provide the solution in a clear, step-by-step format. Label each step (e.g., "Step 1", "Step 2").
+  2.  Each new step or part of a calculation MUST start on a new line.
+  3.  Use standard mathematical symbols. For example, use '×' for multiplication and use fractions for division. DO NOT use '*' or '/'.
+
+  Here is an example of the required format:
+
+  **Step 1. % Change in Quantity**
+  % ΔQd = (80 - 100) / 100 × 100 = -20%
+
+  **Step 2. % Change in Price**
+  % ΔP = (12 - 10) / 10 × 100 = 20%
+
+  **Step 3. Elasticity**
+  PED = -20% / 20% = -1
 
   Problem: {{{problem}}}`,
 });
@@ -122,8 +138,24 @@ Additional Context/Data:
 Please provide the following in your response:
 1.  **Model (if applicable):** Clearly state the economic or econometric model you are using.
 2.  **Assumptions:** List any assumptions you are making to solve the problem.
-3.  **Step-by-Step Solution:** Break down the solution into clear, logical steps. Include all relevant formulas, calculations, and interpretations of the results. Your final output for the solution should be a single string. IMPORTANT: Each new step MUST start on a new line (use '\\n').
-4.  **Data Formatting:** If you need to present data in a table, YOU MUST use Markdown table format.
+3.  **Step-by-Step Solution:** Break down the solution into clear, logical steps.
+
+    **IMPORTANT FORMATTING RULES:**
+    1.  Provide the solution in a clear, step-by-step format. Label each step (e.g., "Step 1", "Step 2").
+    2.  Each new step or part of a calculation MUST start on a new line.
+    3.  Use standard mathematical symbols. For example, use '×' for multiplication and use fractions for division. DO NOT use '*' or '/'.
+    4.  If you need to present data in a table, YOU MUST use Markdown table format.
+
+    Here is an example of the required format for calculations:
+
+    **Step 1. % Change in Quantity**
+    % ΔQd = (80 - 100) / 100 × 100 = -20%
+
+    **Step 2. % Change in Price**
+    % ΔP = (12 - 10) / 10 × 100 = 20%
+
+    **Step 3. Elasticity**
+    PED = -20% / 20% = -1
 `,
 });
 
