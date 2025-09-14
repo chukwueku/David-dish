@@ -1,7 +1,7 @@
 
 
 import { db } from '@/lib/firebase';
-import { doc, setDoc, getDoc, updateDoc, increment, collection, query, orderBy, limit, getDocs } from 'firebase/firestore';
+import { doc, setDoc, getDoc, updateDoc, increment, collection, query, orderBy, limit, getDocs, serverTimestamp, where } from 'firebase/firestore';
 import { User } from 'firebase/auth';
 
 export interface UserData {
@@ -15,6 +15,18 @@ export interface UserData {
 }
 
 export type AppUser = (User & UserData) | null;
+
+export interface ScoreData {
+    id: string;
+    userId: string;
+    lessonId: string;
+    score: number;
+    timestamp: Date;
+}
+
+export interface LeaderboardEntry extends ScoreData {
+    user?: UserData;
+}
 
 export async function createUser(uid: string, data: Omit<UserData, 'uid'>) {
     return setDoc(doc(db, 'users', uid), {
@@ -32,20 +44,47 @@ export async function getUser(uid:string): Promise<UserData | null> {
     return null;
 }
 
-export async function updateUserPoints(uid: string, points: number) {
-    const userRef = doc(db, 'users', uid);
-    return updateDoc(userRef, {
-        points: increment(points)
+export async function saveQuizScore(userId: string, lessonId: string, score: number) {
+    const scoreId = `${userId}_${lessonId}_${Date.now()}`;
+    const scoreRef = doc(db, 'scores', scoreId);
+    await setDoc(scoreRef, {
+        userId,
+        lessonId,
+        score,
+        timestamp: serverTimestamp(),
+    });
+
+    // Also update the total points on the user document
+    const userRef = doc(db, 'users', userId);
+    await updateDoc(userRef, {
+        points: increment(score)
     });
 }
 
-export async function getLeaderboardUsers(limitCount = 10): Promise<UserData[]> {
-    const usersRef = collection(db, 'users');
-    const q = query(usersRef, orderBy('points', 'desc'), limit(limitCount));
+export async function getLeaderboardScores(limitCount = 10): Promise<LeaderboardEntry[]> {
+    const scoresRef = collection(db, 'scores');
+    const q = query(scoresRef, orderBy('score', 'desc'), limit(limitCount));
     const querySnapshot = await getDocs(q);
-    const users: UserData[] = [];
+    
+    const scores: LeaderboardEntry[] = [];
+    const userPromises: Promise<UserData | null>[] = [];
+
     querySnapshot.forEach((doc) => {
-        users.push({ uid: doc.id, ...doc.data() } as UserData);
+        const data = doc.data();
+        scores.push({ id: doc.id, ...data } as LeaderboardEntry);
+        userPromises.push(getUser(data.userId));
     });
-    return users;
+
+    const users = await Promise.all(userPromises);
+    const userMap = new Map<string, UserData>();
+    users.forEach(user => {
+        if(user) {
+            userMap.set(user.uid, user);
+        }
+    });
+
+    return scores.map(score => ({
+        ...score,
+        user: userMap.get(score.userId),
+    }));
 }

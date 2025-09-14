@@ -56,7 +56,7 @@ const Quiz = ({ questions, lessonTitle, onRestart, userId }: { questions: Questi
     const handleFinish = async () => {
         const pointsEarned = score;
         if (pointsEarned > 0 && userId) {
-            const response = await saveQuizScore(userId, pointsEarned);
+            const response = await saveQuizScore(userId, lessonTitle, pointsEarned);
             if (response.success) {
                 toast({
                     title: "Score Saved!",
