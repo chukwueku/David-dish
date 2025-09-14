@@ -76,7 +76,7 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
         if (!isAnswered) {
             if (selectedAnswer) {
                 if (isCorrect) {
-                    setScore(prev => prev + 1);
+                    setScore(prev => prev + 10);
                 }
                 setIsAnswered(true);
             }
@@ -117,9 +117,9 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
                 </CardHeader>
                 <CardContent>
                     <p className="text-4xl font-bold mb-2">
-                        {score} / {questions.length}
+                        {score} / {questions.length * 10}
                     </p>
-                    <p className="text-muted-foreground mb-6">You scored {Math.round((score / questions.length) * 100)}%!</p>
+                    <p className="text-muted-foreground mb-6">You answered {score / 10} out of {questions.length} questions correctly!</p>
                     <div className="flex gap-4 justify-center">
                         <Button onClick={handleQuizRestart}>Play Again</Button>
                         <Button asChild variant="outline" onClick={handleRestartAndChooseLesson}>
