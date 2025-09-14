@@ -45,7 +45,7 @@ export async function getLeaderboardUsers(limitCount = 10): Promise<UserData[]> 
     const querySnapshot = await getDocs(q);
     const users: UserData[] = [];
     querySnapshot.forEach((doc) => {
-        users.push(doc.data() as UserData);
+        users.push({ uid: doc.id, ...doc.data() } as UserData);
     });
     return users;
 }

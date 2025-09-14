@@ -2,18 +2,16 @@
 'use server';
 
 import { updateUserPoints } from "@/services/user";
-import { auth } from "@/lib/firebase";
 
-export async function saveQuizScore(score: number) {
-    const user = auth.currentUser;
-    if (user) {
-        try {
-            await updateUserPoints(user.uid, score);
-            return { success: true };
-        } catch (error) {
-            console.error("Error updating points:", error);
-            return { success: false, error: "Failed to save score." };
-        }
+export async function saveQuizScore(uid: string, score: number) {
+    if (!uid) {
+        return { success: false, error: "User not authenticated." };
     }
-    return { success: false, error: "User not authenticated." };
+    try {
+        await updateUserPoints(uid, score);
+        return { success: true };
+    } catch (error) {
+        console.error("Error updating points:", error);
+        return { success: false, error: "Failed to save score." };
+    }
 }

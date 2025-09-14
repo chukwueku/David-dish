@@ -16,6 +16,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ArrowRight } from "lucide-react";
 import { saveQuizScore } from "./actions";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
 
 type Question = {
     question: string;
@@ -34,7 +35,7 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 };
 
 
-const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], lessonTitle: string, onRestart: () => void }) => {
+const Quiz = ({ questions, lessonTitle, onRestart, userId }: { questions: Question[], lessonTitle: string, onRestart: () => void, userId: string | undefined }) => {
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
     const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
     const [isAnswered, setIsAnswered] = useState(false);
@@ -54,8 +55,8 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
 
     const handleFinish = async () => {
         const pointsEarned = score;
-        if (pointsEarned > 0) {
-            const response = await saveQuizScore(pointsEarned);
+        if (pointsEarned > 0 && userId) {
+            const response = await saveQuizScore(userId, pointsEarned);
             if (response.success) {
                 toast({
                     title: "Score Saved!",
@@ -197,6 +198,7 @@ const Quiz = ({ questions, lessonTitle, onRestart }: { questions: Question[], le
 export default function MicroeconomicsGamePage() {
     const module = STUDY_MODULES.find((m) => m.slug === 'microeconomics');
     const [selectedLesson, setSelectedLesson] = useState<{title: string, questions: Question[]} | null>(null);
+    const { user } = useAuth();
 
     if (!module) {
         notFound();
@@ -237,7 +239,7 @@ export default function MicroeconomicsGamePage() {
 
             {selectedLesson ? (
                 <div className="flex justify-center">
-                    <Quiz questions={selectedLesson.questions} lessonTitle={selectedLesson.title} onRestart={handleRestart} />
+                    <Quiz questions={selectedLesson.questions} lessonTitle={selectedLesson.title} onRestart={handleRestart} userId={user?.uid} />
                 </div>
             ) : (
                 <Card>
