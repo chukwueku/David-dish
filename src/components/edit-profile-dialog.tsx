@@ -9,20 +9,24 @@ import { Label } from '@/components/ui/label';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Loader2, Camera } from 'lucide-react';
 import { AppUser } from '@/hooks/use-auth';
+import { useToast } from '@/hooks/use-toast';
+import { uploadProfilePicture, updateUserProfile } from '@/services/user';
 
 interface EditProfileDialogProps {
     user: AppUser;
     open: boolean;
     onOpenChange: (open: boolean) => void;
+    onUpdate: () => void;
 }
 
-export function EditProfileDialog({ user, open, onOpenChange }: EditProfileDialogProps) {
+export function EditProfileDialog({ user, open, onOpenChange, onUpdate }: EditProfileDialogProps) {
     const [name, setName] = useState(user?.name ?? '');
     const [username, setUsername] = useState(user?.username ?? '');
     const [previewImage, setPreviewImage] = useState<string | null>(null);
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const { toast } = useToast();
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
@@ -33,8 +37,38 @@ export function EditProfileDialog({ user, open, onOpenChange }: EditProfileDialo
     };
     
     const handleSaveChanges = async () => {
-        // This function will be implemented in the next step
-        console.log('Saving changes...');
+        if (!user) return;
+        setIsLoading(true);
+
+        try {
+            let photoURL = user.photoURL;
+            if (selectedFile) {
+                photoURL = await uploadProfilePicture(user.uid, selectedFile);
+            }
+            
+            await updateUserProfile(user.uid, {
+                name,
+                username,
+                photoURL: photoURL ?? undefined,
+            });
+
+            toast({
+                title: 'Profile Updated',
+                description: 'Your profile has been successfully updated.',
+            });
+            onUpdate();
+            onOpenChange(false);
+
+        } catch (error) {
+            console.error("Failed to update profile:", error);
+            toast({
+                variant: 'destructive',
+                title: 'Update Failed',
+                description: 'There was an error updating your profile.',
+            });
+        } finally {
+            setIsLoading(false);
+        }
     }
 
     if (!user) return null;

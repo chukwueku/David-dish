@@ -1,15 +1,15 @@
 
 "use client";
 
-import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useState, ReactNode, useCallback } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
-import { auth, db } from '@/lib/firebase';
-import { doc, getDoc } from 'firebase/firestore';
-import { AppUser, getUser, UserData } from '@/services/user';
+import { auth } from '@/lib/firebase';
+import { AppUser, getUser } from '@/services/user';
 
 interface AuthContextType {
   user: AppUser | null;
   loading: boolean;
+  refreshUser: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -18,22 +18,34 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<AppUser | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const fetchUserData = useCallback(async (firebaseUser: User | null) => {
+    if (firebaseUser) {
+      const userData = await getUser(firebaseUser.uid);
+      setUser({ ...firebaseUser, ...userData });
+    } else {
+      setUser(null);
+    }
+    setLoading(false);
+  }, []);
+
+
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser: User | null) => {
-      if (firebaseUser) {
-        const userData = await getUser(firebaseUser.uid);
-        setUser({ ...firebaseUser, ...userData });
-      } else {
-        setUser(null);
-      }
-      setLoading(false);
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser: User | null) => {
+      fetchUserData(firebaseUser);
     });
 
     return () => unsubscribe();
-  }, []);
+  }, [fetchUserData]);
+
+  const refreshUser = useCallback(() => {
+    if (auth.currentUser) {
+        setLoading(true);
+        fetchUserData(auth.currentUser);
+    }
+  }, [fetchUserData]);
 
   return (
-    <AuthContext.Provider value={{ user, loading }}>
+    <AuthContext.Provider value={{ user, loading, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

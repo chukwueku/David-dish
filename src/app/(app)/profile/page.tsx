@@ -4,7 +4,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { useUser } from "@/hooks/use-auth";
+import { useAuth, useUser } from "@/hooks/use-auth";
 import { auth } from "@/lib/firebase";
 import { signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
@@ -12,7 +12,7 @@ import { useState } from "react";
 import { EditProfileDialog } from "@/components/edit-profile-dialog";
 
 export default function ProfilePage() {
-    const user = useUser();
+    const { user, refreshUser } = useAuth();
     const router = useRouter();
     const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
 
@@ -66,6 +66,7 @@ export default function ProfilePage() {
                 user={user}
                 open={isEditDialogOpen}
                 onOpenChange={setIsEditDialogOpen}
+                onUpdate={refreshUser}
               />
             )}
         </>

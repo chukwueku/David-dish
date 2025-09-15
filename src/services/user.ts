@@ -1,7 +1,8 @@
 
-import { db } from '@/lib/firebase';
-import { doc, setDoc, getDoc, updateDoc, increment, collection, query, orderBy, limit, getDocs, serverTimestamp, where } from 'firebase/firestore';
-import { User } from 'firebase/auth';
+import { db, storage, auth } from '@/lib/firebase';
+import { doc, setDoc, getDoc, updateDoc, increment, collection, query, orderBy, limit, getDocs, serverTimestamp } from 'firebase/firestore';
+import { User, updateProfile } from 'firebase/auth';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 
 export interface UserData {
     uid: string;
@@ -27,17 +28,20 @@ export interface LeaderboardEntry extends ScoreData {
     user?: UserData;
 }
 
-export async function createUser(uid: string, data: Omit<UserData, 'uid'>) {
+export async function createUser(uid: string, data: Partial<UserData>) {
     const userRef = doc(db, 'users', uid);
     const userDoc = await getDoc(userRef);
 
-    // Only create user if they don't exist
     if (!userDoc.exists()) {
-        return setDoc(userRef, {
+        const userData = {
             uid,
             points: 0,
-            ...data,
-        });
+            email: data.email || null,
+            name: data.name || 'Anonymous',
+            username: data.username || `user${uid.substring(0, 5)}`,
+            photoURL: data.photoURL,
+        };
+        return setDoc(userRef, userData);
     }
     return userDoc.data();
 }
@@ -51,6 +55,9 @@ export async function getUser(uid:string): Promise<UserData | null> {
 }
 
 export async function saveQuizScore(userId: string, lessonId: string, score: number) {
+    if (!userId) {
+        throw new Error("User not authenticated.");
+    }
     const scoreId = `${userId}_${lessonId}_${Date.now()}`;
     const scoreRef = doc(db, 'scores', scoreId);
     await setDoc(scoreRef, {
@@ -60,7 +67,6 @@ export async function saveQuizScore(userId: string, lessonId: string, score: num
         timestamp: serverTimestamp(),
     });
 
-    // Also update the total points on the user document
     const userRef = doc(db, 'users', userId);
     await updateDoc(userRef, {
         points: increment(score)
@@ -75,9 +81,9 @@ export async function getLeaderboardScores(limitCount = 10): Promise<Leaderboard
     const scores: LeaderboardEntry[] = [];
     const userPromises: Promise<UserData | null>[] = [];
 
-    querySnapshot.forEach((doc) => {
-        const data = doc.data();
-        scores.push({ id: doc.id, ...data } as LeaderboardEntry);
+    querySnapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        scores.push({ id: docSnap.id, ...data } as LeaderboardEntry);
         userPromises.push(getUser(data.userId));
     });
 
@@ -93,4 +99,35 @@ export async function getLeaderboardScores(limitCount = 10): Promise<Leaderboard
         ...score,
         user: userMap.get(score.userId),
     }));
+}
+
+
+export async function uploadProfilePicture(userId: string, file: File): Promise<string> {
+    const filePath = `profile-pictures/${userId}/${file.name}`;
+    const storageRef = ref(storage, filePath);
+    await uploadBytes(storageRef, file);
+    const downloadURL = await getDownloadURL(storageRef);
+    return downloadURL;
+}
+
+export async function updateUserProfile(userId: string, data: { name: string; username: string; photoURL?: string }) {
+    const userRef = doc(db, 'users', userId);
+    
+    const updateData: Partial<UserData> = {
+        name: data.name,
+        username: data.username,
+    };
+
+    if (data.photoURL) {
+        updateData.photoURL = data.photoURL;
+    }
+
+    await updateDoc(userRef, updateData);
+
+    if (auth.currentUser && auth.currentUser.uid === userId) {
+        await updateProfile(auth.currentUser, {
+            displayName: data.name,
+            photoURL: data.photoURL ?? auth.currentUser.photoURL,
+        });
+    }
 }
