@@ -1,6 +1,7 @@
+'use server';
 
 import { db, storage, auth } from '@/lib/firebase';
-import { doc, setDoc, getDoc, updateDoc, increment, collection, query, orderBy, limit, getDocs, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, getDoc, updateDoc, increment, collection, query, orderBy, limit, getDocs, serverTimestamp, where } from 'firebase/firestore';
 import { User, updateProfile } from 'firebase/auth';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 
@@ -47,6 +48,7 @@ export async function createUser(uid: string, data: Partial<UserData>) {
 }
 
 export async function getUser(uid:string): Promise<UserData | null> {
+    if (!uid) return null;
     const userDoc = await getDoc(doc(db, 'users', uid));
     if (userDoc.exists()) {
         return userDoc.data() as UserData;
@@ -77,28 +79,24 @@ export async function getLeaderboardScores(limitCount = 10): Promise<Leaderboard
     const scoresRef = collection(db, 'scores');
     const q = query(scoresRef, orderBy('score', 'desc'), limit(limitCount));
     const querySnapshot = await getDocs(q);
-    
-    const scores: LeaderboardEntry[] = [];
-    const userPromises: Promise<UserData | null>[] = [];
 
-    querySnapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        scores.push({ id: docSnap.id, ...data } as LeaderboardEntry);
-        userPromises.push(getUser(data.userId));
-    });
+    const leaderboard = await Promise.all(
+        querySnapshot.docs.map(async (scoreDoc) => {
+            const scoreData = scoreDoc.data();
+            const userData = await getUser(scoreData.userId);
 
-    const users = await Promise.all(userPromises);
-    const userMap = new Map<string, UserData>();
-    users.forEach(user => {
-        if(user) {
-            userMap.set(user.uid, user);
-        }
-    });
+            return {
+                id: scoreDoc.id,
+                userId: scoreData.userId,
+                lessonId: scoreData.lessonId,
+                score: scoreData.score,
+                timestamp: scoreData.timestamp.toDate(),
+                user: userData ?? undefined
+            } as LeaderboardEntry;
+        })
+    );
 
-    return scores.map(score => ({
-        ...score,
-        user: userMap.get(score.userId),
-    }));
+    return leaderboard;
 }
 
 
@@ -113,7 +111,16 @@ export async function uploadProfilePicture(userId: string, file: File): Promise<
 export async function updateUserProfile(userId: string, data: { name: string; username: string; photoURL?: string }) {
     const userRef = doc(db, 'users', userId);
     
-    const updateData: Partial<UserData> = {
+    // Check if username is already taken
+    if (data.username) {
+        const usernameQuery = query(collection(db, 'users'), where("username", "==", data.username));
+        const usernameSnapshot = await getDocs(usernameQuery);
+        if (!usernameSnapshot.empty && usernameSnapshot.docs[0].id !== userId) {
+            throw new Error("Username is already taken.");
+        }
+    }
+
+    const updateData: Partial<Omit<UserData, 'uid' | 'email'>> = {
         name: data.name,
         username: data.username,
     };

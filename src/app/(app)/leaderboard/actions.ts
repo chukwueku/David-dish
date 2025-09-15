@@ -1,4 +1,3 @@
-
 'use server';
 
 import { getLeaderboardScores } from "@/services/user";
