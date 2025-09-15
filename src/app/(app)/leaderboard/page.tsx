@@ -87,11 +87,10 @@ export default function LeaderboardPage() {
                                             <div className="flex items-center gap-4">
                                                 <Avatar>
                                                     <AvatarImage src={entry.user?.photoURL ?? `https://picsum.photos/seed/${entry.userId}/100`} data-ai-hint="person avatar" />
-                                                    <AvatarFallback>{entry.user?.name?.charAt(0).toUpperCase() ?? '?'}</AvatarFallback>
+                                                    <AvatarFallback>{entry.userId.charAt(0).toUpperCase()}</AvatarFallback>
                                                 </Avatar>
                                                 <div>
-                                                    <p className="font-medium">{entry.user?.name ?? 'Anonymous'}</p>
-                                                    <p className="text-sm text-muted-foreground">@{entry.user?.username ?? 'unknown'}</p>
+                                                    <p className="font-medium">{entry.userId}</p>
                                                 </div>
                                             </div>
                                         </TableCell>

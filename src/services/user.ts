@@ -80,21 +80,11 @@ export async function getLeaderboardScores(limitCount = 10): Promise<Leaderboard
     const q = query(scoresRef, orderBy('score', 'desc'), limit(limitCount));
     const querySnapshot = await getDocs(q);
 
-    const leaderboard = await Promise.all(
-        querySnapshot.docs.map(async (scoreDoc) => {
-            const scoreData = scoreDoc.data();
-            const userData = await getUser(scoreData.userId);
-
-            return {
-                id: scoreDoc.id,
-                userId: scoreData.userId,
-                lessonId: scoreData.lessonId,
-                score: scoreData.score,
-                timestamp: scoreData.timestamp.toDate(),
-                user: userData ?? undefined
-            } as LeaderboardEntry;
-        })
-    );
+    const leaderboard = querySnapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+      timestamp: doc.data().timestamp.toDate(),
+    })) as LeaderboardEntry[];
 
     return leaderboard;
 }
