@@ -1,5 +1,4 @@
 
-
 import { db } from '@/lib/firebase';
 import { doc, setDoc, getDoc, updateDoc, increment, collection, query, orderBy, limit, getDocs, serverTimestamp, where } from 'firebase/firestore';
 import { User } from 'firebase/auth';
@@ -29,11 +28,18 @@ export interface LeaderboardEntry extends ScoreData {
 }
 
 export async function createUser(uid: string, data: Omit<UserData, 'uid'>) {
-    return setDoc(doc(db, 'users', uid), {
-        uid,
-        points: 0,
-        ...data,
-    });
+    const userRef = doc(db, 'users', uid);
+    const userDoc = await getDoc(userRef);
+
+    // Only create user if they don't exist
+    if (!userDoc.exists()) {
+        return setDoc(userRef, {
+            uid,
+            points: 0,
+            ...data,
+        });
+    }
+    return userDoc.data();
 }
 
 export async function getUser(uid:string): Promise<UserData | null> {
