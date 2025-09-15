@@ -1,17 +1,15 @@
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Users can only manage their own documents
+    // Users can read any profile, but only write to their own.
     match /users/{userId} {
       allow read: if request.auth != null;
       allow write: if request.auth.uid == userId;
     }
 
-    // Authenticated users can create scores, and anyone can read them
+    // Any authenticated user can create a score.
+    // Scores are read-only after creation.
     match /scores/{scoreId} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null;
-      // Disallow updates and deletes for now to keep score history immutable
-      allow update, delete: if false;
+      allow read, create: if request.auth != null;
     }
   }
 }
