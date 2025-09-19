@@ -2,6 +2,7 @@
 
 
 
+
 import { STUDY_MODULES } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -310,6 +311,7 @@ const MacroeconomicsContent = () => (
     </Accordion>
 );
 
+
 const DevelopmentEconomicsContent = () => (
     <Accordion type="single" collapsible className="w-full" defaultValue="part-1">
         <AccordionItem value="part-1">
@@ -435,6 +437,194 @@ const InternationalFinanceContent = () => (
     </Accordion>
 );
 
+const EconometricsContent = () => (
+    <Accordion type="single" collapsible className="w-full" defaultValue="chapter-1">
+        <AccordionItem value="chapter-1">
+            <AccordionTrigger className="text-xl font-semibold">Chapter 1: The Nature of Econometrics and Economic Data</AccordionTrigger>
+            <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                    <p>Econometrics lies at the heart of empirical economics, combining economic theory, mathematics, and statistics to analyze real-world data. This opening chapter makes clear that econometrics is not just about running regressions — it is about using data to answer causal questions and test economic theories. Econometric analysis begins with a clearly stated question, such as whether a job training program improves wages or whether campaign spending affects election results. The next step is to translate the economic idea into a formal model. For instance, a simple wage model may be written as:</p>
+                    <p className="text-center italic">wage = β₀ + β₁educ + u</p>
+                    <p>where <i className="italic">educ</i> represents years of education and <i className="italic">u</i> contains other unobserved factors like ability or motivation. The goal is to estimate β₁, the return to education, holding other factors constant. This “holding other factors constant” idea is known as <i className="italic">ceteris paribus</i> — and it is a central theme throughout econometrics.</p>
+                    <p>The chapter then introduces the major types of economic data. Cross-sectional data consist of observations on many units (individuals, firms, cities) at a single point in time. These data are often treated as independently and identically distributed (i.i.d.), which simplifies analysis. Time series data, in contrast, track a single unit (like GDP for a country) over multiple time periods. Here, observations are not independent — they are ordered in time and can be serially correlated. Pooled cross sections combine cross-sectional data from different time periods, allowing comparison of outcomes before and after a policy change. Panel data, also called longitudinal data, follow the same units over time, giving more power to control for unobserved characteristics and study dynamics.</p>
+                    <p>The final part of the chapter stresses the challenge of inferring causality from observational data. Because economists cannot usually perform controlled experiments, they must rely on statistical techniques to mimic experimental conditions. This is why econometric models are built carefully to separate correlation from causation, often by including additional variables, using special data structures, or finding instruments that help isolate exogenous variation.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+
+        <AccordionItem value="part-1-header">
+            <AccordionTrigger className="text-2xl font-bold bg-muted/50 px-4">Part 1: Regression Analysis with Cross-Sectional Data</AccordionTrigger>
+            <AccordionContent>
+                <Accordion type="single" collapsible className="w-full">
+                    <AccordionItem value="chapter-2">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 2: The Simple Regression Model</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                            <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <p>This chapter lays the foundation for all regression analysis. The simple linear regression model is:</p>
+                                <p className="text-center italic">y = β₀ + β₁x + u</p>
+                                <p>where <i className="italic">y</i> is the dependent variable, <i className="italic">x</i> the independent variable, and <i className="italic">u</i> the error term capturing unobserved factors. The parameters β₀ and β₁ are estimated by Ordinary Least Squares (OLS), which chooses coefficients to minimize the sum of squared residuals (SSR).</p>
+                                <p>The goodness-of-fit is measured by the coefficient of determination, R², which tells us the proportion of variation in <i className="italic">y</i> explained by <i className="italic">x</i>. The chapter also discusses the assumptions under which OLS is unbiased, such as linearity, random sampling, and zero conditional mean E(u|x) = 0. It also explores functional form issues, like using log transformations.</p>
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-3">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 3: Multiple Regression Analysis: Estimation</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                            <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <p>The multiple regression model generalizes to include multiple independent variables. The interpretation of a coefficient βⱼ is now <i className="italic">ceteris paribus</i>: it measures the change in <i className="italic">y</i> for a one-unit change in xⱼ, holding other factors constant. The chapter explains omitted variable bias and multicollinearity. Goodness-of-fit is generalized through R² and adjusted R², which penalizes including irrelevant regressors.</p>
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-4">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 4: Multiple Regression Analysis: Inference</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>This chapter covers hypothesis testing. The t-test is used for a single coefficient, while the F-test is used for joint hypotheses. P-values and confidence intervals are introduced as tools for inference. A key point is that statistical significance does not always imply economic significance.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-5">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 5: Multiple Regression Analysis: OLS Asymptotics</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>This chapter discusses the properties of OLS estimators as the sample size grows large. OLS estimators are consistent (converge to the true values) and asymptotically normal. This justifies using t- and F-tests in large samples even if the errors are not normally distributed.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-6">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 6: Multiple Regression Analysis: Further Issues</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                            <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <p>The focus is on choosing the correct model functional form, such as log-level, log-log, quadratic, and interaction models. Model selection criteria like adjusted R² and information criteria (AIC, BIC) are discussed. The chapter also covers prediction and confidence intervals for predictions.</p>
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-7">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 7: Multiple Regression Analysis with Qualitative Information</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                            <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>This chapter explains how to include categorical information using dummy (or binary) variables. It also covers models with qualitative dependent variables, introducing the Linear Probability Model (LPM) and its uses and drawbacks.</p>
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-8">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 8: Heteroskedasticity</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>Heteroskedasticity occurs when the error variance depends on the independent variables. This makes standard errors invalid. The chapter presents detection methods (Breusch-Pagan test, White's test) and correction methods like heteroskedasticity-robust standard errors or weighted least squares (WLS).</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-9">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 9: More on Specification and Data Issues</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>This chapter covers various model misspecification issues, including omitted variables, wrong functional form (checked with the Ramsey RESET test), and measurement error. It also discusses how to handle missing data, sample selection bias, and influential observations.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+            </AccordionContent>
+        </AccordionItem>
+
+        <AccordionItem value="part-2-header">
+            <AccordionTrigger className="text-2xl font-bold bg-muted/50 px-4">Part 2: Regression Analysis with Time Series Data</AccordionTrigger>
+            <AccordionContent>
+                <Accordion type="single" collapsible className="w-full">
+                    <AccordionItem value="chapter-10">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 10: Basic Regression Analysis with Time Series Data</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>Time series data introduce new challenges because they are ordered chronologically. Key assumptions include stationarity and no serial correlation in errors. The chapter shows how to handle trends and seasonality with time trends or seasonal dummies.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-11">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 11: Further Issues in Using OLS with Time Series Data</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>This chapter discusses weak dependence and highly persistent series like random walks, which can lead to spurious regressions. First-differencing is a common solution. Lagged dependent variables are introduced to model dynamics.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-12">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 12: Serial Correlation and Heteroskedasticity in Time Series Regressions</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>Serial correlation (autocorrelation) makes OLS inefficient. The Durbin-Watson and Breusch-Godfrey tests are used for detection. Solutions include Newey-West robust standard errors or GLS procedures like Cochrane-Orcutt.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+            </AccordionContent>
+        </AccordionItem>
+
+        <AccordionItem value="part-3-header">
+            <AccordionTrigger className="text-2xl font-bold bg-muted/50 px-4">Part 3: Advanced Topics</AccordionTrigger>
+            <AccordionContent>
+                <Accordion type="single" collapsible className="w-full">
+                    <AccordionItem value="chapter-13">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 13: Pooling Cross Sections Across Time: Simple Panel Data Methods</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>This chapter introduces methods for combining data. Pooled cross-sections allow for before-after comparisons, leading to the powerful difference-in-differences estimator. Panel data, which follow the same units over time, are introduced as a way to control for unobserved heterogeneity.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-14">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 14: Advanced Panel Data Methods</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>This chapter covers the fixed effects model (which removes time-invariant heterogeneity by demeaning data) and the random effects model (which uses GLS for efficiency). The Hausman test helps choose between these models.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-15">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 15: Instrumental Variables Estimation and Two Stage Least Squares</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>When regressors are endogenous, OLS is inconsistent. Instrumental Variables (IV) and Two-Stage Least Squares (2SLS) are introduced as solutions. The chapter stresses the importance of finding relevant and valid instruments.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-16">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 16: Simultaneous Equations Models</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>This chapter deals with models where variables affect each other simultaneously (e.g., supply and demand), causing simultaneous equations bias in OLS. Identification conditions and consistent estimation via 2SLS are explained.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                     <AccordionItem value="chapter-17">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 17: Limited Dependent Variable Models and Sample Selection Corrections</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>This chapter introduces models for non-continuous dependent variables. Logit and probit models are used for binary outcomes, Tobit models for censored data, and Poisson regression for count data. The Heckman model for sample selection bias is also covered.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                     <AccordionItem value="chapter-18">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 18: Advanced Time Series Topics</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>This chapter covers infinite distributed lag models, unit root testing (Dickey-Fuller tests) to detect nonstationarity, and cointegration analysis to find long-run relationships between nonstationary variables. Forecasting methods are also discussed.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                     <AccordionItem value="chapter-19">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 19: Carrying Out an Empirical Project</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                               <p>The final chapter is a practical guide to empirical research: formulating a question, reviewing literature, collecting and cleaning data, estimating models, checking for robustness, and presenting results clearly and professionally.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+            </AccordionContent>
+        </AccordionItem>
+    </Accordion>
+);
+
 
 const DefaultModuleContent = ({ module }: { module: (typeof STUDY_MODULES)[0] }) => (
     <>
@@ -514,6 +704,8 @@ export default function StudyGuidePage({ params }: { params: { slug: string } })
                         <DevelopmentEconomicsContent />
                     ) : module.slug === 'international-finance' ? (
                         <InternationalFinanceContent />
+                    ) : module.slug === 'econometrics' ? (
+                        <EconometricsContent />
                     ) : (
                         <DefaultModuleContent module={module} />
                     )}
