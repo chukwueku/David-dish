@@ -54,22 +54,22 @@ const Quiz = ({ questions, lessonTitle, onRestart, userId }: { questions: Questi
     }, [currentQuestion]);
 
     const handleFinish = async () => {
-        const pointsEarned = score;
-        if (pointsEarned > 0 && userId) {
-            const response = await saveQuizScore(userId, lessonTitle, pointsEarned);
-            if (response.success) {
-                toast({
-                    title: "Score Saved!",
-                    description: `You earned ${pointsEarned} points!`,
-                });
-            } else {
-                toast({
-                    variant: 'destructive',
-                    title: "Error",
-                    description: response.error,
-                });
-            }
-        }
+        // const pointsEarned = score;
+        // if (pointsEarned > 0 && userId) {
+        //     const response = await saveQuizScore(userId, lessonTitle, pointsEarned);
+        //     if (response.success) {
+        //         toast({
+        //             title: "Score Saved!",
+        //             description: `You earned ${pointsEarned} points!`,
+        //         });
+        //     } else {
+        //         toast({
+        //             variant: 'destructive',
+        //             title: "Error",
+        //             description: response.error,
+        //         });
+        //     }
+        // }
         setIsFinished(true);
     };
 
