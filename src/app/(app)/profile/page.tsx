@@ -55,20 +55,20 @@ export default function ProfilePage() {
                                <span className="text-muted-foreground">Modules Completed</span>
                                <span className="font-semibold">{user.completedModules?.length ?? 0}</span>
                            </div>
-                           {/* <Button variant="outline" className="w-full mt-4" onClick={() => setIsEditDialogOpen(true)}>Edit Profile</Button> */}
+                           <Button variant="outline" className="w-full mt-4" onClick={() => setIsEditDialogOpen(true)}>Edit Profile</Button>
                            <Button variant="ghost" className="w-full" onClick={handleLogout}>Log Out</Button>
                         </div>
                     </CardContent>
                 </Card>
             </div>
-            {/* {isEditDialogOpen && user && (
+            {isEditDialogOpen && user && (
               <EditProfileDialog
                 user={user}
                 open={isEditDialogOpen}
                 onOpenChange={setIsEditDialogOpen}
                 onUpdate={refreshUser}
               />
-            )} */}
+            )}
         </>
     );
 }
