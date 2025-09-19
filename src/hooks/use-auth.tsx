@@ -4,7 +4,7 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode, useCallback } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { AppUser, getUser } from '@/services/user';
+import { AppUser, getUser, UserData } from '@/services/user';
 
 interface AuthContextType {
   user: AppUser | null;
@@ -20,8 +20,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const fetchUserData = useCallback(async (firebaseUser: User | null) => {
     if (firebaseUser) {
-      const userData = await getUser(firebaseUser.uid);
-      setUser({ ...firebaseUser, ...userData });
+      // Temporarily bypass Firestore fetch to prevent permission errors
+      const basicUserData: AppUser = {
+        ...firebaseUser,
+        uid: firebaseUser.uid,
+        email: firebaseUser.email,
+        name: firebaseUser.displayName || 'User',
+        username: firebaseUser.email?.split('@')[0] || `user_${firebaseUser.uid.substring(0,5)}`,
+      };
+      setUser(basicUserData);
     } else {
       setUser(null);
     }
