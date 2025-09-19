@@ -1,6 +1,7 @@
 
 
 
+
 import { STUDY_MODULES } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -381,6 +382,60 @@ const DevelopmentEconomicsContent = () => (
 );
 
 
+const InternationalFinanceContent = () => (
+    <Accordion type="single" collapsible className="w-full" defaultValue="part-1">
+        <AccordionItem value="part-1">
+            <AccordionTrigger className="text-xl font-semibold">Part I: Introduction to International Finance</AccordionTrigger>
+            <AccordionContent>
+                <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Meaning, Scope, and Importance of International Finance</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">International Finance is a branch of economics that studies the dynamics of exchange rates, foreign investment, and how these affect international trade. It also deals with the management of financial assets and liabilities in a global context, examining the financial relationships between countries and the institutions that govern them. Its importance has grown immensely with globalization, as countries have become more interconnected through trade, capital flows, and investment.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Balance of Payments (BOP)</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">The Balance of Payments is a systematic record of all economic transactions between the residents of a country and the rest of the world over a specified period. It is divided into three main accounts: the Current Account (trade in goods and services, income, and current transfers), the Capital Account (capital transfers and non-financial assets), and the Financial Account (foreign investment and central bank reserves). A BOP surplus or deficit has significant implications for a country's exchange rate and economic stability.</p>
+                     <h4 className="font-semibold text-lg text-foreground">The Foreign Exchange Market</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">The foreign exchange (Forex or FX) market is a global marketplace for exchanging national currencies. It is the largest and most liquid financial market in the world. Key functions include transferring purchasing power, providing credit for international trade, and facilitating hedging to manage exchange rate risk. Major participants include commercial banks, central banks, multinational corporations, and individual speculators.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-2">
+            <AccordionTrigger className="text-xl font-semibold">Part II: Exchange Rate Determination &amp; Regimes</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">Theories of Exchange Rate Determination</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Several theories attempt to explain how exchange rates are determined. <strong className="text-foreground">Purchasing Power Parity (PPP)</strong> suggests that exchange rates will adjust to equalize the price of a basket of goods between countries. <strong className="text-foreground">Interest Rate Parity (IRP)</strong> posits that the difference in interest rates between two countries is equal to the expected change in exchange rates. Modern approaches include the monetary approach and the portfolio balance approach, which consider money supply, inflation, and asset preferences.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Exchange Rate Regimes</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Countries can adopt various exchange rate systems. A <strong className="text-foreground">fixed exchange rate</strong> regime pegs the currency's value to another currency or a commodity like gold. A <strong className="text-foreground">floating exchange rate</strong> is determined by market forces of supply and demand. In between, there are managed floats, crawling pegs, and currency boards. The choice of regime is a critical policy decision, known as the "impossible trinity" or trilemma, where a country cannot simultaneously have a fixed exchange rate, free capital movement, and an independent monetary policy.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-3">
+            <AccordionTrigger className="text-xl font-semibold">Part III: Open-Economy Macroeconomics</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">The Mundell-Fleming Model</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">The Mundell-Fleming model is an extension of the IS-LM model for an open economy. It analyzes the effectiveness of monetary and fiscal policy under different exchange rate regimes and levels of capital mobility. Under a floating exchange rate with perfect capital mobility, monetary policy is highly effective, while fiscal policy is ineffective. The reverse is true under a fixed exchange rate regime.</p>
+                    <h4 className="font-semibold text-lg text-foreground">International Financial Crises</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">History is marked by numerous international financial crises, such as the Asian Financial Crisis of 1997-98 and the Global Financial Crisis of 2008. These crises often involve rapid capital outflows, currency devaluations, and banking system collapses. Understanding their causes—including speculative attacks, moral hazard, and systemic risk—is crucial for developing preventive measures and effective crisis management strategies.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="part-4">
+            <AccordionTrigger className="text-xl font-semibold">Part IV: International Financial Institutions</AccordionTrigger>
+            <AccordionContent>
+                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
+                    <h4 className="font-semibold text-lg text-foreground">The International Monetary Fund (IMF)</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">Established after World War II, the IMF's primary role is to ensure the stability of the international monetary system. It does so by monitoring the global economy, providing policy advice to its member countries, and offering financial assistance to countries experiencing balance of payments difficulties. IMF loans are often conditional on the implementation of specific economic reforms (structural adjustment programs).</p>
+                     <h4 className="font-semibold text-lg text-foreground">The World Bank</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">The World Bank is a development-focused institution that provides financial and technical assistance to developing countries. Its primary goal is to reduce poverty. It is composed of two main institutions: the International Bank for Reconstruction and Development (IBRD), which lends to middle-income countries, and the International Development Association (IDA), which provides interest-free loans and grants to the poorest countries.</p>
+                    <h4 className="font-semibold text-lg text-foreground">The World Trade Organization (WTO)</h4>
+                    <p className="text-base text-muted-foreground leading-relaxed">While primarily a trade organization, the WTO plays a key role in international finance by setting the rules for global trade and resolving trade disputes between nations. Stable trade relationships are fundamental to predictable international financial flows. The WTO agreements cover goods, services, and intellectual property, aiming to create a more open and fair global trading system.</p>
+                </div>
+            </AccordionContent>
+        </AccordionItem>
+    </Accordion>
+);
+
+
 const DefaultModuleContent = ({ module }: { module: (typeof STUDY_MODULES)[0] }) => (
     <>
         <p className="text-lg text-muted-foreground mb-6">This is a comprehensive study module for {module.title}. Below you will find chapters, subtopics, practice problems, and real-world applications to help you master this area of economics.</p>
@@ -457,6 +512,8 @@ export default function StudyGuidePage({ params }: { params: { slug: string } })
                         <MacroeconomicsContent />
                     ) : module.slug === 'development-economics' ? (
                         <DevelopmentEconomicsContent />
+                    ) : module.slug === 'international-finance' ? (
+                        <InternationalFinanceContent />
                     ) : (
                         <DefaultModuleContent module={module} />
                     )}
