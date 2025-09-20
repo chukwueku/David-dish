@@ -345,38 +345,38 @@ const MacroeconomicsContent = () => (
         <AccordionItem value="part-3">
             <AccordionTrigger className="text-xl font-semibold">Part III: Macroeconomic Theory</AccordionTrigger>
             <AccordionContent>
-                <Accordion type="single" collapsible className="w-full pl-4" defaultValue="chapter-6">
-                    <AccordionItem value="chapter-6">
+                <Accordion type="single" collapsible className="w-full pl-4">
+                    <AccordionItem value="chapter-6-7">
                         <AccordionTrigger className="text-lg font-semibold">Chapters 6-7: Classical Theory and Say’s Law</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
-                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <TextToSpeech text={'Classical economists believed that economies would automatically achieve full employment through flexible wages and prices. Say\'s Law, which states that "supply creates its own demand," was a cornerstone of this theory, suggesting that general overproduction was impossible.'} />
+                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={"Classical economists believed that economies would automatically achieve full employment through flexible wages and prices. Say's Law, which states that 'supply creates its own demand,' was a cornerstone of this theory, suggesting that general overproduction was impossible."} />
                                 <h5 className="font-semibold text-md mb-2 text-foreground">The Classical View</h5>
                                 <p>Classical economists like Adam Smith, David Ricardo, and J.B. Say believed that markets were self-regulating. They argued that if there were unemployed workers, wages would fall until it became profitable for firms to hire them. Similarly, if there were unsold goods, prices would fall until consumers bought them. This flexibility was thought to ensure the economy always returned to full employment.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Say's Law</h5>
                                 <p>The core of this belief was Say's Law, famously summarized as "supply creates its own demand." The act of producing goods generates income (wages, rent, profit) for the factors of production, and this income is then used to purchase the goods produced. Therefore, a general glut of goods or widespread unemployment was considered impossible, apart from temporary frictions.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Keynes's Critique</h5>
                                 <p>Keynes fundamentally disagreed, arguing that there was no guarantee that all income earned would be spent. Savings represent a leakage from the circular flow. If planned savings do not equal planned investment, then aggregate demand can be less than aggregate supply, leading to unsold goods and persistent unemployment.</p>
-                           </div>
+                            </div>
                         </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="chapter-8">
                         <AccordionTrigger className="text-lg font-semibold">Chapter 8: The Principle of Effective Demand</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
-                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <TextToSpeech text={'Keynes\'s principle of effective demand states that the level of employment is determined by the point where the aggregate demand curve intersects the aggregate supply curve. If this equilibrium occurs at a level below full employment, the economy can get stuck in an unemployment equilibrium.'} />
+                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={"Keynes's principle of effective demand states that the level of employment is determined by the point where the aggregate demand curve intersects the aggregate supply curve. If this equilibrium occurs at a level below full employment, the economy can get stuck in an unemployment equilibrium."} />
                                 <h5 className="font-semibold text-md mb-2 text-foreground">The Keynesian Framework</h5>
                                 <p>Keynes's central argument was that the level of output and employment is determined by the level of aggregate demand (AD). He introduced the concept of **effective demand**, which is the point where the aggregate demand function intersects the aggregate supply function (AS). The AS curve shows the revenue firms need to receive to employ a certain number of workers, while the AD curve shows the revenue they expect to receive.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Unemployment Equilibrium</h5>
                                 <p>Unlike the classicals, Keynes showed that this equilibrium point does not have to be at full employment. If aggregate demand is low, the economy can reach a stable equilibrium with high levels of "involuntary unemployment"—people who are willing to work at the current wage but cannot find jobs. This provided a powerful explanation for the Great Depression.</p>
-                           </div>
+                            </div>
                         </AccordionContent>
                     </AccordionItem>
-                    <AccordionItem value="chapter-9">
+                    <AccordionItem value="chapter-9-10">
                         <AccordionTrigger className="text-lg font-semibold">Chapters 9-10: The Consumption Function</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
-                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <TextToSpeech text={'The consumption function describes the relationship between income and consumption. Keynes proposed that consumption increases with income, but not as quickly. The formula C = a + bY captures this, where \'b\' is the marginal propensity to consume (MPC).'} />
+                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={"The consumption function describes the relationship between income and consumption. Keynes proposed that consumption increases with income, but not as quickly. The formula C = a + bY captures this, where 'b' is the marginal propensity to consume (MPC)."} />
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Keynes's Psychological Law of Consumption</h5>
                                 <p>Keynes posited that there is a stable relationship between consumption and income. His "fundamental psychological law" states that as income rises, consumption also rises, but by a smaller amount. This is captured by the consumption function:</p>
                                 <blockquote className="border-l-4 pl-4 italic"><code className="font-bold">C = a + bY</code></blockquote>
@@ -388,14 +388,14 @@ const MacroeconomicsContent = () => (
                                     <li><strong>Permanent Income Hypothesis (Friedman):</strong> Consumption depends not on current income, but on long-term expected "permanent" income.</li>
                                     <li><strong>Life-Cycle Hypothesis (Modigliani):</strong> Individuals plan their consumption and savings over their lifetime, saving during their working years to fund retirement.</li>
                                 </ul>
-                           </div>
+                            </div>
                         </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="chapter-11">
                         <AccordionTrigger className="text-lg font-semibold">Chapter 11: The Investment Function</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
-                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <TextToSpeech text={'Investment decisions depend on a comparison between the expected rate of profit, known as the Marginal Efficiency of Capital (MEC), and the interest rate. Investment is undertaken as long as the MEC is greater than the interest rate.'} />
+                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={"Investment decisions depend on a comparison between the expected rate of profit, known as the Marginal Efficiency of Capital (MEC), and the interest rate. Investment is undertaken as long as the MEC is greater than the interest rate."} />
                                 <h5 className="font-semibold text-md mb-2 text-foreground">The MEC and Interest Rates</h5>
                                 <p>Keynes argued that firms decide whether to invest by comparing the expected rate of return from a new capital asset with the cost of borrowing funds to finance it (the interest rate). This expected return is called the **Marginal Efficiency of Capital (MEC)**. A firm will undertake an investment project if its MEC is greater than or equal to the market interest rate.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Modern Investment Theories</h5>
@@ -404,11 +404,11 @@ const MacroeconomicsContent = () => (
                                     <li><strong>Accelerator Principle:</strong> Investment is not just autonomous but is also induced by changes in national income or output. Firms invest more when they expect demand to grow.</li>
                                     <li><strong>Tobin’s q Theory:</strong> Investment is related to the stock market. Tobin's q is the ratio of a firm's market value to the replacement cost of its assets. If q > 1, it's profitable to invest in new capital.</li>
                                 </ul>
-                           </div>
+                            </div>
                         </AccordionContent>
                     </AccordionItem>
-                    <AccordionItem value="chapter-12">
-                        <AccordionTrigger className="text-lg font-semibold">Chapters 12-15: The Multiplier and Accelerator</AccordionTrigger>
+                    <AccordionItem value="chapter-12-15">
+                        <AccordionTrigger className="text-lg font-semibold">Chapters 12–15: The Multiplier and Accelerator</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
                                 <TextToSpeech text={'The multiplier effect means that an initial change in spending (like investment) leads to a larger final change in national income. The accelerator principle states that investment increases when demand or output grows. Together, they explain the dynamics of business cycles.'} />
@@ -429,23 +429,23 @@ const MacroeconomicsContent = () => (
         <AccordionItem value="part-4">
             <AccordionTrigger className="text-xl font-semibold">Part IV: Monetary Theory</AccordionTrigger>
             <AccordionContent>
-                 <Accordion type="single" collapsible className="w-full pl-4" defaultValue="chapter-16">
+                <Accordion type="single" collapsible className="w-full pl-4">
                     <AccordionItem value="chapter-16">
                         <AccordionTrigger className="text-lg font-semibold">Quantity Theory and Keynesian Views</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
-                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
                                 <TextToSpeech text={'Monetary theory deals with the role of money in the economy. Early theories focused on the direct link between money supply and prices, while Keynes introduced the role of interest rates and liquidity preference.'} />
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Quantity Theory of Money</h5>
                                 <p>This classical view posits a direct relationship between the quantity of money and the price level. The Fisher equation of exchange is: <code className="font-bold">MV = PT</code>, where M is the money supply, V is the velocity of money, P is the price level, and T is the volume of transactions. The Cambridge cash-balance approach focuses on money demand: <code className="font-bold">M = kPY</code>, where k is the fraction of income people wish to hold as cash.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Keynes’s Liquidity Preference Theory</h5>
                                 <p>Keynes argued that the demand for money (liquidity preference) arises from three motives: the transactions motive (for daily purchases), the precautionary motive (for unforeseen expenses), and the speculative motive (to hold money as an asset, expecting interest rates to rise and bond prices to fall). This speculative demand creates a 'liquidity trap' at very low interest rates, where monetary policy becomes ineffective.</p>
-                           </div>
+                            </div>
                         </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="chapter-17">
                         <AccordionTrigger className="text-lg font-semibold">Modern Monetary Theories and Policies</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
-                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
                                 <TextToSpeech text={'Modern monetarism, led by Milton Friedman, re-emphasized the role of the money supply in determining nominal income in the long run. Central banks use various tools to manage the money supply and achieve policy goals.'} />
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Friedman’s Monetarism</h5>
                                 <p>Milton Friedman's modern quantity theory argues that "inflation is always and everywhere a monetary phenomenon." While short-run changes in money supply can affect output, in the long run, they primarily affect the price level. This led to policy recommendations for a steady, predictable growth in the money supply.</p>
@@ -453,10 +453,10 @@ const MacroeconomicsContent = () => (
                                 <p>The central bank controls the monetary base (high-powered money), but the total money supply is determined by the money multiplier, which depends on the currency-deposit ratio and the reserve-requirement ratio. Commercial banks create money through the process of lending.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Central Banking Tools</h5>
                                 <p>Central banks use several tools to control the money supply: the Cash Reserve Ratio (CRR), the Statutory Liquidity Ratio (SLR), Open Market Operations (OMO), and the bank rate (or discount rate).</p>
-                           </div>
+                            </div>
                         </AccordionContent>
                     </AccordionItem>
-                 </Accordion>
+                </Accordion>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-5">
@@ -781,65 +781,52 @@ const InternationalFinanceContent = () => (
 
 const EconometricsContent = () => (
     <Accordion type="single" collapsible className="w-full" defaultValue="chapter-1">
-        <AccordionItem value="chapter-1">
-            <AccordionTrigger className="text-xl font-semibold">Chapter 1: The Nature of Econometrics and Economic Data</AccordionTrigger>
-            <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
-                <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                    <h4 className="font-semibold text-lg text-foreground">What is Econometrics?</h4>
-                    <p>Econometrics is the application of statistical methods to economic data. It is the bridge between economic theory and real-world observation, allowing us to test hypotheses and estimate the magnitude of economic relationships. The core goal is often to infer causality—for example, does a change in one variable cause a change in another?</p>
-                    
-                    <h4 className="font-semibold text-lg text-foreground">The Econometric Model</h4>
-                    <p>Analysis begins by translating an economic theory into an econometric model. For instance, to study the effect of education on wages, we might propose a simple linear model:</p>
-                    <blockquote className="border-l-4 pl-4 italic">
-                        wage = β₀ + β₁educ + u
-                    </blockquote>
-                    <p>Here, <i className="italic">wage</i> is the dependent variable, and <i className="italic">educ</i> is the independent variable. The parameter β₁ represents the return to an additional year of education. The term <i className="italic">u</i> is the error term, capturing all other unobserved factors that might affect wages (like innate ability, motivation, or luck).</p>
-                    <p>A key goal is to estimate the parameters (the βs) under the <strong className="text-foreground">ceteris paribus</strong> assumption, which means "holding other factors constant."</p>
-
-                    <h4 className="font-semibold text-lg text-foreground">Types of Economic Data</h4>
-                    <ul className="list-disc pl-5 space-y-2">
-                        <li><strong className="text-foreground">Cross-Sectional Data:</strong> Observations on different units (individuals, firms, countries) at a single point in time. This is often assumed to be a random sample from the population.</li>
-                        <li><strong className="text-foreground">Time Series Data:</strong> Observations on a single unit over multiple time periods (e.g., monthly GDP, annual inflation). The temporal ordering is crucial, and observations are often correlated over time (serial correlation).</li>
-                        <li><strong className="text-foreground">Pooled Cross Sections:</strong> Combines two or more cross-sectional datasets from different time periods. Useful for evaluating the impact of a policy change.</li>
-                        <li><strong className="text-foreground">Panel (or Longitudinal) Data:</strong> Follows the same individual units over time. This is a powerful data structure that allows for controlling for unobserved, time-invariant characteristics of each unit.</li>
-                    </ul>
-
-                    <h4 className="font-semibold text-lg text-foreground">Causality and Observational Data</h4>
-                    <p>Unlike in the natural sciences, economists can rarely conduct controlled experiments. We primarily work with <strong className="text-foreground">observational data</strong>, where it is challenging to separate correlation from causation. Econometrics provides the tools to carefully build models that can get us closer to making causal inferences from such data.</p>
-                </div>
-            </AccordionContent>
-        </AccordionItem>
-
         <AccordionItem value="part-1-header">
             <AccordionTrigger className="text-2xl font-bold bg-muted/50 px-4">Part 1: Regression Analysis with Cross-Sectional Data</AccordionTrigger>
             <AccordionContent>
                 <Accordion type="single" collapsible className="w-full">
+                    <AccordionItem value="chapter-1">
+                        <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 1: The Nature of Econometrics and Economic Data</AccordionTrigger>
+                        <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                           <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <h4 className="font-semibold text-lg text-foreground">What is Econometrics?</h4>
+                                <p>Econometrics is the application of statistical methods to economic data. It is the bridge between economic theory and real-world observation, allowing us to test hypotheses and estimate the magnitude of economic relationships. The core goal is often to infer causality—for example, does a change in one variable cause a change in another?</p>
+                                
+                                <h4 className="font-semibold text-lg text-foreground">The Econometric Model</h4>
+                                <p>Analysis begins by translating an economic theory into an econometric model. For instance, to study the effect of education on wages, we might propose a simple linear model:</p>
+                                <blockquote className="border-l-4 pl-4 italic">
+                                    wage = β₀ + β₁educ + u
+                                </blockquote>
+                                <p>Here, <i className="italic">wage</i> is the dependent variable, and <i className="italic">educ</i> is the independent variable. The parameter β₁ represents the return to an additional year of education. The term <i className="italic">u</i> is the error term, capturing all other unobserved factors that might affect wages (like innate ability, motivation, or luck).</p>
+                                <p>A key goal is to estimate the parameters (the βs) under the <strong className="text-foreground">ceteris paribus</strong> assumption, which means "holding other factors constant."</p>
+
+                                <h4 className="font-semibold text-lg text-foreground">Types of Economic Data</h4>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong className="text-foreground">Cross-Sectional Data:</strong> Observations on different units (individuals, firms, countries) at a single point in time. This is often assumed to be a random sample from the population.</li>
+                                    <li><strong className="text-foreground">Time Series Data:</strong> Observations on a single unit over multiple time periods (e.g., monthly GDP, annual inflation). The temporal ordering is crucial, and observations are often correlated over time (serial correlation).</li>
+                                    <li><strong className="text-foreground">Pooled Cross Sections:</strong> Combines two or more cross-sectional datasets from different time periods. Useful for evaluating the impact of a policy change.</li>
+                                    <li><strong className="text-foreground">Panel (or Longitudinal) Data:</strong> Follows the same individual units over time. This is a powerful data structure that allows for controlling for unobserved, time-invariant characteristics of each unit.</li>
+                                </ul>
+
+                                <h4 className="font-semibold text-lg text-foreground">Causality and Observational Data</h4>
+                                <p>Unlike in the natural sciences, economists can rarely conduct controlled experiments. We primarily work with <strong className="text-foreground">observational data</strong>, where it is challenging to separate correlation from causation. Econometrics provides the tools to carefully build models that can get us closer to making causal inferences from such data.</p>
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
                     <AccordionItem value="chapter-2">
                         <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 2: The Simple Regression Model</AccordionTrigger>
                         <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
                             <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <h4 className="font-semibold text-lg text-foreground">The Model</h4>
-                                <p>The simple linear regression model relates a dependent variable <i className="italic">y</i> to a single independent variable <i className="italic">x</i>:</p>
-                                <blockquote className="border-l-4 pl-4 italic">
-                                    y = β₀ + β₁x + u
-                                </blockquote>
-
-                                <h4 className="font-semibold text-lg text-foreground">Ordinary Least Squares (OLS)</h4>
-                                <p>The parameters β₀ and β₁ are estimated by OLS, which minimizes the sum of squared residuals (SSR). The formulas for the OLS estimators are:</p>
+                                <h4 className="font-semibold text-lg text-foreground">The Model and OLS</h4>
+                                <p>The simple linear regression model relates a dependent variable <i className="italic">y</i> to a single independent variable <i className="italic">x</i>: <code className="font-mono">y = β₀ + β₁x + u</code>. The parameters are estimated by Ordinary Least Squares (OLS), which minimizes the sum of squared residuals (SSR). The OLS estimators are given by:</p>
                                 <blockquote className="border-l-4 pl-4">
                                     <p className="italic">{"β̂₁ = Cov(x,y) / Var(x)"}</p>
                                     <p className="italic">{"β̂₀ = ȳ - β̂₁x̄"}</p>
                                 </blockquote>
-                                <p>Where x̄ and ȳ are the sample means.</p>
-
                                 <h4 className="font-semibold text-lg text-foreground">Goodness-of-Fit</h4>
-                                <p>The <strong className="text-foreground">R-squared (R²)</strong> measures the proportion of the total variation in <i className="italic">y</i> that is explained by the model. It ranges from 0 to 1.</p>
-                                <blockquote className="border-l-4 pl-4 italic">
-                                    R² = 1 - (SSR / SST)
-                                </blockquote>
-
-                                <h4 className="font-semibold text-lg text-foreground">Functional Form</h4>
-                                <p>The chapter explores different functional forms, like log-transformations (log-level, level-log, log-log), which are crucial for modeling non-linear relationships and interpreting coefficients as semi-elasticities or elasticities.</p>
+                                <p>The R-squared (R²) measures the proportion of the total variation in <i className="italic">y</i> that is explained by the model, calculated as <code className="font-mono">R² = 1 - (SSR / SST)</code>, where SST is the total sum of squares.</p>
+                                <h4 className="font-semibold text-lg text-foreground">Functional Form and Assumptions</h4>
+                                <p>The chapter explores different functional forms, like log-transformations (log-level, level-log, log-log). It also discusses the key assumptions for OLS to be unbiased, such as linearity, random sampling, and the zero conditional mean assumption (E(u|x) = 0).</p>
                             </div>
                         </AccordionContent>
                     </AccordionItem>
@@ -847,19 +834,10 @@ const EconometricsContent = () => (
                         <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 3: Multiple Regression Analysis: Estimation</AccordionTrigger>
                         <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
                            <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <h4 className="font-semibold text-lg text-foreground">The Model</h4>
-                                <p>Multiple regression allows for multiple independent variables:</p>
-                                <blockquote className="border-l-4 pl-4 italic">
-                                    y = β₀ + β₁x₁ + β₂x₂ + ... + βₖxₖ + u
-                                </blockquote>
-                                <p>The coefficient βⱼ is interpreted as the change in <i className="italic">y</i> for a one-unit change in xⱼ, holding all other x variables constant (<i className="italic">ceteris paribus</i>).</p>
-
-                                <h4 className="font-semibold text-lg text-foreground">Omitted Variable Bias</h4>
-                                <p>If a relevant variable that is correlated with the included variables is omitted from the model, the OLS estimators will be biased.</p>
-
-                                <h4 className="font-semibold text-lg text-foreground">Multicollinearity</h4>
-                                <p>This occurs when independent variables are highly correlated with each other. It doesn't cause bias but inflates the variance (and standard errors) of the OLS estimators, making them imprecise.</p>
-
+                                <h4 className="font-semibold text-lg text-foreground">The Model and Interpretation</h4>
+                                <p>Multiple regression allows for multiple independent variables: <code className="font-mono">y = β₀ + β₁x₁ + ... + βₖxₖ + u</code>. The coefficient βⱼ is interpreted as the change in <i className="italic">y</i> for a one-unit change in xⱼ, holding all other x variables constant (<i className="italic">ceteris paribus</i>).</p>
+                                <h4 className="font-semibold text-lg text-foreground">Omitted Variable Bias and Multicollinearity</h4>
+                                <p>If a relevant variable that is correlated with the included variables is omitted from the model, the OLS estimators will be biased. Multicollinearity, high correlation between independent variables, inflates the variance of OLS estimators, making them imprecise but not biased.</p>
                                 <h4 className="font-semibold text-lg text-foreground">Adjusted R-squared</h4>
                                 <p>The <strong className="text-foreground">Adjusted R²</strong> is a modification of R² that penalizes the inclusion of additional, irrelevant variables, making it a better metric for comparing models with different numbers of predictors.</p>
                            </div>
@@ -869,23 +847,10 @@ const EconometricsContent = () => (
                         <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 4: Multiple Regression Analysis: Inference</AccordionTrigger>
                         <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
                            <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <h4 className="font-semibold text-lg text-foreground">Hypothesis Testing</h4>
-                                <p>Under the classical linear model assumptions, we can perform hypothesis tests on the population parameters.</p>
-                                <ul className="list-disc pl-5 space-y-2">
-                                    <li><strong className="text-foreground">t-test:</strong> Used to test a hypothesis about a single coefficient (e.g., H₀: βⱼ = 0). The t-statistic is calculated as:
-                                        <blockquote className="border-l-4 pl-4 italic mt-2">
-                                            t = (β̂ⱼ - βⱼ,₀) / se(β̂ⱼ)
-                                        </blockquote>
-                                    </li>
-                                    <li><strong className="text-foreground">F-test:</strong> Used to test joint hypotheses involving multiple coefficients (e.g., H₀: β₁ = 0 and β₂ = 0).</li>
-                                </ul>
+                                <h4 className="font-semibold text-lg text-foreground">Hypothesis Testing (t-test and F-test)</h4>
+                                <p>Under the classical linear model assumptions, we can perform hypothesis tests. The t-test is used for a single coefficient (e.g., H₀: βⱼ = 0), while the F-test is used for joint hypotheses involving multiple coefficients (e.g., H₀: β₁ = 0 and β₂ = 0).</p>
                                 <h4 className="font-semibold text-lg text-foreground">Confidence Intervals</h4>
-                                <p>A confidence interval provides a range of plausible values for a population parameter. For example, a 95% CI for βⱼ is calculated as:</p>
-                                <blockquote className="border-l-4 pl-4 italic">
-                                    CI(βⱼ) = β̂ⱼ ± tₑ * se(β̂ⱼ)
-                                </blockquote>
-                                <h4 className="font-semibold text-lg text-foreground">Statistical vs. Economic Significance</h4>
-                                <p>A result can be statistically significant (low p-value) but have a very small magnitude, making it economically insignificant. It's crucial to interpret both.</p>
+                                <p>A confidence interval provides a range of plausible values for a population parameter, such as <code className="font-mono">CI(βⱼ) = β̂ⱼ ± tₑ * se(β̂ⱼ)</code>. It is crucial to distinguish between statistical significance (a low p-value) and economic significance (the practical importance of the coefficient's magnitude).</p>
                            </div>
                         </AccordionContent>
                     </AccordionItem>
@@ -893,12 +858,8 @@ const EconometricsContent = () => (
                         <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 5: Multiple Regression Analysis: OLS Asymptotics</AccordionTrigger>
                         <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
                            <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <h4 className="font-semibold text-lg text-foreground">Asymptotic Properties</h4>
-                                <p>This chapter deals with the properties of OLS estimators as the sample size (n) grows infinitely large.</p>
-                                <ul className="list-disc pl-5 space-y-2">
-                                    <li><strong className="text-foreground">Consistency:</strong> The OLS estimator β̂ⱼ is consistent for βⱼ, meaning it converges in probability to the true value as n → ∞.</li>
-                                    <li><strong className="text-foreground">Asymptotic Normality:</strong> The distribution of the OLS estimator approaches a normal distribution in large samples. This is a powerful result because it means we can use t-tests and F-tests even if the underlying error term <i className="italic">u</i> is not normally distributed.</li>
-                                </ul>
+                                <h4 className="font-semibold text-lg text-foreground">Consistency and Asymptotic Normality</h4>
+                                <p>This chapter deals with the properties of OLS estimators in large samples. An estimator is <strong className="text-foreground">consistent</strong> if it converges to the true population value as the sample size (n) grows. OLS estimators are also <strong className="text-foreground">asymptotically normal</strong>, which means their distribution approaches a normal distribution in large samples. This justifies using t-tests and F-tests even if the underlying errors are not normally distributed.</p>
                            </div>
                         </AccordionContent>
                     </AccordionItem>
@@ -907,14 +868,9 @@ const EconometricsContent = () => (
                         <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
                             <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
                                 <h4 className="font-semibold text-lg text-foreground">Functional Form Issues</h4>
-                                <p>This chapter delves deeper into choosing the right functional form for the regression model, covering:</p>
-                                <ul className="list-disc pl-5 space-y-2">
-                                    <li><strong className="text-foreground">Logarithmic Models:</strong> How to interpret coefficients in log-level, level-log, and log-log models (elasticities).</li>
-                                    <li><strong className="text-foreground">Quadratic and Polynomial Terms:</strong> Used to model non-linear, diminishing, or increasing effects.</li>
-                                    <li><strong className="text-foreground">Interaction Terms:</strong> Allow the effect of one independent variable on <i className="italic">y</i> to depend on the level of another independent variable.</li>
-                                </ul>
+                                <p>This chapter delves deeper into choosing the right functional form, covering logarithmic models (for elasticities), quadratic terms (for non-linear effects), and interaction terms (where the effect of one variable depends on another).</p>
                                 <h4 className="font-semibold text-lg text-foreground">Model Specification</h4>
-                                <p>It discusses the trade-offs in model selection and provides an overview of model selection criteria like Adjusted R² and information criteria (AIC, BIC).</p>
+                                <p>It discusses the trade-offs in model selection: including irrelevant variables increases variance but does not cause bias, while omitting relevant variables leads to bias. Model selection criteria like Adjusted R² and information criteria (AIC, BIC) are introduced.</p>
                             </div>
                         </AccordionContent>
                     </AccordionItem>
@@ -923,9 +879,9 @@ const EconometricsContent = () => (
                         <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
                             <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
                                 <h4 className="font-semibold text-lg text-foreground">Dummy Variables</h4>
-                                <p>Qualitative information (e.g., gender, race, location) can be incorporated into regression models using <strong className="text-foreground">dummy (or binary) variables</strong>, which take a value of 0 or 1. This allows for testing for differences in intercepts or slopes between groups.</p>
+                                <p>Qualitative information (e.g., gender, race) is incorporated using <strong className="text-foreground">dummy (or binary) variables</strong>, which take a value of 0 or 1. This allows for testing for differences in intercepts or slopes between groups.</p>
                                 <h4 className="font-semibold text-lg text-foreground">Linear Probability Model (LPM)</h4>
-                                <p>When the dependent variable is binary, the <strong className="text-foreground">LPM</strong> is a simple approach where the OLS regression is run as usual. The predicted values are interpreted as predicted probabilities. While easy to use, the LPM has significant drawbacks (e.g., predicted probabilities can be outside the [0,1] range), leading to more advanced models like logit and probit.</p>
+                                <p>When the dependent variable is binary, the <strong className="text-foreground">LPM</strong> is a simple approach. While easy to interpret, it has significant drawbacks (e.g., predicted probabilities can be outside the [0,1] range), motivating more advanced models like logit and probit.</p>
                             </div>
                         </AccordionContent>
                     </AccordionItem>
@@ -933,10 +889,10 @@ const EconometricsContent = () => (
                         <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 8: Heteroskedasticity</AccordionTrigger>
                         <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
                            <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <h4 className="font-semibold text-lg text-foreground">The Problem</h4>
-                                <p><strong className="text-foreground">Heteroskedasticity</strong> occurs when the variance of the error term <i className="italic">u</i> is not constant across observations (i.e., Var(u|x) depends on x). While OLS remains unbiased and consistent, the standard errors become invalid, rendering t-tests and F-tests unreliable.</p>
+                                <h4 className="font-semibold text-lg text-foreground">The Problem and Its Consequences</h4>
+                                <p><strong className="text-foreground">Heteroskedasticity</strong> occurs when the error variance is not constant. While OLS remains unbiased, the standard errors are invalid, rendering inference unreliable.</p>
                                 <h4 className="font-semibold text-lg text-foreground">Detection and Correction</h4>
-                                <p>Tests like the <strong className="text-foreground">Breusch-Pagan test</strong> and <strong className="text-foreground">White's test</strong> can detect heteroskedasticity. The standard solution is to use <strong className="text-foreground">heteroskedasticity-robust standard errors</strong>, which correct the standard errors to allow for valid inference even when heteroskedasticity is present.</p>
+                                <p>Tests like the <strong className="text-foreground">Breusch-Pagan</strong> and <strong className="text-foreground">White's test</strong> detect it. The standard solution is to use <strong className="text-foreground">heteroskedasticity-robust standard errors</strong>, which correct the standard errors to allow for valid inference.</p>
                            </div>
                         </AccordionContent>
                     </AccordionItem>
@@ -945,13 +901,9 @@ const EconometricsContent = () => (
                         <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
                            <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
                                 <h4 className="font-semibold text-lg text-foreground">Model Misspecification</h4>
-                                <p>This chapter addresses several advanced issues:</p>
-                                <ul className="list-disc pl-5 space-y-2">
-                                    <li><strong className="text-foreground">Functional Form Misspecification:</strong> The <strong className="text-foreground">Ramsey RESET test</strong> can help detect if the model is missing important non-linearities.</li>
-                                    <li><strong className="text-foreground">Measurement Error:</strong> Error in measuring variables can lead to biased estimates, often biasing coefficients toward zero (attenuation bias).</li>
-                                </ul>
+                                <p>The <strong className="text-foreground">Ramsey RESET test</strong> can detect functional form misspecification. Measurement error in the independent variable causes attenuation bias (biasing coefficients toward zero).</p>
                                 <h4 className="font-semibold text-lg text-foreground">Data Problems</h4>
-                                <p>The chapter also discusses practical data problems like handling missing data, identifying influential outliers, and the problem of non-random sample selection, which can lead to <strong className="text-foreground">sample selection bias</strong>.</p>
+                                <p>The chapter discusses practical data problems like handling missing data, identifying influential outliers, and the problem of non-random sample selection, which can lead to <strong className="text-foreground">sample selection bias</strong>.</p>
                            </div>
                         </AccordionContent>
                     </AccordionItem>
