@@ -5,6 +5,7 @@
 
 
 
+
 import { STUDY_MODULES } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -190,41 +191,40 @@ const MicroeconomicsContent = () => (
 const MacroeconomicsContent = () => (
     <Accordion type="single" collapsible className="w-full" defaultValue="part-1">
         <AccordionItem value="part-1">
-            <AccordionTrigger className="text-xl font-semibold">Part I – Introduction</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part I: Introduction</AccordionTrigger>
             <AccordionContent>
-                 <Accordion type="single" collapsible className="w-full pl-4" defaultValue="chapter-1">
+                <Accordion type="single" collapsible className="w-full pl-4" defaultValue="chapter-1">
                     <AccordionItem value="chapter-1">
                         <AccordionTrigger className="text-lg font-semibold">Chapter 1: The Nature and Scope of Macroeconomics</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                 <TextToSpeech text={'Macroeconomics is concerned with the study of the economy as a whole. Unlike microeconomics, which looks at individual decision-making (households, firms), macroeconomics examines aggregates such as national income (Y), employment (N), aggregate consumption (C), aggregate investment (I), general price level (P), and economic growth (G). The field became distinct after Keynes’s General Theory (1936), which challenged the classical assumption of full employment. The Great Depression had shown that economies could remain stuck with involuntary unemployment, a reality that classical economics could not explain. Keynes shifted attention from supply-side to demand-side explanations, particularly aggregate demand (AD) and effective demand.'} />
-                                <p>Macroeconomics is concerned with the study of the economy as a whole. Unlike microeconomics, which looks at individual decision-making (households, firms), macroeconomics examines aggregates such as national income (Y), employment (N), aggregate consumption (C), aggregate investment (I), general price level (P), and economic growth (G).</p>
-                                <p>The field became distinct after Keynes’s General Theory (1936), which challenged the classical assumption of full employment. The Great Depression had shown that economies could remain stuck with involuntary unemployment, a reality that classical economics could not explain. Keynes shifted attention from supply-side to demand-side explanations, particularly aggregate demand (AD) and effective demand.</p>
-                                
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Scope of Macroeconomics</h5>
+                                <TextToSpeech text={'Macroeconomics is concerned with the study of the economy as a whole. Unlike microeconomics, which looks at individual decision-making, macroeconomics examines aggregates such as national income, employment, and economic growth. The field became distinct after Keynes’s General Theory challenged the classical assumption of full employment.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Defining Macroeconomics</h5>
+                                <p>Macroeconomics focuses on the big picture, analyzing the performance, structure, behavior, and decision-making of an economy as a whole. It examines aggregate variables such as national income (Y), employment (N), aggregate consumption (C), aggregate investment (I), general price level (P), and economic growth (G).</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Keynesian Revolution</h5>
+                                <p>The field became prominent after John Maynard Keynes's *The General Theory of Employment, Interest and Money* (1936). Keynes challenged the classical view that economies naturally return to full employment. He argued that aggregate demand could be insufficient, leading to prolonged periods of high unemployment, a reality starkly demonstrated by the Great Depression.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Scope and Limitations</h5>
+                                <p>The scope of macroeconomics includes:</p>
                                 <ul className="list-disc pl-5 space-y-2">
-                                    <li>Provides a framework for analyzing national income accounting.</li>
-                                    <li>Explains unemployment and inflation.</li>
-                                    <li>Guides economic policies (fiscal and monetary).</li>
-                                    <li>Explores long-run growth and development.</li>
+                                    <li><strong>National Income Accounting:</strong> Frameworks for measuring a country's economic activity.</li>
+                                    <li><strong>Economic Fluctuations:</strong> Explaining phenomena like unemployment, inflation, and business cycles.</li>
+                                    <li><strong>Policy Formulation:</strong> Guiding government fiscal and monetary policies to achieve economic stability and growth.</li>
+                                    <li><strong>Long-Run Growth:</strong> Studying the determinants of long-term economic development.</li>
                                 </ul>
-
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Limitations</h5>
-                                <p>It risks the fallacy of composition (what is good for an individual may be harmful collectively — e.g., saving more can reduce aggregate demand). It also oversimplifies diverse individuals into single aggregates, which can hide inequalities.</p>
-                                
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Tools of Macro Analysis</h5>
-                                 <ul className="list-disc pl-5 space-y-2">
-                                    <li><strong className="text-foreground">Macro statics:</strong> equilibrium at a point in time.</li>
-                                    <li><strong className="text-foreground">Macro dynamics:</strong> changes and adjustments over time, lags, multiplier effects.</li>
-                                    <li><strong className="text-foreground">Comparative statics:</strong> comparison of two equilibrium positions before and after a shock.</li>
+                                <p>A key limitation is the <strong>fallacy of composition</strong>: what holds true for an individual may not be true for the whole economy. For example, if one person saves more, they are better off; if everyone saves more, aggregate demand falls, potentially leading to a recession.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Analytical Tools</h5>
+                                <p>Macroeconomists use several analytical approaches:</p>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong>Macro Statics:</strong> Examines the equilibrium of the economy at a single point in time.</li>
+                                    <li><strong>Comparative Statics:</strong> Compares two different equilibrium states, before and after a change or "shock."</li>
+                                    <li><strong>Macro Dynamics:</strong> Studies the path and process of adjustment from one equilibrium to another, including time lags and multiplier effects.</li>
                                 </ul>
-
-                                 <h5 className="font-semibold text-md mb-2 text-foreground">Stock and Flow Variables</h5>
-                                  <ul className="list-disc pl-5 space-y-2">
-                                    <li><strong className="text-foreground">Stock variables:</strong> wealth, capital, money supply — measured at a single point.</li>
-                                    <li><strong className="text-foreground">Flow variables:</strong> income, savings, investment — measured over a time period.</li>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Stock and Flow Variables</h5>
+                                <p>It's crucial to distinguish between:</p>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong>Stock variables:</strong> Measured at a specific point in time (e.g., a person's wealth, the amount of capital in an economy, the money supply).</li>
+                                    <li><strong>Flow variables:</strong> Measured over a period of time (e.g., annual income, yearly investment, monthly savings).</li>
                                 </ul>
-                                <p>These concepts are central to understanding national income, money, and growth.</p>
                             </div>
                         </AccordionContent>
                     </AccordionItem>
@@ -232,28 +232,31 @@ const MacroeconomicsContent = () => (
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-2">
-            <AccordionTrigger className="text-xl font-semibold">Part II – National Income</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part II: National Income</AccordionTrigger>
             <AccordionContent>
-                 <Accordion type="single" collapsible className="w-full pl-4">
+                 <Accordion type="single" collapsible className="w-full pl-4" defaultValue="chapter-2">
                     <AccordionItem value="chapter-2">
                         <AccordionTrigger className="text-lg font-semibold">Chapter 2: National Income – Meaning and Measurement</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <TextToSpeech text={'National income is the total market value of all final goods and services produced within a country during a year. Methods of measurement include the output method, income method, and expenditure method. Problems include double counting, non-market activities, and the black economy.'} />
-                                <p>National income is the total market value of all final goods and services produced within a country during a year.</p>
+                                <TextToSpeech text={'National income is the total market value of all final goods and services produced in a country annually. It can be measured using the output, income, or expenditure method. Common problems include double-counting and the exclusion of non-market activities.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Defining National Income</h5>
+                                <p>National income represents the monetary value of the net output of all final goods and services produced by a country's economy in a year. Early definitions include Marshall's focus on net product, Pigou's emphasis on what can be measured with money, and Fisher's view centered on consumer services.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Methods of Measurement</h5>
+                                <p>There are three primary ways to calculate national income, which should all yield the same result:</p>
                                 <ul className="list-disc pl-5 space-y-2">
-                                    <li><strong className="text-foreground">Output Method (Value-Added):</strong> Sum the value of all final goods and services produced.</li>
-                                    <li><strong className="text-foreground">Income Method:</strong> Sum all factor incomes (wages, rent, interest, profit).</li>
-                                    <li><strong className="text-foreground">Expenditure Method:</strong> Sum of all spending: C + I + G + (X – M).</li>
+                                    <li><strong>Output Method (Value-Added Approach):</strong> This method sums the value added at each stage of production. It calculates the total value of final goods and services, avoiding the double-counting of intermediate goods.</li>
+                                    <li><strong>Income Method:</strong> This method sums all the incomes earned by the factors of production—wages and salaries, rent, interest, and profits.</li>
+                                    <li><strong>Expenditure Method:</strong> This method sums the total spending on final goods and services. The formula is: <code className="font-bold">Y = C + I + G + (X – M)</code>, where C is Consumption, I is Investment, G is Government Spending, X is Exports, and M is Imports.</li>
                                 </ul>
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Problems in Measurement</h5>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Challenges in Measurement</h5>
+                                <p>Accurately measuring national income is difficult due to several problems:</p>
                                 <ul className="list-disc pl-5 space-y-2">
-                                    <li>Double counting of intermediate goods.</li>
-                                    <li>Non-market activities like household work.</li>
-                                    <li>Black economy (illegal transactions).</li>
-                                    <li>Statistical weakness in developing countries.</li>
-                                    <li>Price changes require distinguishing nominal vs. real income.</li>
+                                    <li><strong>Double-Counting:</strong> The value of intermediate goods must be excluded.</li>
+                                    <li><strong>Non-Market Activities:</strong> Unpaid work, like household chores or volunteer services, is not included.</li>
+                                    <li><strong>The Black Economy:</strong> Illegal or undeclared transactions are not recorded.</li>
+                                    <li><strong>Data Reliability:</strong> Statistical data can be weak or incomplete, especially in developing countries.</li>
+                                    <li><strong>Price Level Changes:</strong> It is essential to distinguish between nominal income (at current prices) and real income (adjusted for inflation).</li>
                                 </ul>
                             </div>
                         </AccordionContent>
@@ -262,14 +265,17 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapter 3: National Income and Economic Welfare</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <TextToSpeech text={'National income is often treated as a measure of welfare, but this is misleading. Welfare also depends on the distribution of income, price stability, and overall quality of life (e.g., health, environment).'} />
-                                <p>National income is often treated as a measure of welfare, but this is misleading. Welfare depends on:</p>
+                                <TextToSpeech text={'While often used as a proxy, national income is a flawed measure of economic welfare. A higher GDP does not automatically mean a better quality of life. Welfare also depends on income distribution, price stability, and non-material factors like health and environmental quality.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Beyond GDP</h5>
+                                <p>A rising national income is often associated with increased well-being, but this is an oversimplification. Economic welfare is a broader concept that national income figures alone cannot capture.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Factors Affecting Welfare</h5>
+                                <p>True welfare is influenced by:</p>
                                 <ul className="list-disc pl-5 space-y-2">
-                                    <li>Distribution of income (inequality reduces welfare).</li>
-                                    <li>Price stability (inflation reduces real purchasing power).</li>
-                                    <li>Quality of life (education, health, leisure, environment).</li>
+                                    <li><strong>Distribution of Income:</strong> A high GDP can mask severe inequality. A more equitable distribution of income generally contributes more to societal welfare.</li>
+                                    <li><strong>Price Stability:</strong> High inflation can erode the real purchasing power of income, reducing welfare even if nominal income is rising.</li>
+                                    <li><strong>Quality of Life:</strong> This includes non-material factors such as leisure time, environmental quality, public health, education levels, and personal freedom, none of which are directly measured by GDP.</li>
                                 </ul>
-                                <p>Thus, real per capita income and social indicators provide a better measure of welfare.</p>
+                                <p>For these reasons, metrics like real per capita income, combined with social indicators (like the Human Development Index), provide a more complete picture of a nation's welfare.</p>
                             </div>
                         </AccordionContent>
                     </AccordionItem>
@@ -277,14 +283,14 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapter 4: National Income Accounting</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                 <TextToSpeech text={'Economic activity is recorded using social accounting frameworks like Input–output analysis, Flow-of-funds accounts, and Balance of payments accounts. These help planners understand resource flows.'} />
-                                <p>Economic activity is recorded using social accounting:</p>
+                                <TextToSpeech text={'Social accounting frameworks are used to record and analyze a nation\'s economic activity. Key tools include Input-Output analysis, Flow-of-Funds accounts, and Balance of Payments accounts, which help planners understand resource flows and inter-industry relationships.'} />
+                                <p>Social or national income accounting provides a systematic framework for recording all economic transactions within a country. These accounts are vital for understanding the structure of the economy and for guiding policy.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Key Accounting Frameworks</h5>
                                 <ul className="list-disc pl-5 space-y-2">
-                                    <li><strong className="text-foreground">Input–output analysis (Leontief):</strong> Shows interdependence of industries.</li>
-                                    <li><strong className="text-foreground">Flow-of-funds accounts:</strong> Track financial movements between households, firms, government, banks.</li>
-                                    <li><strong className="text-foreground">Balance of payments accounts:</strong> Record international transactions.</li>
+                                    <li><strong>Input–Output Analysis:</strong> Developed by Wassily Leontief, this framework shows the interdependence between different industries. An input-output table tracks how the output of one industry is used as an input by another, revealing economic linkages and potential bottlenecks.</li>
+                                    <li><strong>Flow-of-Funds Accounts:</strong> These accounts track the movement of financial resources between different sectors of the economy (households, firms, government, and the financial system). They show how saving in one sector is channeled to investment in another.</li>
+                                    <li><strong>Balance of Payments (BOP) Accounts:</strong> This is a summary of all transactions between a country and the rest of the world, including trade in goods and services, financial flows, and transfers.</li>
                                 </ul>
-                                <p>These frameworks help planners understand how resources flow and where bottlenecks exist.</p>
                             </div>
                         </AccordionContent>
                     </AccordionItem>
@@ -292,14 +298,20 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapter 5: Circular Flow of Income</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <TextToSpeech text={'This model shows how money and goods circulate through the economy. In a four-sector model, equilibrium requires that leakages (Savings, Taxes, Imports) equal injections (Investment, Government Spending, Exports). The formula is S + T + M = I + G + X.'} />
-                                <p>This model shows how money and goods circulate:</p>
+                                <TextToSpeech text={'The circular flow model illustrates how income and spending move through the economy. Injections (Investment, Government Spending, Exports) increase the flow, while leakages (Savings, Taxes, Imports) decrease it. The economy is in equilibrium when total injections equal total leakages.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Modeling the Economy</h5>
+                                <p>The circular flow model is a simplified representation of how money, goods, and services circulate through the economy. It can be expanded to include different sectors:</p>
                                 <ul className="list-disc pl-5 space-y-2">
-                                    <li><strong className="text-foreground">Two-sector:</strong> households and firms.</li>
-                                    <li><strong className="text-foreground">Three-sector:</strong> adds government (taxes as leakages, spending as injections).</li>
-                                    <li><strong className="text-foreground">Four-sector:</strong> adds foreign trade (exports = injections, imports = leakages).</li>
+                                    <li><strong>Two-Sector Model:</strong> Includes only households (which supply labor and consume) and firms (which produce goods and pay for labor).</li>
+                                    <li><strong>Three-Sector Model:</strong> Adds the government sector. Taxes (T) are a leakage from the flow, while government spending (G) is an injection.</li>
+                                    <li><strong>Four-Sector Model:</strong> Adds the foreign sector. Imports (M) are a leakage (money flows out), and exports (X) are an injection (money flows in).</li>
                                 </ul>
-                                <p>Equilibrium requires <code className="font-bold">S + T + M = I + G + X</code>. If leakages exceed injections, income falls; if injections exceed leakages, income rises.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Equilibrium Condition</h5>
+                                <p>For the economy to be in equilibrium, the total leakages from the circular flow must equal the total injections into it. In a four-sector economy, this gives the fundamental equilibrium condition:</p>
+                                <blockquote className="border-l-4 pl-4 italic">
+                                    <code className="font-bold">S + T + M = I + G + X</code>
+                                </blockquote>
+                                <p>If leakages exceed injections, national income will fall. If injections exceed leakages, national income will rise.</p>
                             </div>
                         </AccordionContent>
                     </AccordionItem>
@@ -307,43 +319,121 @@ const MacroeconomicsContent = () => (
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-3">
-            <AccordionTrigger className="text-xl font-semibold">Part III – Macroeconomic Theory</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part III: Macroeconomic Theory</AccordionTrigger>
             <AccordionContent>
-                 <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
+                 <Accordion type="single" collapsible className="w-full pl-4" defaultValue="chapter-6">
+                    <AccordionItem value="chapter-6">
+                        <AccordionTrigger className="text-lg font-semibold">Chapters 6-7: Classical Theory and Say’s Law</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'Classical economists believed that economies would automatically achieve full employment through flexible wages and prices. Say\'s Law, which states that "supply creates its own demand," was a cornerstone of this theory, suggesting that general overproduction was impossible.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Classical View</h5>
+                                <p>Classical economists like Adam Smith, David Ricardo, and J.B. Say believed that markets were self-regulating. They argued that if there were unemployed workers, wages would fall until it became profitable for firms to hire them. Similarly, if there were unsold goods, prices would fall until consumers bought them.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Say's Law</h5>
+                                <p>The core of this belief was Say's Law, famously summarized as "supply creates its own demand." The act of producing goods generates income (wages, rent, profit) for the factors of production, and this income is then used to purchase the goods produced. Therefore, a general glut of goods or widespread unemployment was considered impossible, apart from temporary frictions.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Keynes's Critique</h5>
+                                <p>Keynes fundamentally disagreed, arguing that there was no guarantee that all income earned would be spent. Savings represent a leakage from the circular flow. If planned savings do not equal planned investment, then aggregate demand can be less than aggregate supply, leading to unsold goods and persistent unemployment.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-8">
+                        <AccordionTrigger className="text-lg font-semibold">Chapter 8: The Principle of Effective Demand</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'Keynes\'s principle of effective demand states that the level of employment is determined by the point where the aggregate demand curve intersects the aggregate supply curve. If this equilibrium occurs at a level below full employment, the economy can get stuck in an unemployment equilibrium.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Keynesian Framework</h5>
+                                <p>Keynes's central argument was that the level of output and employment is determined by the level of aggregate demand (AD). He introduced the concept of **effective demand**, which is the point where the aggregate demand function intersects the aggregate supply function (AS). The AS curve shows the revenue firms need to receive to employ a certain number of workers, while the AD curve shows the revenue they expect to receive.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Unemployment Equilibrium</h5>
+                                <p>Unlike the classicals, Keynes showed that this equilibrium point does not have to be at full employment. If aggregate demand is low, the economy can reach a stable equilibrium with high levels of "involuntary unemployment"—people who are willing to work at the current wage but cannot find jobs. This provided a powerful explanation for the Great Depression.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-9">
+                        <AccordionTrigger className="text-lg font-semibold">Chapters 9-10: The Consumption Function</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'The consumption function describes the relationship between income and consumption. Keynes proposed that consumption increases with income, but not as quickly. The formula C = a + bY captures this, where \'b\' is the marginal propensity to consume (MPC).'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Keynes's Psychological Law of Consumption</h5>
+                                <p>Keynes posited that there is a stable relationship between consumption and income. His "fundamental psychological law" states that as income rises, consumption also rises, but by a smaller amount. This is captured by the consumption function:</p>
+                                <blockquote className="border-l-4 pl-4 italic"><code className="font-bold">C = a + bY</code></blockquote>
+                                <p>Here, 'a' is autonomous consumption (spending even with zero income), and 'b' is the **Marginal Propensity to Consume (MPC)**, or the fraction of each extra dollar of income that is spent (<code className="font-bold">ΔC/ΔY</code>).</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Modern Theories of Consumption</h5>
+                                <p>Later economists refined this idea:</p>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong>Relative Income Hypothesis (Duesenberry):</strong> People's consumption is influenced by their neighbors' spending ("keeping up with the Joneses") and their own past peak income.</li>
+                                    <li><strong>Permanent Income Hypothesis (Friedman):</strong> Consumption depends not on current income, but on long-term expected "permanent" income.</li>
+                                    <li><strong>Life-Cycle Hypothesis (Modigliani):</strong> Individuals plan their consumption and savings over their lifetime, saving during their working years to fund retirement.</li>
+                                </ul>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-11">
+                        <AccordionTrigger className="text-lg font-semibold">Chapter 11: The Investment Function</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'Investment decisions depend on a comparison between the expected rate of profit, known as the Marginal Efficiency of Capital (MEC), and the interest rate. Investment is undertaken as long as the MEC is greater than the interest rate.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The MEC and Interest Rates</h5>
+                                <p>Keynes argued that firms decide whether to invest by comparing the expected rate of return from a new capital asset with the cost of borrowing funds to finance it (the interest rate). This expected return is called the **Marginal Efficiency of Capital (MEC)**. A firm will undertake an investment project if its MEC is greater than or equal to the market interest rate.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Modern Investment Theories</h5>
+                                <p>Other factors also influence investment:</p>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong>Accelerator Principle:</strong> Investment is not just autonomous but is also induced by changes in national income or output. Firms invest more when they expect demand to grow.</li>
+                                    <li><strong>Tobin’s q Theory:</strong> Investment is related to the stock market. Tobin's q is the ratio of a firm's market value to the replacement cost of its assets. If q > 1, it's profitable to invest in new capital.</li>
+                                </ul>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-12">
+                        <AccordionTrigger className="text-lg font-semibold">Chapters 12-15: The Multiplier and Accelerator</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'The multiplier effect means that an initial change in spending (like investment) leads to a larger final change in national income. The accelerator principle states that investment increases when demand or output grows. Together, they explain the dynamics of business cycles.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Investment Multiplier</h5>
+                                <p>Keynes's multiplier shows how an initial change in autonomous spending (e.g., investment) can have a magnified effect on national income. The size of the multiplier depends on the MPC:</p>
+                                <blockquote className="border-l-4 pl-4 italic"><code className="font-bold">Multiplier (k) = 1 / (1 - MPC) = 1 / MPS</code></blockquote>
+                                <p>Where MPS is the Marginal Propensity to Save.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Accelerator Principle</h5>
+                                <p>The accelerator links the level of net investment to changes in the level of output. If demand for consumer goods rises, firms will need to invest in more capital goods to meet that demand.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Super-Multiplier</h5>
+                                <p>The interaction of the multiplier and the accelerator can generate cyclical fluctuations in the economy. An initial increase in spending is amplified by the multiplier, which in turn induces more investment via the accelerator, leading to a self-reinforcing upswing (or downswing). This interaction is a key part of theories of the business cycle.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                 </Accordion>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-4">
-            <AccordionTrigger className="text-xl font-semibold">Part IV – Monetary Theory</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part IV: Monetary Theory</AccordionTrigger>
             <AccordionContent>
                  <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-5">
-            <AccordionTrigger className="text-xl font-semibold">Part V – Inflation and Business Cycles</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part V: Inflation and Business Cycles</AccordionTrigger>
             <AccordionContent>
                  <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-6">
-            <AccordionTrigger className="text-xl font-semibold">Part VI – Growth Models</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part VI: Growth Models</AccordionTrigger>
             <AccordionContent>
                 <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-7">
-            <AccordionTrigger className="text-xl font-semibold">Part VII – Macroeconomic Policies</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part VII: Macroeconomic Policies</AccordionTrigger>
             <AccordionContent>
                  <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-8">
-            <AccordionTrigger className="text-xl font-semibold">Part VIII – Modern Macroeconomics</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part VIII: Modern Macroeconomics</AccordionTrigger>
             <AccordionContent>
                 <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-9">
-            <AccordionTrigger className="text-xl font-semibold">Part IX – Open Economy Macroeconomics</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part IX: Open Economy Macroeconomics</AccordionTrigger>
             <AccordionContent>
                  <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
