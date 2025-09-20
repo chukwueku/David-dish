@@ -6,6 +6,7 @@
 
 
 
+
 import { STUDY_MODULES } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -328,7 +329,7 @@ const MacroeconomicsContent = () => (
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
                                 <TextToSpeech text={'Classical economists believed that economies would automatically achieve full employment through flexible wages and prices. Say\'s Law, which states that "supply creates its own demand," was a cornerstone of this theory, suggesting that general overproduction was impossible.'} />
                                 <h5 className="font-semibold text-md mb-2 text-foreground">The Classical View</h5>
-                                <p>Classical economists like Adam Smith, David Ricardo, and J.B. Say believed that markets were self-regulating. They argued that if there were unemployed workers, wages would fall until it became profitable for firms to hire them. Similarly, if there were unsold goods, prices would fall until consumers bought them.</p>
+                                <p>Classical economists like Adam Smith, David Ricardo, and J.B. Say believed that markets were self-regulating. They argued that if there were unemployed workers, wages would fall until it became profitable for firms to hire them. Similarly, if there were unsold goods, prices would fall until consumers bought them. This flexibility was thought to ensure the economy always returned to full employment.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Say's Law</h5>
                                 <p>The core of this belief was Say's Law, famously summarized as "supply creates its own demand." The act of producing goods generates income (wages, rent, profit) for the factors of production, and this income is then used to purchase the goods produced. Therefore, a general glut of goods or widespread unemployment was considered impossible, apart from temporary frictions.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Keynes's Critique</h5>
@@ -405,7 +406,34 @@ const MacroeconomicsContent = () => (
         <AccordionItem value="part-4">
             <AccordionTrigger className="text-xl font-semibold">Part IV: Monetary Theory</AccordionTrigger>
             <AccordionContent>
-                 <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
+                 <Accordion type="single" collapsible className="w-full pl-4">
+                    <AccordionItem value="chapter-16">
+                        <AccordionTrigger className="text-lg font-semibold">Quantity Theory and Keynesian Views</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'Monetary theory deals with the role of money in the economy. Early theories focused on the direct link between money supply and prices, while Keynes introduced the role of interest rates and liquidity preference.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Quantity Theory of Money</h5>
+                                <p>This classical view posits a direct relationship between the quantity of money and the price level. The Fisher equation of exchange is: <code className="font-bold">MV = PT</code>, where M is the money supply, V is the velocity of money, P is the price level, and T is the volume of transactions. The Cambridge cash-balance approach focuses on money demand: <code className="font-bold">M = kPY</code>, where k is the fraction of income people wish to hold as cash.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Keynes’s Liquidity Preference Theory</h5>
+                                <p>Keynes argued that the demand for money (liquidity preference) arises from three motives: the transactions motive (for daily purchases), the precautionary motive (for unforeseen expenses), and the speculative motive (to hold money as an asset, expecting interest rates to rise and bond prices to fall). This speculative demand creates a 'liquidity trap' at very low interest rates, where monetary policy becomes ineffective.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-17">
+                        <AccordionTrigger className="text-lg font-semibold">Modern Monetary Theories and Policies</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'Modern monetarism, led by Milton Friedman, re-emphasized the role of the money supply in determining nominal income in the long run. Central banks use various tools to manage the money supply and achieve policy goals.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Friedman’s Monetarism</h5>
+                                <p>Milton Friedman's modern quantity theory argues that "inflation is always and everywhere a monetary phenomenon." While short-run changes in money supply can affect output, in the long run, they primarily affect the price level. This led to policy recommendations for a steady, predictable growth in the money supply.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Money Supply Process</h5>
+                                <p>The central bank controls the monetary base (high-powered money), but the total money supply is determined by the money multiplier, which depends on the currency-deposit ratio and the reserve-requirement ratio. Commercial banks create money through the process of lending.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Central Banking Tools</h5>
+                                <p>Central banks use several tools to control the money supply: the Cash Reserve Ratio (CRR), the Statutory Liquidity Ratio (SLR), Open Market Operations (OMO), and the bank rate (or discount rate).</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                 </Accordion>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-5">
