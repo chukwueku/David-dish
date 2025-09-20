@@ -7,6 +7,7 @@
 
 
 
+
 import { STUDY_MODULES } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -322,7 +323,7 @@ const MacroeconomicsContent = () => (
         <AccordionItem value="part-3">
             <AccordionTrigger className="text-xl font-semibold">Part III: Macroeconomic Theory</AccordionTrigger>
             <AccordionContent>
-                 <Accordion type="single" collapsible className="w-full pl-4" defaultValue="chapter-6">
+                <Accordion type="single" collapsible className="w-full pl-4" defaultValue="chapter-6">
                     <AccordionItem value="chapter-6">
                         <AccordionTrigger className="text-lg font-semibold">Chapters 6-7: Classical Theory and Say’s Law</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
@@ -400,13 +401,13 @@ const MacroeconomicsContent = () => (
                            </div>
                         </AccordionContent>
                     </AccordionItem>
-                 </Accordion>
+                </Accordion>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-4">
             <AccordionTrigger className="text-xl font-semibold">Part IV: Monetary Theory</AccordionTrigger>
             <AccordionContent>
-                 <Accordion type="single" collapsible className="w-full pl-4">
+                 <Accordion type="single" collapsible className="w-full pl-4" defaultValue="chapter-16">
                     <AccordionItem value="chapter-16">
                         <AccordionTrigger className="text-lg font-semibold">Quantity Theory and Keynesian Views</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
@@ -439,31 +440,192 @@ const MacroeconomicsContent = () => (
         <AccordionItem value="part-5">
             <AccordionTrigger className="text-xl font-semibold">Part V: Inflation and Business Cycles</AccordionTrigger>
             <AccordionContent>
-                 <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
+                <Accordion type="single" collapsible className="w-full pl-4">
+                    <AccordionItem value="chapter-18">
+                        <AccordionTrigger className="text-lg font-semibold">Inflation and The Phillips Curve</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'Inflation is a sustained increase in the general price level. It can be caused by excess demand (demand-pull), rising production costs (cost-push), or structural issues in an economy. The Phillips Curve suggests a short-run trade-off between inflation and unemployment.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Theories of Inflation</h5>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong>Demand-Pull Inflation:</strong> Occurs when aggregate demand outpaces aggregate supply, often described as "too much money chasing too few goods."</li>
+                                    <li><strong>Cost-Push Inflation:</strong> Arises from an increase in the costs of production, such as wages or raw material prices, which forces firms to raise their prices.</li>
+                                    <li><strong>Structural Inflation:</strong> Common in developing countries, this is caused by bottlenecks in specific sectors of the economy (e.g., agriculture) that lead to price rises.</li>
+                                </ul>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Phillips Curve</h5>
+                                <p>The original Phillips Curve showed a stable, inverse relationship between the rate of unemployment and the rate of wage inflation. This suggested a policy trade-off: policymakers could choose lower unemployment at the cost of higher inflation, or vice versa.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Stagflation</h5>
+                                <p>In the 1970s, many economies experienced **stagflation**—simultaneously high inflation and high unemployment. This broke down the simple Phillips Curve relationship and led to the development of the expectations-augmented Phillips Curve, which posits that in the long run, there is no trade-off, and the economy returns to the 'natural rate of unemployment' regardless of the inflation rate.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-19">
+                        <AccordionTrigger className="text-lg font-semibold">Business Cycles</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'Business cycles are the recurrent, but not periodic, fluctuations in aggregate economic activity. The phases include expansion, peak, contraction (recession), and trough. Theories explain these cycles through factors like innovation, monetary policy, or the multiplier-accelerator interaction.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Phases of the Business Cycle</h5>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong>Expansion (or Boom):</strong> A period of rising output, employment, and income.</li>
+                                    <li><strong>Peak:</strong> The highest point of the expansion.</li>
+                                    <li><strong>Contraction (or Recession):</strong> A period of falling output, employment, and income. A severe contraction is a depression.</li>
+                                    <li><strong>Trough:</strong> The lowest point of the contraction, after which a new expansion begins.</li>
+                                </ul>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Theories of Business Cycles</h5>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong>Innovation Theory (Schumpeter):</strong> Major technological innovations occur in waves, leading to bursts of investment and growth, followed by periods of adjustment.</li>
+                                    <li><strong>Monetary Theories (Hawtrey, Friedman):</strong> Changes in the money supply and credit conditions are the primary drivers of business cycles.</li>
+                                    <li><strong>Multiplier-Accelerator Interaction (Samuelson, Hicks):</strong> The interaction between the multiplier (which amplifies spending) and the accelerator (which links investment to changes in output) can generate cyclical fluctuations.</li>
+                                </ul>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Counter-Cyclical Policies</h5>
+                                <p>Governments use counter-cyclical fiscal policy (e.g., increasing spending during a recession) and monetary policy (e.g., cutting interest rates during a recession) to smooth out the business cycle and stabilize the economy.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-6">
             <AccordionTrigger className="text-xl font-semibold">Part VI: Growth Models</AccordionTrigger>
             <AccordionContent>
-                <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
+                <Accordion type="single" collapsible className="w-full pl-4">
+                    <AccordionItem value="chapter-20">
+                        <AccordionTrigger className="text-lg font-semibold">Harrod-Domar and Solow-Swan Models</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'Economic growth models attempt to explain the long-run growth rate of an economy. The Harrod-Domar model emphasizes the roles of saving and capital, while the Solow-Swan model introduces diminishing returns and highlights the importance of technological progress.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Harrod-Domar Model</h5>
+                                <p>This model suggests that the economy's growth rate depends directly on the national savings rate and inversely on the capital-output ratio. A key conclusion is that economies are inherently unstable and prone to a "knife-edge" problem, where any deviation from the stable growth path leads to either ever-increasing unemployment or persistent inflation.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Solow-Swan Model</h5>
+                                <p>This neoclassical growth model introduces two key concepts: diminishing returns to capital and substitutability between capital and labor. Unlike Harrod-Domar, it predicts that economies will converge to a stable "steady-state" level of output per worker. In the long run, sustained growth in per capita income is only possible through technological progress, which is assumed to be exogenous (coming from outside the model).</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                     <AccordionItem value="chapter-21">
+                        <AccordionTrigger className="text-lg font-semibold">Endogenous Growth and Golden Rule</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'Endogenous growth theories explain long-run growth as an outcome of internal economic processes, like investment in human capital and R&D. The Golden Rule of Accumulation identifies the savings rate that maximizes consumption per person in the long run.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Endogenous Growth Theory</h5>
+                                <p>Dissatisfied with the Solow model's reliance on exogenous technological progress, economists like Paul Romer and Robert Lucas developed endogenous growth theories. These models suggest that long-run growth can be sustained by internal factors like investment in human capital (education and skills), research and development (R&D), and knowledge spillovers. These factors can prevent the onset of diminishing returns to capital.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Golden Rule of Accumulation</h5>
+                                <p>This concept identifies the specific steady-state savings rate that maximizes consumption per capita for all future generations. At the Golden Rule steady state, the marginal product of capital equals the rate of depreciation plus population growth. Saving more than this amount would increase output but reduce consumption, while saving less would increase current consumption at the expense of future generations.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-7">
             <AccordionTrigger className="text-xl font-semibold">Part VII: Macroeconomic Policies</AccordionTrigger>
             <AccordionContent>
-                 <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
+                <Accordion type="single" collapsible className="w-full pl-4">
+                    <AccordionItem value="chapter-22">
+                        <AccordionTrigger className="text-lg font-semibold">Monetary and Fiscal Policy</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'Monetary and fiscal policies are the two main tools governments use to manage the economy. Monetary policy involves managing the money supply and interest rates, while fiscal policy involves government spending and taxation.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Monetary Policy</h5>
+                                <p>Conducted by the central bank, monetary policy aims to achieve price stability, full employment, and economic growth. Its primary tools include:</p>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong>Open Market Operations (OMO):</strong> The buying and selling of government securities to change the money supply.</li>
+                                    <li><strong>Reserve Requirements (CRR/SLR):</strong> The fraction of deposits that banks are required to hold in reserve.</li>
+                                    <li><strong>Discount Rate (or Repo Rate):</strong> The interest rate at which the central bank lends to commercial banks.</li>
+                                </ul>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Fiscal Policy</h5>
+                                <p>Conducted by the government, fiscal policy uses government spending and taxation to influence aggregate demand. Expansionary fiscal policy (increased spending or lower taxes) is used to combat recessions, while contractionary policy (decreased spending or higher taxes) is used to fight inflation. A key debate is about "crowding out," where increased government borrowing raises interest rates and reduces private investment.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-23">
+                        <AccordionTrigger className="text-lg font-semibold">The IS-LM Model and Policy Debates</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'The IS-LM model integrates the goods market and the money market to show the joint determination of income and interest rates. It is a key framework for analyzing the effectiveness of monetary and fiscal policy, though it faces critiques regarding its assumptions about expectations.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The IS-LM Framework</h5>
+                                <p>The **IS (Investment-Saving) curve** represents all combinations of interest rates and income where the goods market is in equilibrium. The **LM (Liquidity-Money) curve** represents equilibrium in the money market. Their intersection determines the overall macroeconomic equilibrium.</p>
+                                <p>The model shows that the effectiveness of policy depends on the slopes of the curves. For example, fiscal policy is most effective when the LM curve is flat (high interest elasticity of money demand), while monetary policy is most effective when the IS curve is flat (high interest elasticity of investment).</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Lucas Critique</h5>
+                                <p>Robert Lucas argued that traditional macroeconomic models like IS-LM were flawed because they failed to account for how people's expectations change in response to policy changes. If people anticipate a policy (like monetary expansion), they will adjust their behavior, potentially neutralizing the policy's intended effect. This critique highlighted the importance of expectations in macroeconomics.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-8">
             <AccordionTrigger className="text-xl font-semibold">Part VIII: Modern Macroeconomics</AccordionTrigger>
             <AccordionContent>
-                <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
+                <Accordion type="single" collapsible className="w-full pl-4">
+                    <AccordionItem value="chapter-24">
+                        <AccordionTrigger className="text-lg font-semibold">New Classical and Real Business Cycle Theory</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'New Classical economics builds on the idea of rational expectations, arguing that predictable government policies are ineffective because people anticipate them. Real Business Cycle theory suggests that economic fluctuations are efficient responses to real shocks, like changes in technology.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Rational Expectations</h5>
+                                <p>The rational expectations hypothesis assumes that people use all available information to make the best possible forecasts about the future. A key implication is the **Policy Ineffectiveness Proposition**, which states that systematic, predictable stabilization policies cannot affect real output or employment because they will be fully anticipated by rational agents.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Real Business Cycle (RBC) Theory</h5>
+                                <p>RBC theory views business cycles as the economy's optimal response to real, unpredictable shocks to technology or productivity. In this view, recessions are periods where a negative productivity shock causes a voluntary reduction in work effort and output. RBC models assume perfectly flexible wages and prices and argue there is no role for government stabilization policy.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-25">
+                        <AccordionTrigger className="text-lg font-semibold">New Keynesian Economics</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'New Keynesian economics provides microeconomic foundations for Keynesian conclusions, such as the idea that wages and prices can be "sticky." This stickiness justifies the use of stabilization policy to combat recessions.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Microfoundations for Stickiness</h5>
+                                <p>While accepting rational expectations, New Keynesians argue that wages and prices do not adjust instantly. They provide several reasons for this "stickiness":</p>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong>Menu Costs:</strong> It can be costly for firms to change their prices.</li>
+                                    <li><strong>Efficiency Wages:</strong> Firms may pay above-market wages to motivate workers, making them reluctant to cut wages during a downturn.</li>
+                                    <li><strong>Coordination Failures:</strong> It may be in no single firm's interest to cut its price unless all other firms do so simultaneously.</li>
+                                </ul>
+                                <p>Because of these rigidities, a fall in aggregate demand can lead to a prolonged recession. This provides a rationale for active government intervention through monetary and fiscal policy to stabilize the economy.</p>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-9">
             <AccordionTrigger className="text-xl font-semibold">Part IX: Open Economy Macroeconomics</AccordionTrigger>
             <AccordionContent>
-                 <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
+                <Accordion type="single" collapsible className="w-full pl-4">
+                    <AccordionItem value="chapter-26">
+                        <AccordionTrigger className="text-lg font-semibold">Balance of Payments and Adjustment</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'The Balance of Payments records a country\'s international transactions. Disequilibrium can be corrected through several mechanisms, including changes in exchange rates, domestic absorption, or money supply.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">The Balance of Payments (BOP)</h5>
+                                <p>The BOP has two main components: the **Current Account** (trade in goods and services, income, transfers) and the **Capital and Financial Account** (trade in assets). A current account deficit must be financed by a capital account surplus (i.e., by borrowing from abroad).</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Adjustment Mechanisms</h5>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong>Elasticity Approach:</strong> Devaluation of a currency can improve the trade balance if the sum of the elasticities of demand for imports and exports is greater than one (the Marshall-Lerner condition).</li>
+                                    <li><strong>Absorption Approach:</strong> A trade deficit means a country is "absorbing" (consuming and investing) more than it produces. To fix this, the country must either increase its output or reduce its absorption.</li>
+                                    <li><strong>Monetary Approach:</strong> This view treats the BOP as a monetary phenomenon. A deficit is caused by an excess supply of money in the domestic economy, which is corrected as people spend the excess money on foreign goods and assets.</li>
+                                </ul>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-27">
+                        <AccordionTrigger className="text-lg font-semibold">Mundell-Fleming Model and Exchange Rates</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                           <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'The Mundell-Fleming model is the open-economy version of the IS-LM model. It shows how policy effectiveness depends critically on the exchange rate regime (fixed vs. floating) and the degree of capital mobility.'} />
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Policy Effectiveness</h5>
+                                <p>Under a **floating exchange rate** and high capital mobility, monetary policy is very effective, while fiscal policy is ineffective. An expansionary monetary policy lowers interest rates, causing capital outflow, which depreciates the currency and boosts net exports. Fiscal expansion, however, raises interest rates, causing an appreciation that "crowds out" net exports completely.</p>
+                                <p>Under a **fixed exchange rate**, the opposite is true. Fiscal policy is very effective, while monetary policy is powerless. The central bank must use monetary policy to hold the exchange rate fixed, so it cannot simultaneously pursue other goals.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Exchange Rate Theories</h5>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong>Purchasing Power Parity (PPP):</strong> In the long run, exchange rates should adjust to equalize the price of a common basket of goods across countries.</li>
+                                    <li><strong>Monetary Approach:</strong> The exchange rate is determined by the relative supply and demand for different national monies.</li>
+                                    <li><strong>Portfolio Balance Approach:</strong> The exchange rate is determined by the supply and demand for a range of financial assets (domestic and foreign bonds).</li>
+                                </ul>
+                           </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
             </AccordionContent>
         </AccordionItem>
     </Accordion>
