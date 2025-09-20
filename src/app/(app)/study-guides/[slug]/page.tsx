@@ -8,6 +8,7 @@
 
 
 
+
 import { STUDY_MODULES } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -153,38 +154,69 @@ const MicroeconomicsContent = () => (
         </AccordionItem>
         <AccordionItem value="unit-3">
             <AccordionTrigger className="text-xl font-semibold">Unit 3: Elasticity of Demand</AccordionTrigger>
-            <AccordionContent>
-                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                    <h4 className="font-semibold text-lg text-foreground">Lesson 1: Price Elasticity of Demand (PED)</h4>
+                    <p>Price elasticity of demand measures the responsiveness of quantity demanded to a change in price. It is calculated as:</p>
+                    <blockquote className="border-l-4 pl-4 italic">PED = (% Change in Quantity Demanded) / (% Change in Price)</blockquote>
+                    <ul className="list-disc pl-5 space-y-2">
+                        <li><strong className="text-foreground">Elastic Demand (PED > 1):</strong> A small change in price leads to a large change in quantity demanded. Typical for luxuries or goods with many substitutes.</li>
+                        <li><strong className="text-foreground">Inelastic Demand (PED < 1):</strong> A change in price leads to a smaller change in quantity demanded. Typical for necessities like medicine or gasoline.</li>
+                        <li><strong className="text-foreground">Unit Elastic Demand (PED = 1):</strong> The percentage change in quantity demanded is equal to the percentage change in price.</li>
+                    </ul>
+                    <h5 className="font-semibold text-md mb-2 text-foreground">Lesson 2: Other Elasticities</h5>
+                    <p><strong className="text-foreground">Income Elasticity of Demand (YED):</strong> Measures how quantity demanded changes as consumer income changes. Positive for normal goods, negative for inferior goods.</p>
+                    <p><strong className="text-foreground">Cross-Price Elasticity of Demand (XED):</strong> Measures how the quantity demanded of one good changes when the price of another good changes. Positive for substitutes, negative for complements.</p>
+                </div>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="unit-4">
             <AccordionTrigger className="text-xl font-semibold">Unit 4: Consumer Behavior</AccordionTrigger>
-            <AccordionContent>
-                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                    <h4 className="font-semibold text-lg text-foreground">Lesson 1: Utility Theory</h4>
+                    <p>Utility is the satisfaction a consumer derives from a good or service. The <strong className="text-foreground">Law of Diminishing Marginal Utility</strong> states that as a consumer consumes more units of a good, the additional satisfaction (marginal utility) from each new unit decreases.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Lesson 2: Indifference Curve Analysis</h4>
+                    <p>An <strong className="text-foreground">indifference curve</strong> shows all combinations of two goods that provide a consumer with the same level of satisfaction. A consumer's optimal choice is found where their <strong className="text-foreground">budget constraint</strong> (what they can afford) is tangent to the highest possible indifference curve.</p>
+                </div>
             </AccordionContent>
         </AccordionItem>
          <AccordionItem value="unit-5">
             <AccordionTrigger className="text-xl font-semibold">Unit 5: Production, Cost and Supply</AccordionTrigger>
-            <AccordionContent>
-                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                    <h4 className="font-semibold text-lg text-foreground">Lesson 1: Theory of Production</h4>
+                    <p>Production involves transforming inputs (labor, capital) into outputs. The <strong className="text-foreground">Law of Diminishing Marginal Returns</strong> states that as more of one input is added while others are held constant, the marginal product of that input will eventually decline.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Lesson 2: Costs of Production</h4>
+                    <p>Costs can be <strong className="text-foreground">fixed</strong> (do not vary with output, e.g., rent) or <strong className="text-foreground">variable</strong> (change with output, e.g., raw materials). In the long run, all costs are variable. <strong className="text-foreground">Economies of scale</strong> occur when long-run average costs fall as output increases.</p>
+                </div>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="unit-6">
             <AccordionTrigger className="text-xl font-semibold">Unit 6: Perfect Competition</AccordionTrigger>
-            <AccordionContent>
-                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                    <p>Perfect competition is a market structure with many buyers and sellers, identical products, and no barriers to entry. Firms are <strong className="text-foreground">price takers</strong>. In the short run, firms produce where Marginal Cost (MC) equals Marginal Revenue (MR). In the long run, new firms enter if profits exist, driving the price down to the minimum of the Average Total Cost (ATC) curve, resulting in zero economic profit.</p>
+                </div>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="unit-7">
             <AccordionTrigger className="text-xl font-semibold">Unit 7: Monopoly</AccordionTrigger>
-            <AccordionContent>
-                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                 <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                    <p>A monopoly is a market with a single seller and high barriers to entry. The monopolist is a <strong className="text-foreground">price maker</strong> and faces the entire market demand curve. To maximize profit, the monopolist produces where MC = MR, but charges a price determined by the demand curve, resulting in a price higher than marginal cost. This leads to a <strong className="text-foreground">deadweight loss</strong>, representing a loss of economic efficiency compared to perfect competition.</p>
+                </div>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="unit-8">
             <AccordionTrigger className="text-xl font-semibold">Unit 8: Monopolistic Competition and Oligopoly</AccordionTrigger>
-            <AccordionContent>
-                <p className="text-muted-foreground p-4">Content for this unit is coming soon.</p>
+            <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
+                <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                    <h4 className="font-semibold text-lg text-foreground">Monopolistic Competition</h4>
+                    <p>This market structure has many firms selling differentiated products (e.g., restaurants, clothing stores). Like monopoly, firms have some control over price. In the long run, freedom of entry and exit drives economic profit to zero, similar to perfect competition.</p>
+                    <h4 className="font-semibold text-lg text-foreground">Oligopoly</h4>
+                    <p>An oligopoly is a market dominated by a few large firms (e.g., airlines, mobile carriers). Firms are interdependent, meaning the actions of one firm significantly impact the others. This leads to strategic behavior, which is often analyzed using <strong className="text-foreground">game theory</strong>. Outcomes can range from competitive to collusive (acting like a monopoly).</p>
+                </div>
             </AccordionContent>
         </AccordionItem>
     </Accordion>
@@ -1132,3 +1164,4 @@ export default function StudyGuidePage({ params }: { params: { slug: string } })
     
 
     
+
