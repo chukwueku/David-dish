@@ -4,6 +4,7 @@
 
 
 
+
 import { STUDY_MODULES } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -191,122 +192,160 @@ const MacroeconomicsContent = () => (
         <AccordionItem value="part-1">
             <AccordionTrigger className="text-xl font-semibold">Part I – Introduction</AccordionTrigger>
             <AccordionContent>
-                <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
-                    <h4 className="font-semibold text-lg text-foreground">Meaning, scope, and importance of macroeconomics</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Micro vs. macroeconomics</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">National income: concepts, measurement, and limitations</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                </div>
+                 <Accordion type="single" collapsible className="w-full pl-4" defaultValue="chapter-1">
+                    <AccordionItem value="chapter-1">
+                        <AccordionTrigger className="text-lg font-semibold">Chapter 1: The Nature and Scope of Macroeconomics</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                 <TextToSpeech text={'Macroeconomics is concerned with the study of the economy as a whole. Unlike microeconomics, which looks at individual decision-making (households, firms), macroeconomics examines aggregates such as national income (Y), employment (N), aggregate consumption (C), aggregate investment (I), general price level (P), and economic growth (G). The field became distinct after Keynes’s General Theory (1936), which challenged the classical assumption of full employment. The Great Depression had shown that economies could remain stuck with involuntary unemployment, a reality that classical economics could not explain. Keynes shifted attention from supply-side to demand-side explanations, particularly aggregate demand (AD) and effective demand.'} />
+                                <p>Macroeconomics is concerned with the study of the economy as a whole. Unlike microeconomics, which looks at individual decision-making (households, firms), macroeconomics examines aggregates such as national income (Y), employment (N), aggregate consumption (C), aggregate investment (I), general price level (P), and economic growth (G).</p>
+                                <p>The field became distinct after Keynes’s General Theory (1936), which challenged the classical assumption of full employment. The Great Depression had shown that economies could remain stuck with involuntary unemployment, a reality that classical economics could not explain. Keynes shifted attention from supply-side to demand-side explanations, particularly aggregate demand (AD) and effective demand.</p>
+                                
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Scope of Macroeconomics</h5>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li>Provides a framework for analyzing national income accounting.</li>
+                                    <li>Explains unemployment and inflation.</li>
+                                    <li>Guides economic policies (fiscal and monetary).</li>
+                                    <li>Explores long-run growth and development.</li>
+                                </ul>
+
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Limitations</h5>
+                                <p>It risks the fallacy of composition (what is good for an individual may be harmful collectively — e.g., saving more can reduce aggregate demand). It also oversimplifies diverse individuals into single aggregates, which can hide inequalities.</p>
+                                
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Tools of Macro Analysis</h5>
+                                 <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong className="text-foreground">Macro statics:</strong> equilibrium at a point in time.</li>
+                                    <li><strong className="text-foreground">Macro dynamics:</strong> changes and adjustments over time, lags, multiplier effects.</li>
+                                    <li><strong className="text-foreground">Comparative statics:</strong> comparison of two equilibrium positions before and after a shock.</li>
+                                </ul>
+
+                                 <h5 className="font-semibold text-md mb-2 text-foreground">Stock and Flow Variables</h5>
+                                  <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong className="text-foreground">Stock variables:</strong> wealth, capital, money supply — measured at a single point.</li>
+                                    <li><strong className="text-foreground">Flow variables:</strong> income, savings, investment — measured over a time period.</li>
+                                </ul>
+                                <p>These concepts are central to understanding national income, money, and growth.</p>
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-2">
-            <AccordionTrigger className="text-xl font-semibold">Part II – National Income &amp; Accounting</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part II – National Income</AccordionTrigger>
             <AccordionContent>
-                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
-                    <h4 className="font-semibold text-lg text-foreground">Methods of measuring GDP/GNP</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Problems in measurement</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Circular flow of income</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                </div>
+                 <Accordion type="single" collapsible className="w-full pl-4">
+                    <AccordionItem value="chapter-2">
+                        <AccordionTrigger className="text-lg font-semibold">Chapter 2: National Income – Meaning and Measurement</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'National income is the total market value of all final goods and services produced within a country during a year. Methods of measurement include the output method, income method, and expenditure method. Problems include double counting, non-market activities, and the black economy.'} />
+                                <p>National income is the total market value of all final goods and services produced within a country during a year.</p>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Methods of Measurement</h5>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong className="text-foreground">Output Method (Value-Added):</strong> Sum the value of all final goods and services produced.</li>
+                                    <li><strong className="text-foreground">Income Method:</strong> Sum all factor incomes (wages, rent, interest, profit).</li>
+                                    <li><strong className="text-foreground">Expenditure Method:</strong> Sum of all spending: C + I + G + (X – M).</li>
+                                </ul>
+                                <h5 className="font-semibold text-md mb-2 text-foreground">Problems in Measurement</h5>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li>Double counting of intermediate goods.</li>
+                                    <li>Non-market activities like household work.</li>
+                                    <li>Black economy (illegal transactions).</li>
+                                    <li>Statistical weakness in developing countries.</li>
+                                    <li>Price changes require distinguishing nominal vs. real income.</li>
+                                </ul>
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-3">
+                        <AccordionTrigger className="text-lg font-semibold">Chapter 3: National Income and Economic Welfare</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'National income is often treated as a measure of welfare, but this is misleading. Welfare also depends on the distribution of income, price stability, and overall quality of life (e.g., health, environment).'} />
+                                <p>National income is often treated as a measure of welfare, but this is misleading. Welfare depends on:</p>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li>Distribution of income (inequality reduces welfare).</li>
+                                    <li>Price stability (inflation reduces real purchasing power).</li>
+                                    <li>Quality of life (education, health, leisure, environment).</li>
+                                </ul>
+                                <p>Thus, real per capita income and social indicators provide a better measure of welfare.</p>
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-4">
+                        <AccordionTrigger className="text-lg font-semibold">Chapter 4: National Income Accounting</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                 <TextToSpeech text={'Economic activity is recorded using social accounting frameworks like Input–output analysis, Flow-of-funds accounts, and Balance of payments accounts. These help planners understand resource flows.'} />
+                                <p>Economic activity is recorded using social accounting:</p>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong className="text-foreground">Input–output analysis (Leontief):</strong> Shows interdependence of industries.</li>
+                                    <li><strong className="text-foreground">Flow-of-funds accounts:</strong> Track financial movements between households, firms, government, banks.</li>
+                                    <li><strong className="text-foreground">Balance of payments accounts:</strong> Record international transactions.</li>
+                                </ul>
+                                <p>These frameworks help planners understand how resources flow and where bottlenecks exist.</p>
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="chapter-5">
+                        <AccordionTrigger className="text-lg font-semibold">Chapter 5: Circular Flow of Income</AccordionTrigger>
+                        <AccordionContent className="prose max-w-none dark:prose-invert">
+                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <TextToSpeech text={'This model shows how money and goods circulate through the economy. In a four-sector model, equilibrium requires that leakages (Savings, Taxes, Imports) equal injections (Investment, Government Spending, Exports). The formula is S + T + M = I + G + X.'} />
+                                <p>This model shows how money and goods circulate:</p>
+                                <ul className="list-disc pl-5 space-y-2">
+                                    <li><strong className="text-foreground">Two-sector:</strong> households and firms.</li>
+                                    <li><strong className="text-foreground">Three-sector:</strong> adds government (taxes as leakages, spending as injections).</li>
+                                    <li><strong className="text-foreground">Four-sector:</strong> adds foreign trade (exports = injections, imports = leakages).</li>
+                                </ul>
+                                <p>Equilibrium requires <code className="font-bold">S + T + M = I + G + X</code>. If leakages exceed injections, income falls; if injections exceed leakages, income rises.</p>
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
+                 </Accordion>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-3">
-            <AccordionTrigger className="text-xl font-semibold">Part III – Macroeconomic Theories</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part III – Macroeconomic Theory</AccordionTrigger>
             <AccordionContent>
-                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
-                    <h4 className="font-semibold text-lg text-foreground">Classical theory of employment</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Keynesian theory of income and employment</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Consumption function, investment function</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                     <h4 className="font-semibold text-lg text-foreground">Multiplier and accelerator</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                </div>
+                 <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-4">
-            <AccordionTrigger className="text-xl font-semibold">Part IV – Money, Inflation &amp; Business Cycles</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part IV – Monetary Theory</AccordionTrigger>
             <AccordionContent>
-                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
-                    <h4 className="font-semibold text-lg text-foreground">Theories of money and interest</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Inflation, deflation, stagflation</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Business cycles: causes and theories</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                </div>
+                 <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-5">
-            <AccordionTrigger className="text-xl font-semibold">Part V – Growth Models</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part V – Inflation and Business Cycles</AccordionTrigger>
             <AccordionContent>
-                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
-                    <h4 className="font-semibold text-lg text-foreground">Harrod–Domar model</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Solow–Swan model</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Endogenous growth theory</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                </div>
+                 <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-6">
-            <AccordionTrigger className="text-xl font-semibold">Part VI – Macroeconomic Policies</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part VI – Growth Models</AccordionTrigger>
             <AccordionContent>
-                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
-                    <h4 className="font-semibold text-lg text-foreground">Monetary policy: tools and effectiveness</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Fiscal policy: objectives and instruments</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Stabilization policies</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                </div>
+                <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-7">
-            <AccordionTrigger className="text-xl font-semibold">Part VII – Modern Macroeconomics</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part VII – Macroeconomic Policies</AccordionTrigger>
             <AccordionContent>
-                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
-                    <h4 className="font-semibold text-lg text-foreground">IS–LM analysis</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Monetarist vs. Keynesian approaches</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">New Classical &amp; New Keynesian economics</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Rational expectations, Real Business Cycle theory</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                </div>
+                 <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-8">
-            <AccordionTrigger className="text-xl font-semibold">Part VIII – Open Economy Macroeconomics</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part VIII – Modern Macroeconomics</AccordionTrigger>
             <AccordionContent>
-                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
-                    <h4 className="font-semibold text-lg text-foreground">Balance of payments</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Exchange rate determination</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Mundell–Fleming model</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                </div>
+                <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
         </AccordionItem>
         <AccordionItem value="part-9">
-            <AccordionTrigger className="text-xl font-semibold">Part IX – Contemporary Issues</AccordionTrigger>
+            <AccordionTrigger className="text-xl font-semibold">Part IX – Open Economy Macroeconomics</AccordionTrigger>
             <AccordionContent>
-                 <div className="prose prose-lg max-w-none dark:prose-invert pl-4 ml-2 py-4 border-l-2 border-border space-y-4">
-                    <h4 className="font-semibold text-lg text-foreground">Complex multipliers</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Saving–investment dynamics</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                    <h4 className="font-semibold text-lg text-foreground">Policy debates in modern macroeconomics</h4>
-                    <p className="text-base text-muted-foreground leading-relaxed">Content coming soon.</p>
-                </div>
+                 <p className="text-muted-foreground p-4">Content for this section is coming soon.</p>
             </AccordionContent>
         </AccordionItem>
     </Accordion>
