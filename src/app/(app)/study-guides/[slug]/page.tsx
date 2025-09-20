@@ -154,7 +154,7 @@ const MicroeconomicsContent = () => (
                         <li><strong className="text-foreground">Inelastic Demand (PED < 1):</strong> A change in price leads to a smaller change in quantity demanded. Typical for necessities like medicine or gasoline.</li>
                         <li><strong className="text-foreground">Unit Elastic Demand (PED = 1):</strong> The percentage change in quantity demanded is equal to the percentage change in price.</li>
                     </ul>
-                    <h5 className="font-semibold text-md mb-2 text-foreground">Lesson 2: Other Elasticities</h5>
+                    <h4 className="font-semibold text-lg text-foreground">Lesson 2: Other Elasticities</h4>
                     <p><strong className="text-foreground">Income Elasticity of Demand (YED):</strong> Measures how quantity demanded changes as consumer income changes. Positive for normal goods, negative for inferior goods.</p>
                     <p><strong className="text-foreground">Cross-Price Elasticity of Demand (XED):</strong> Measures how the quantity demanded of one good changes when the price of another good changes. Positive for substitutes, negative for complements.</p>
                 </div>
