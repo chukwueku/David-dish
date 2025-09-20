@@ -1,14 +1,4 @@
 
-
-
-
-
-
-
-
-
-
-
 import { STUDY_MODULES } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -1160,8 +1150,3 @@ export default function StudyGuidePage({ params }: { params: { slug: string } })
         </div>
     );
 }
-
-    
-
-    
-
