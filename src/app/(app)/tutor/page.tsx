@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { getExplanation, getSolution, getReadings, getAdvancedSolution } from './actions';
-import { Loader2, Volume2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { ExplainEconomicConceptOutput } from '@/ai/flows/explain-economic-concept';
 import { SolveEconomicsProblemOutput, AdvancedSolveEconomicsProblemOutput } from '@/ai/flows/solve-economics-problem';
 import { SuggestFurtherReadingsOutput } from '@/ai/flows/suggest-further-readings';
@@ -22,17 +22,7 @@ export default function TutorPage() {
     const [context, setContext] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [result, setResult] = useState<ExplainEconomicConceptOutput | SolveEconomicsProblemOutput | SuggestFurtherReadingsOutput | AdvancedSolveEconomicsProblemOutput | null>(null);
-    const [audioSrc, setAudioSrc] = useState<string | null>(null);
-    const audioRef = useRef<HTMLAudioElement | null>(null);
     const { toast } = useToast();
-
-    useEffect(() => {
-        if (audioSrc) {
-            audioRef.current = new Audio(audioSrc);
-        } else {
-            audioRef.current = null;
-        }
-    }, [audioSrc]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -40,7 +30,6 @@ export default function TutorPage() {
 
         setIsLoading(true);
         setResult(null);
-        setAudioSrc(null);
 
         let response;
         try {
@@ -56,9 +45,6 @@ export default function TutorPage() {
 
             if (response.success && response.data) {
                 setResult(response.data);
-                if (mode === 'explain' && 'audioExplanation' in response.data && response.data.audioExplanation) {
-                  setAudioSrc(response.data.audioExplanation);
-                }
             } else {
                 toast({
                     variant: 'destructive',
@@ -77,19 +63,6 @@ export default function TutorPage() {
         }
     };
     
-    const playAudio = () => {
-        if (audioRef.current) {
-            audioRef.current.play().catch(err => {
-                console.error("Audio play failed:", err);
-                toast({
-                    variant: 'destructive',
-                    title: 'Audio Error',
-                    description: 'Could not play audio.',
-                });
-            });
-        }
-    };
-
     const renderResult = () => {
         if (!result) return null;
 
@@ -99,11 +72,6 @@ export default function TutorPage() {
                 <div>
                     <div className="flex justify-between items-center mb-2">
                         <h3 className="text-xl font-semibold">Explanation</h3>
-                        {audioSrc && (
-                            <Button variant="outline" size="icon" onClick={playAudio} aria-label="Play audio explanation">
-                                <Volume2 className="h-4 w-4" />
-                            </Button>
-                        )}
                     </div>
                     <div className="whitespace-pre-wrap leading-relaxed">{data.explanation}</div>
                 </div>
@@ -191,7 +159,6 @@ export default function TutorPage() {
         setInput('');
         setContext('');
         setResult(null);
-        setAudioSrc(null);
     }
 
     return (

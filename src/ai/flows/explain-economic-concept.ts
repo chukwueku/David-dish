@@ -10,7 +10,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import * as wav from 'wav';
 
 const ExplainEconomicConceptInputSchema = z.object({
   concept: z.string().describe('The economic concept to explain.'),
@@ -19,7 +18,6 @@ export type ExplainEconomicConceptInput = z.infer<typeof ExplainEconomicConceptI
 
 const ExplainEconomicConceptOutputSchema = z.object({
   explanation: z.string().describe('The simplified explanation of the economic concept.'),
-  audioExplanation: z.string().optional().describe('Audio explanation of the concept in WAV format as a data URI.'),
 });
 export type ExplainEconomicConceptOutput = z.infer<typeof ExplainEconomicConceptOutputSchema>;
 
@@ -68,63 +66,6 @@ const explainEconomicConceptFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-
-    // Generate audio explanation
-    try {
-      const audioResponse = await ai.generate({
-        model: 'googleai/gemini-2.5-flash-preview-tts',
-        config: {
-          responseModalities: ['AUDIO'],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: 'Algenib' },
-            },
-          },
-        },
-        prompt: output?.explanation ?? 'Explanation generation failed.'
-      });
-
-      if (audioResponse.media) {
-        const audioBuffer = Buffer.from(
-          audioResponse.media.url.substring(audioResponse.media.url.indexOf(',') + 1),
-          'base64'
-        );
-        const wavDataUri = 'data:audio/wav;base64,' + (await toWav(audioBuffer));
-        return { ...output!, audioExplanation: wavDataUri };
-      } else {
-        console.warn('No audio media returned from TTS.');
-      }
-    } catch (error) {
-      console.error('Error generating audio explanation:', error);
-    }
-
     return output!;
   }
 );
-
-async function toWav(
-  pcmData: Buffer,
-  channels = 1,
-  rate = 24000,
-  sampleWidth = 2
-): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const writer = new wav.Writer({
-      channels,
-      sampleRate: rate,
-      bitDepth: sampleWidth * 8,
-    });
-
-    let bufs = [] as any[];
-    writer.on('error', reject);
-    writer.on('data', function (d) {
-      bufs.push(d);
-    });
-    writer.on('end', function () {
-      resolve(Buffer.concat(bufs).toString('base64'));
-    });
-
-    writer.write(pcmData);
-    writer.end();
-  });
-}
