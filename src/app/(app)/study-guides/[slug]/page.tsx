@@ -222,8 +222,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapter 1: The Nature and Scope of Macroeconomics</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <TextToSpeech text={'Macroeconomics is concerned with the study of the economy as a whole. Unlike microeconomics, which looks at individual decision-making, macroeconomics examines aggregates such as national income, employment, and economic growth. The field became distinct after Keynes’s General Theory challenged the classical assumption of full employment.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Defining Macroeconomics</h5>
+                                <div className="flex items-center gap-2">
+                                    <TextToSpeech text={'Macroeconomics is concerned with the study of the economy as a whole. Unlike microeconomics, which looks at individual decision-making, macroeconomics examines aggregates such as national income, employment, and economic growth. The field became distinct after Keynes’s General Theory challenged the classical assumption of full employment.'} />
+                                    <h5 className="font-semibold text-md m-0 text-foreground">Defining Macroeconomics</h5>
+                                </div>
                                 <p>Macroeconomics focuses on the big picture, analyzing the performance, structure, behavior, and decision-making of an economy as a whole. It examines aggregate variables such as national income (Y), employment (N), aggregate consumption (C), aggregate investment (I), general price level (P), and economic growth (G).</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">The Keynesian Revolution</h5>
                                 <p>The field became prominent after John Maynard Keynes's *The General Theory of Employment, Interest and Money* (1936). Keynes challenged the classical view that economies naturally return to full employment. He argued that aggregate demand could be insufficient, leading to prolonged periods of high unemployment, a reality starkly demonstrated by the Great Depression.</p>
@@ -263,8 +265,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapter 2: National Income – Meaning and Measurement</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <TextToSpeech text={'National income is the total market value of all final goods and services produced in a country annually. It can be measured using the output, income, or expenditure method. Common problems include double-counting and the exclusion of non-market activities.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Defining National Income</h5>
+                                <div className="flex items-center gap-2">
+                                    <TextToSpeech text={'National income is the total market value of all final goods and services produced in a country annually. It can be measured using the output, income, or expenditure method. Common problems include double-counting and the exclusion of non-market activities.'} />
+                                    <h5 className="font-semibold text-md m-0 text-foreground">Defining National Income</h5>
+                                </div>
                                 <p>National income represents the monetary value of the net output of all final goods and services produced by a country's economy in a year. Early definitions include Marshall's focus on net product, Pigou's emphasis on what can be measured with money, and Fisher's view centered on consumer services.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Methods of Measurement</h5>
                                 <p>There are three primary ways to calculate national income, which should all yield the same result:</p>
@@ -289,8 +293,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapter 3: National Income and Economic Welfare</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <TextToSpeech text={'While often used as a proxy, national income is a flawed measure of economic welfare. A higher GDP does not automatically mean a better quality of life. Welfare also depends on income distribution, price stability, and non-material factors like health and environmental quality.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Beyond GDP</h5>
+                                <div className="flex items-center gap-2">
+                                    <TextToSpeech text={'While often used as a proxy, national income is a flawed measure of economic welfare. A higher GDP does not automatically mean a better quality of life. Welfare also depends on income distribution, price stability, and non-material factors like health and environmental quality.'} />
+                                    <h5 className="font-semibold text-md m-0 text-foreground">Beyond GDP</h5>
+                                </div>
                                 <p>A rising national income is often associated with increased well-being, but this is an oversimplification. Economic welfare is a broader concept that national income figures alone cannot capture.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Factors Affecting Welfare</h5>
                                 <p>True welfare is influenced by:</p>
@@ -307,7 +313,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapter 4: National Income Accounting</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <TextToSpeech text={'Social accounting frameworks are used to record and analyze a nation\'s economic activity. Key tools include Input-Output analysis, Flow-of-Funds accounts, and Balance of Payments accounts, which help planners understand resource flows and inter-industry relationships.'} />
+                                <div className="flex items-center gap-2">
+                                    <TextToSpeech text={'Social accounting frameworks are used to record and analyze a nation\'s economic activity. Key tools include Input-Output analysis, Flow-of-Funds accounts, and Balance of Payments accounts, which help planners understand resource flows and inter-industry relationships.'} />
+                                    <h5 className="font-semibold text-md m-0 text-foreground">Social Accounting Frameworks</h5>
+                                </div>
                                 <p>Social or national income accounting provides a systematic framework for recording all economic transactions within a country. These accounts are vital for understanding the structure of the economy and for guiding policy.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Key Accounting Frameworks</h5>
                                 <ul className="list-disc pl-5 space-y-2">
@@ -322,8 +331,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapter 5: Circular Flow of Income</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'The circular flow model illustrates how income and spending move through the economy. Injections (Investment, Government Spending, Exports) increase the flow, while leakages (Savings, Taxes, Imports) decrease it. The economy is in equilibrium when total injections equal total leakages.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Modeling the Economy</h5>
+                                    <h5 className="font-semibold text-md m-0 text-foreground">Modeling the Economy</h5>
+                                </div>
                                 <p>The circular flow model is a simplified representation of how money, goods, and services circulate through the economy. It can be expanded to include different sectors:</p>
                                 <ul className="list-disc pl-5 space-y-2">
                                     <li><strong>Two-Sector Model:</strong> Includes only households (which supply labor and consume) and firms (which produce goods and pay for labor).</li>
@@ -350,8 +361,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapters 6-7: Classical Theory and Say’s Law</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={"Classical economists believed that economies would automatically achieve full employment through flexible wages and prices. Say's Law, which states that 'supply creates its own demand,' was a cornerstone of this theory, suggesting that general overproduction was impossible."} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">The Classical View</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">The Classical View</h5>
+                                </div>
                                 <p>Classical economists like Adam Smith, David Ricardo, and J.B. Say believed that markets were self-regulating. They argued that if there were unemployed workers, wages would fall until it became profitable for firms to hire them. Similarly, if there were unsold goods, prices would fall until consumers bought them. This flexibility was thought to ensure the economy always returned to full employment.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Say's Law</h5>
                                 <p>The core of this belief was Say's Law, famously summarized as "supply creates its own demand." The act of producing goods generates income (wages, rent, profit) for the factors of production, and this income is then used to purchase the goods produced. Therefore, a general glut of goods or widespread unemployment was considered impossible, apart from temporary frictions.</p>
@@ -364,8 +377,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapter 8: The Principle of Effective Demand</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={"Keynes's principle of effective demand states that the level of employment is determined by the point where the aggregate demand curve intersects the aggregate supply curve. If this equilibrium occurs at a level below full employment, the economy can get stuck in an unemployment equilibrium."} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">The Keynesian Framework</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">The Keynesian Framework</h5>
+                                </div>
                                 <p>Keynes's central argument was that the level of output and employment is determined by the level of aggregate demand (AD). He introduced the concept of **effective demand**, which is the point where the aggregate demand function intersects the aggregate supply function (AS). The AS curve shows the revenue firms need to receive to employ a certain number of workers, while the AD curve shows the revenue they expect to receive.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Unemployment Equilibrium</h5>
                                 <p>Unlike the classicals, Keynes showed that this equilibrium point does not have to be at full employment. If aggregate demand is low, the economy can reach a stable equilibrium with high levels of "involuntary unemployment"—people who are willing to work at the current wage but cannot find jobs. This provided a powerful explanation for the Great Depression.</p>
@@ -376,8 +391,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapters 9-10: The Consumption Function</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={"The consumption function describes the relationship between income and consumption. Keynes proposed that consumption increases with income, but not as quickly. The formula C = a + bY captures this, where 'b' is the marginal propensity to consume (MPC)."} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Keynes's Psychological Law of Consumption</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">Keynes's Psychological Law of Consumption</h5>
+                                </div>
                                 <p>Keynes posited that there is a stable relationship between consumption and income. His "fundamental psychological law" states that as income rises, consumption also rises, but by a smaller amount. This is captured by the consumption function:</p>
                                 <blockquote className="border-l-4 pl-4 italic"><code className="font-bold">C = a + bY</code></blockquote>
                                 <p>Here, 'a' is autonomous consumption (spending even with zero income), and 'b' is the **Marginal Propensity to Consume (MPC)**, or the fraction of each extra dollar of income that is spent (<code className="font-bold">ΔC/ΔY</code>).</p>
@@ -395,8 +412,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapter 11: The Investment Function</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={"Investment decisions depend on a comparison between the expected rate of profit, known as the Marginal Efficiency of Capital (MEC), and the interest rate. Investment is undertaken as long as the MEC is greater than the interest rate."} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">The MEC and Interest Rates</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">The MEC and Interest Rates</h5>
+                                </div>
                                 <p>Keynes argued that firms decide whether to invest by comparing the expected rate of return from a new capital asset with the cost of borrowing funds to finance it (the interest rate). This expected return is called the **Marginal Efficiency of Capital (MEC)**. A firm will undertake an investment project if its MEC is greater than or equal to the market interest rate.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Modern Investment Theories</h5>
                                 <p>Other factors also influence investment:</p>
@@ -411,8 +430,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Chapters 12–15: The Multiplier and Accelerator</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'The multiplier effect means that an initial change in spending (like investment) leads to a larger final change in national income. The accelerator principle states that investment increases when demand or output grows. Together, they explain the dynamics of business cycles.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">The Investment Multiplier</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">The Investment Multiplier</h5>
+                                </div>
                                 <p>Keynes's multiplier shows how an initial change in autonomous spending (e.g., investment) can have a magnified effect on national income. The size of the multiplier depends on the MPC:</p>
                                 <blockquote className="border-l-4 pl-4 italic"><code className="font-bold">Multiplier (k) = 1 / (1 - MPC) = 1 / MPS</code></blockquote>
                                 <p>Where MPS is the Marginal Propensity to Save.</p>
@@ -434,8 +455,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Quantity Theory and Keynesian Views</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'Monetary theory deals with the role of money in the economy. Early theories focused on the direct link between money supply and prices, while Keynes introduced the role of interest rates and liquidity preference.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Quantity Theory of Money</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">Quantity Theory of Money</h5>
+                                </div>
                                 <p>This classical view posits a direct relationship between the quantity of money and the price level. The Fisher equation of exchange is: <code className="font-bold">MV = PT</code>, where M is the money supply, V is the velocity of money, P is the price level, and T is the volume of transactions. The Cambridge cash-balance approach focuses on money demand: <code className="font-bold">M = kPY</code>, where k is the fraction of income people wish to hold as cash.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Keynes’s Liquidity Preference Theory</h5>
                                 <p>Keynes argued that the demand for money (liquidity preference) arises from three motives: the transactions motive (for daily purchases), the precautionary motive (for unforeseen expenses), and the speculative motive (to hold money as an asset, expecting interest rates to rise and bond prices to fall). This speculative demand creates a 'liquidity trap' at very low interest rates, where monetary policy becomes ineffective.</p>
@@ -446,8 +469,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Modern Monetary Theories and Policies</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                             <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'Modern monetarism, led by Milton Friedman, re-emphasized the role of the money supply in determining nominal income in the long run. Central banks use various tools to manage the money supply and achieve policy goals.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Friedman’s Monetarism</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">Friedman’s Monetarism</h5>
+                                </div>
                                 <p>Milton Friedman's modern quantity theory argues that "inflation is always and everywhere a monetary phenomenon." While short-run changes in money supply can affect output, in the long run, they primarily affect the price level. This led to policy recommendations for a steady, predictable growth in the money supply.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">The Money Supply Process</h5>
                                 <p>The central bank controls the monetary base (high-powered money), but the total money supply is determined by the money multiplier, which depends on the currency-deposit ratio and the reserve-requirement ratio. Commercial banks create money through the process of lending.</p>
@@ -467,8 +492,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Inflation and The Phillips Curve</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'Inflation is a sustained increase in the general price level. It can be caused by excess demand (demand-pull), rising production costs (cost-push), or structural issues in an economy. The Phillips Curve suggests a short-run trade-off between inflation and unemployment.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Theories of Inflation</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">Theories of Inflation</h5>
+                                </div>
                                 <ul className="list-disc pl-5 space-y-2">
                                     <li><strong>Demand-Pull Inflation:</strong> Occurs when aggregate demand outpaces aggregate supply, often described as "too much money chasing too few goods."</li>
                                     <li><strong>Cost-Push Inflation:</strong> Arises from an increase in the costs of production, such as wages or raw material prices, which forces firms to raise their prices.</li>
@@ -485,8 +512,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Business Cycles</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'Business cycles are the recurrent, but not periodic, fluctuations in aggregate economic activity. The phases include expansion, peak, contraction (recession), and trough. Theories explain these cycles through factors like innovation, monetary policy, or the multiplier-accelerator interaction.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Phases of the Business Cycle</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">Phases of the Business Cycle</h5>
+                                </div>
                                 <ul className="list-disc pl-5 space-y-2">
                                     <li><strong>Expansion (or Boom):</strong> A period of rising output, employment, and income.</li>
                                     <li><strong>Peak:</strong> The highest point of the expansion.</li>
@@ -515,8 +544,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Harrod-Domar and Solow-Swan Models</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'Economic growth models attempt to explain the long-run growth rate of an economy. The Harrod-Domar model emphasizes the roles of saving and capital, while the Solow-Swan model introduces diminishing returns and highlights the importance of technological progress.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">The Harrod-Domar Model</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">The Harrod-Domar Model</h5>
+                                </div>
                                 <p>This model suggests that the economy's growth rate depends directly on the national savings rate and inversely on the capital-output ratio. A key conclusion is that economies are inherently unstable and prone to a "knife-edge" problem, where any deviation from the stable growth path leads to either ever-increasing unemployment or persistent inflation.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">The Solow-Swan Model</h5>
                                 <p>This neoclassical growth model introduces two key concepts: diminishing returns to capital and substitutability between capital and labor. Unlike Harrod-Domar, it predicts that economies will converge to a stable "steady-state" level of output per worker. In the long run, sustained growth in per capita income is only possible through technological progress, which is assumed to be exogenous (coming from outside the model).</p>
@@ -527,8 +558,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Endogenous Growth and Golden Rule</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'Endogenous growth theories explain long-run growth as an outcome of internal economic processes, like investment in human capital and R&D. The Golden Rule of Accumulation identifies the savings rate that maximizes consumption per person in the long run.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Endogenous Growth Theory</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">Endogenous Growth Theory</h5>
+                                </div>
                                 <p>Dissatisfied with the Solow model's reliance on exogenous technological progress, economists like Paul Romer and Robert Lucas developed endogenous growth theories. These models suggest that long-run growth can be sustained by internal factors like investment in human capital (education and skills), research and development (R&D), and knowledge spillovers. These factors can prevent the onset of diminishing returns to capital.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">The Golden Rule of Accumulation</h5>
                                 <p>This concept identifies the specific steady-state savings rate that maximizes consumption per capita for all future generations. At the Golden Rule steady state, the marginal product of capital equals the rate of depreciation plus population growth. Saving more than this amount would increase output but reduce consumption, while saving less would increase current consumption at the expense of future generations.</p>
@@ -546,8 +579,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Monetary and Fiscal Policy</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'Monetary and fiscal policies are the two main tools governments use to manage the economy. Monetary policy involves managing the money supply and interest rates, while fiscal policy involves government spending and taxation.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Monetary Policy</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">Monetary Policy</h5>
+                                </div>
                                 <p>Conducted by the central bank, monetary policy aims to achieve price stability, full employment, and economic growth. Its primary tools include:</p>
                                 <ul className="list-disc pl-5 space-y-2">
                                     <li><strong>Open Market Operations (OMO):</strong> The buying and selling of government securities to change the money supply.</li>
@@ -563,8 +598,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">The IS-LM Model and Policy Debates</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'The IS-LM model integrates the goods market and the money market to show the joint determination of income and interest rates. It is a key framework for analyzing the effectiveness of monetary and fiscal policy, though it faces critiques regarding its assumptions about expectations.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">The IS-LM Framework</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">The IS-LM Framework</h5>
+                                </div>
                                 <p>The **IS (Investment-Saving) curve** represents all combinations of interest rates and income where the goods market is in equilibrium. The **LM (Liquidity-Money) curve** represents equilibrium in the money market. Their intersection determines the overall macroeconomic equilibrium.</p>
                                 <p>The model shows that the effectiveness of policy depends on the slopes of the curves. For example, fiscal policy is most effective when the LM curve is flat (high interest elasticity of money demand), while monetary policy is most effective when the IS curve is flat (high interest elasticity of investment).</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">The Lucas Critique</h5>
@@ -583,8 +620,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">New Classical and Real Business Cycle Theory</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'New Classical economics builds on the idea of rational expectations, arguing that predictable government policies are ineffective because people anticipate them. Real Business Cycle theory suggests that economic fluctuations are efficient responses to real shocks, like changes in technology.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Rational Expectations</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">Rational Expectations</h5>
+                                </div>
                                 <p>The rational expectations hypothesis assumes that people use all available information to make the best possible forecasts about the future. A key implication is the **Policy Ineffectiveness Proposition**, which states that systematic, predictable stabilization policies cannot affect real output or employment because they will be fully anticipated by rational agents.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Real Business Cycle (RBC) Theory</h5>
                                 <p>RBC theory views business cycles as the economy's optimal response to real, unpredictable shocks to technology or productivity. In this view, recessions are periods where a negative productivity shock causes a voluntary reduction in work effort and output. RBC models assume perfectly flexible wages and prices and argue there is no role for government stabilization policy.</p>
@@ -595,8 +634,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">New Keynesian Economics</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'New Keynesian economics provides microeconomic foundations for Keynesian conclusions, such as the idea that wages and prices can be "sticky." This stickiness justifies the use of stabilization policy to combat recessions.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Microfoundations for Stickiness</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">Microfoundations for Stickiness</h5>
+                                </div>
                                 <p>While accepting rational expectations, New Keynesians argue that wages and prices do not adjust instantly. They provide several reasons for this "stickiness":</p>
                                 <ul className="list-disc pl-5 space-y-2">
                                     <li><strong>Menu Costs:</strong> It can be costly for firms to change their prices.</li>
@@ -618,8 +659,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Balance of Payments and Adjustment</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'The Balance of Payments records a country\'s international transactions. Disequilibrium can be corrected through several mechanisms, including changes in exchange rates, domestic absorption, or money supply.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">The Balance of Payments (BOP)</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">The Balance of Payments (BOP)</h5>
+                                </div>
                                 <p>The BOP has two main components: the **Current Account** (trade in goods and services, income, transfers) and the **Capital and Financial Account** (trade in assets). A current account deficit must be financed by a capital account surplus (i.e., by borrowing from abroad).</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Adjustment Mechanisms</h5>
                                 <ul className="list-disc pl-5 space-y-2">
@@ -634,8 +677,10 @@ const MacroeconomicsContent = () => (
                         <AccordionTrigger className="text-lg font-semibold">Mundell-Fleming Model and Exchange Rates</AccordionTrigger>
                         <AccordionContent className="prose max-w-none dark:prose-invert">
                            <div className="pl-4 border-l-2 border-border ml-2 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
+                                <div className="flex items-center gap-2">
                                 <TextToSpeech text={'The Mundell-Fleming model is the open-economy version of the IS-LM model. It shows how policy effectiveness depends critically on the exchange rate regime (fixed vs. floating) and the degree of capital mobility.'} />
-                                <h5 className="font-semibold text-md mb-2 text-foreground">Policy Effectiveness</h5>
+                                <h5 className="font-semibold text-md m-0 text-foreground">Policy Effectiveness</h5>
+                                </div>
                                 <p>Under a **floating exchange rate** and high capital mobility, monetary policy is very effective, while fiscal policy is ineffective. An expansionary monetary policy lowers interest rates, causing capital outflow, which depreciates the currency and boosts net exports. Fiscal expansion, however, raises interest rates, causing an appreciation that "crowds out" net exports completely.</p>
                                 <p>Under a **fixed exchange rate**, the opposite is true. Fiscal policy is very effective, while monetary policy is powerless. The central bank must use monetary policy to hold the exchange rate fixed, so it cannot simultaneously pursue other goals.</p>
                                 <h5 className="font-semibold text-md mb-2 text-foreground">Exchange Rate Theories</h5>
@@ -817,16 +862,16 @@ const EconometricsContent = () => (
                         <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 2: The Simple Regression Model</AccordionTrigger>
                         <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
                             <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <h4 className="font-semibold text-lg text-foreground">The Model and OLS</h4>
-                                <p>The simple linear regression model relates a dependent variable <i className="italic">y</i> to a single independent variable <i className="italic">x</i>: <code className="font-mono">y = β₀ + β₁x + u</code>. The parameters are estimated by Ordinary Least Squares (OLS), which minimizes the sum of squared residuals (SSR). The OLS estimators are given by:</p>
+                                <h4 className="font-semibold text-lg text-foreground">The Role of OLS</h4>
+                                <p>The simple linear regression model relates a dependent variable <i className="italic">y</i> to a single independent variable <i className="italic">x</i>: <code className="font-mono">y = β₀ + β₁x + u</code>. The parameters are estimated by Ordinary Least Squares (OLS), which chooses estimators to minimize the sum of squared residuals (SSR).</p>
                                 <blockquote className="border-l-4 pl-4">
                                     <p className="italic">{"β̂₁ = Cov(x,y) / Var(x)"}</p>
                                     <p className="italic">{"β̂₀ = ȳ - β̂₁x̄"}</p>
                                 </blockquote>
                                 <h4 className="font-semibold text-lg text-foreground">Goodness-of-Fit</h4>
                                 <p>The R-squared (R²) measures the proportion of the total variation in <i className="italic">y</i> that is explained by the model, calculated as <code className="font-mono">R² = 1 - (SSR / SST)</code>, where SST is the total sum of squares.</p>
-                                <h4 className="font-semibold text-lg text-foreground">Functional Form and Assumptions</h4>
-                                <p>The chapter explores different functional forms, like log-transformations (log-level, level-log, log-log). It also discusses the key assumptions for OLS to be unbiased, such as linearity, random sampling, and the zero conditional mean assumption (E(u|x) = 0).</p>
+                                <h4 className="font-semibold text-lg text-foreground">Model Assumptions</h4>
+                                <p>This chapter also discusses the key assumptions for OLS to be unbiased, such as linearity, random sampling, and the zero conditional mean assumption (E(u|x) = 0). It also explores different functional forms, like log-transformations, to handle non-linear relationships.</p>
                             </div>
                         </AccordionContent>
                     </AccordionItem>
@@ -850,7 +895,7 @@ const EconometricsContent = () => (
                                 <h4 className="font-semibold text-lg text-foreground">Hypothesis Testing (t-test and F-test)</h4>
                                 <p>Under the classical linear model assumptions, we can perform hypothesis tests. The t-test is used for a single coefficient (e.g., H₀: βⱼ = 0), while the F-test is used for joint hypotheses involving multiple coefficients (e.g., H₀: β₁ = 0 and β₂ = 0).</p>
                                 <h4 className="font-semibold text-lg text-foreground">Confidence Intervals</h4>
-                                <p>A confidence interval provides a range of plausible values for a population parameter, such as <code className="font-mono">CI(βⱼ) = β̂ⱼ ± tₑ * se(β̂ⱼ)</code>. It is crucial to distinguish between statistical significance (a low p-value) and economic significance (the practical importance of the coefficient's magnitude).</p>
+                                <p>A confidence interval provides a range of plausible values for a population parameter. It is crucial to distinguish between statistical significance (a low p-value) and economic significance (the practical importance of the coefficient's magnitude).</p>
                            </div>
                         </AccordionContent>
                     </AccordionItem>
