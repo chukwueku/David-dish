@@ -149,9 +149,9 @@ const MicroeconomicsContent = () => (
                     <p>Price elasticity of demand measures the responsiveness of quantity demanded to a change in price. It is calculated as:</p>
                     <blockquote className="border-l-4 pl-4 italic">PED = (% Change in Quantity Demanded) / (% Change in Price)</blockquote>
                     <ul className="list-disc pl-5 space-y-2">
-                        <li><strong className="text-foreground">Elastic Demand (PED > 1):</strong> A small change in price leads to a large change in quantity demanded. Typical for luxuries or goods with many substitutes.</li>
-                        <li><strong className="text-foreground">Inelastic Demand (PED < 1):</strong> A change in price leads to a smaller change in quantity demanded. Typical for necessities like medicine or gasoline.</li>
-                        <li><strong className="text-foreground">Unit Elastic Demand (PED = 1):</strong> The percentage change in quantity demanded is equal to the percentage change in price.</li>
+                        <li><strong className="text-foreground">Elastic Demand (|PED| > 1):</strong> A small change in price leads to a large change in quantity demanded. Typical for luxuries or goods with many substitutes.</li>
+                        <li><strong className="text-foreground">Inelastic Demand (|PED| < 1):</strong> A change in price leads to a smaller change in quantity demanded. Typical for necessities like medicine or gasoline.</li>
+                        <li><strong className="text-foreground">Unit Elastic Demand (|PED| = 1):</strong> The percentage change in quantity demanded is equal to the percentage change in price.</li>
                     </ul>
                     <h4 className="font-semibold text-lg text-foreground">Lesson 2: Other Elasticities</h4>
                     <p><strong className="text-foreground">Income Elasticity of Demand (YED):</strong> Measures how quantity demanded changes as consumer income changes. Positive for normal goods, negative for inferior goods.</p>
@@ -981,8 +981,7 @@ const EconometricsContent = () => (
                         <AccordionTrigger className="text-xl font-semibold pl-4">Chapter 19: Carrying Out an Empirical Project</AccordionTrigger>
                         <AccordionContent className="prose prose-lg max-w-none dark:prose-invert">
                            <div className="pl-8 border-l-2 border-border ml-6 space-y-4 py-4 text-base text-muted-foreground leading-relaxed">
-                                <p>The final chapter provides a practical roadmap for conducting empirical research. It covers all the stages, from formulating a research question and reviewing existing literature to collecting and cleaning data, estimating models, performing robustness checks, and finally, presenting the results in a clear and professional manner. The emphasis is on transparently reporting results, interpreting them in an economically meaningful way, and acknowledging the limitations of the analysis.</p>
-                           </div>
+                                <p>The final chapter provides a practical roadmap for conducting empirical research. It covers all the stages, from formulating a research question and reviewing existing literature to collecting and cleaning data, estimating models, performing robustness checks, and finally, presenting the results in a clear and professional manner. The emphasis is on transparently reporting results, interpreting them in an economically meaningful way, and acknowledging the limitations of the analysis.</p>                           </div>
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>
