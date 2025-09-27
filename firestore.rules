@@ -1,10 +1,26 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Allow read access for all, but only authenticated users can write.
-    match /{document=**} {
+
+    // For the 'users' collection, the user's UID is the document ID.
+    match /users/{userId} {
+      // Anyone can read user profiles.
       allow read: if true;
-      allow write: if request.auth != null;
+      // The user can create, update, and delete their own document.
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // For any other collection, we assume documents have a `userId` field
+    // that stores the UID of the owner.
+    match /{path=**}/{docId} {
+      // Anyone can read.
+      allow read: if true;
+
+      // Users can create documents if they are logged in and they are the owner.
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+
+      // Users can update or delete their own documents.
+      allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
     }
   }
 }

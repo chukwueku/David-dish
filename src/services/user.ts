@@ -80,15 +80,23 @@ export async function getLeaderboardScores(limitCount = 10): Promise<Leaderboard
     const q = query(scoresRef, orderBy('score', 'desc'), limit(limitCount));
     const querySnapshot = await getDocs(q);
 
-    const leaderboard = querySnapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data(),
-      timestamp: doc.data().timestamp.toDate(),
-    })) as LeaderboardEntry[];
+    const leaderboard = await Promise.all(querySnapshot.docs.map(async (doc) => {
+        const scoreData = {
+            id: doc.id,
+            ...doc.data(),
+            timestamp: doc.data().timestamp.toDate(),
+        } as LeaderboardEntry;
+        
+        const user = await getUser(scoreData.userId);
+        if (user) {
+            scoreData.user = user;
+        }
+        
+        return scoreData;
+    }));
 
     return leaderboard;
 }
-
 
 export async function uploadProfilePicture(userId: string, file: File): Promise<string> {
     const filePath = `profile-pictures/${userId}/${file.name}`;

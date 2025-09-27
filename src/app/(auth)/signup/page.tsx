@@ -17,7 +17,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
-import { EconEduLogo } from '@/components/app-logo';
+import { EcoLearnLogo } from '@/components/app-logo';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -145,7 +145,7 @@ export default function SignUpPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="mx-auto mb-4">
-            <EconEduLogo />
+            <EcoLearnLogo />
           </div>
           <CardTitle className="text-2xl">Create an Account</CardTitle>
           <CardDescription>Enter your details below to get started.</CardDescription>

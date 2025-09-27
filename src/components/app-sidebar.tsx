@@ -16,7 +16,7 @@ import {
   SidebarSeparator,
 } from "@/components/ui/sidebar";
 import { STUDY_MODULES, TOOLS_LINKS } from "@/lib/data";
-import { EconEduLogo } from "@/components/app-logo";
+import { EcoLearnLogo } from "@/components/app-logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LayoutDashboard, Loader2 } from "lucide-react";
 import React from "react";
@@ -45,7 +45,7 @@ export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <EconEduLogo />
+        <EcoLearnLogo />
       </SidebarHeader>
       <SidebarContent className="p-0">
           <SidebarGroup>
@@ -99,7 +99,7 @@ export function AppSidebar() {
                   </Avatar>
                   <div className="flex flex-col text-sm">
                       <span className="font-medium text-sidebar-foreground">{user.name}</span>
-                      <span className="text-xs text-sidebar-foreground/70">{user.email}</span>
+                      <span className="text-xs text-sidebar-foreground/ seventy">{user.email}</span>
                   </div>
                 </div>
             </Link>

@@ -1,6 +1,7 @@
+
 import { cn } from "@/lib/utils";
 
-export function EconEduLogo({ className }: { className?: string }) {
+export function EcoLearnLogo({ className }: { className?: string }) {
   return (
     <div className={cn("flex items-center gap-3", className)}>
       <svg
@@ -29,7 +30,7 @@ export function EconEduLogo({ className }: { className?: string }) {
         <path d="M 80 25 L 85 25 L 82 20 L 85 25 L 82 30 L 85 25" fill="hsl(var(--accent))" className="animate-draw-line" style={{ animationDelay: '0.8s' }}/>
       </svg>
       <span className="text-xl font-bold">
-        EconEdu
+        EcoLearn
       </span>
     </div>
   );

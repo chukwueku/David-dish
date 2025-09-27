@@ -2,9 +2,9 @@
 
 import { getLeaderboardScores } from "@/services/user";
 
-export async function getLeaderboard() {
+export async function getLeaderboard(limit = 10, sort = 'desc') {
     try {
-        const scores = await getLeaderboardScores(10);
+        const scores = await getLeaderboardScores(limit, sort);
         return { success: true, data: scores };
     } catch (error) {
         console.error("Failed to get leaderboard:", error);

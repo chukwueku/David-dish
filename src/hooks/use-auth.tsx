@@ -20,15 +20,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const fetchUserData = useCallback(async (firebaseUser: User | null) => {
     if (firebaseUser) {
-      // Temporarily bypass Firestore fetch to prevent permission errors
-      const basicUserData: AppUser = {
-        ...firebaseUser,
-        uid: firebaseUser.uid,
-        email: firebaseUser.email,
-        name: firebaseUser.displayName || 'User',
-        username: firebaseUser.email?.split('@')[0] || `user_${firebaseUser.uid.substring(0,5)}`,
-      };
-      setUser(basicUserData);
+      const userData = await getUser(firebaseUser.uid);
+      if (userData) {
+        setUser({
+          ...firebaseUser,
+          ...userData,
+        });
+      } else {
+          const basicUserData: AppUser = {
+            ...firebaseUser,
+            uid: firebaseUser.uid,
+            email: firebaseUser.email,
+            name: firebaseUser.displayName || 'User',
+            username: firebaseUser.email?.split('@')[0] || `user_${firebaseUser.uid.substring(0,5)}`,
+          };
+          setUser(basicUserData);
+      }
     } else {
       setUser(null);
     }
