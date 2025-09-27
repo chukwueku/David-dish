@@ -1,4 +1,5 @@
 
+
 import { STUDY_MODULES } from "@/lib/data";
 import { notFound } from "next/navigation";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
@@ -149,8 +150,8 @@ const MicroeconomicsContent = () => (
                     <p>Price elasticity of demand measures the responsiveness of quantity demanded to a change in price. It is calculated as:</p>
                     <blockquote className="border-l-4 pl-4 italic">PED = (% Change in Quantity Demanded) / (% Change in Price)</blockquote>
                     <ul className="list-disc pl-5 space-y-2">
-                        <li><strong className="text-foreground">Elastic Demand (|PED| > 1):</strong> A small change in price leads to a large change in quantity demanded. Typical for luxuries or goods with many substitutes.</li>
-                        <li><strong className="text-foreground">Inelastic Demand (|PED| < 1):</strong> A change in price leads to a smaller change in quantity demanded. Typical for necessities like medicine or gasoline.</li>
+                        <li><strong className="text-foreground">Elastic Demand (|PED| &gt; 1):</strong> A small change in price leads to a large change in quantity demanded. Typical for luxuries or goods with many substitutes.</li>
+                        <li><strong className="text-foreground">Inelastic Demand (|PED| &lt; 1):</strong> A change in price leads to a smaller change in quantity demanded. Typical for necessities like medicine or gasoline.</li>
                         <li><strong className="text-foreground">Unit Elastic Demand (|PED| = 1):</strong> The percentage change in quantity demanded is equal to the percentage change in price.</li>
                     </ul>
                     <h4 className="font-semibold text-lg text-foreground">Lesson 2: Other Elasticities</h4>
@@ -393,7 +394,7 @@ const MacroeconomicsContent = () => (
                                 <p>Other factors also influence investment:</p>
                                 <ul className="list-disc pl-5 space-y-2">
                                     <li><strong>Accelerator Principle:</strong> Investment is not just autonomous but is also induced by changes in national income or output. Firms invest more when they expect demand to grow.</li>
-                                    <li><strong>Tobin’s q Theory:</strong> Investment is related to the stock market. Tobin's q is the ratio of a firm's market value to the replacement cost of its assets. If q > 1, it's profitable to invest in new capital.</li>
+                                    <li><strong>Tobin’s q Theory:</strong> Investment is related to the stock market. Tobin's q is the ratio of a firm's market value to the replacement cost of its assets. If q &gt; 1, it's profitable to invest in new capital.</li>
                                 </ul>
                             </div>
                         </AccordionContent>
