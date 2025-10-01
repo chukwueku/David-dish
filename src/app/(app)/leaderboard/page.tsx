@@ -6,11 +6,19 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Trophy, Loader2 } from "lucide-react";
 import { getLeaderboard } from "./actions";
-import { LeaderboardEntry } from '@/services/user';
+import { UserData } from '@/services/user';
 import { useToast } from '@/hooks/use-toast';
 
+interface LeaderboardData {
+    id: string;
+    userId: string;
+    score: number;
+    user?: UserData;
+    rank: number;
+}
+
 export default function LeaderboardPage() {
-    const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
+    const [leaderboard, setLeaderboard] = useState<LeaderboardData[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const { toast } = useToast();
 
@@ -19,28 +27,7 @@ export default function LeaderboardPage() {
             setIsLoading(true);
             const result = await getLeaderboard();
             if (result.success && result.data) {
-                // Aggregate scores for each user
-                const userScores: { [userId: string]: { user: any, totalScore: number } } = {};
-                result.data.forEach(entry => {
-                    if (!userScores[entry.userId]) {
-                        userScores[entry.userId] = { user: entry.user, totalScore: 0 };
-                    }
-                    userScores[entry.userId].totalScore += entry.score;
-                });
-                
-                const aggregatedLeaderboard = Object.values(userScores)
-                    .sort((a, b) => b.totalScore - a.totalScore)
-                    .slice(0, 10);
-
-                setLeaderboard(aggregatedLeaderboard.map((item, index) => ({
-                    id: item.user.uid,
-                    userId: item.user.uid,
-                    lessonId: 'all',
-                    score: item.totalScore,
-                    timestamp: new Date(),
-                    user: item.user
-                })));
-
+                setLeaderboard(result.data);
             } else {
                 toast({
                     variant: "destructive",
@@ -55,9 +42,9 @@ export default function LeaderboardPage() {
 
     const getTrophyColor = (rank: number) => {
         switch (rank) {
-            case 0: return "text-yellow-400";
-            case 1: return "text-gray-400";
-            case 2: return "text-yellow-600";
+            case 1: return "text-yellow-400";
+            case 2: return "text-gray-400";
+            case 3: return "text-yellow-600";
             default: return "text-muted-foreground";
         }
     }
@@ -89,12 +76,12 @@ export default function LeaderboardPage() {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {leaderboard.map((entry, index) => (
+                                {leaderboard.map((entry) => (
                                     <TableRow key={entry.id}>
                                         <TableCell className="text-center">
                                             <div className="flex items-center justify-center">
-                                                <Trophy className={`h-6 w-6 ${getTrophyColor(index)}`} />
-                                                <span className="ml-2 font-bold text-lg">{index + 1}</span>
+                                                <Trophy className={`h-6 w-6 ${getTrophyColor(entry.rank)}`} />
+                                                <span className="ml-2 font-bold text-lg">{entry.rank}</span>
                                             </div>
                                         </TableCell>
                                         <TableCell>

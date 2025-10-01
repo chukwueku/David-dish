@@ -75,9 +75,10 @@ export async function saveQuizScore(userId: string, lessonId: string, score: num
     });
 }
 
-export async function getLeaderboardScores(limitCount = 10): Promise<LeaderboardEntry[]> {
+// Fetches all scores to be aggregated on the server action.
+export async function getLeaderboardScores(limitCount = 100): Promise<LeaderboardEntry[]> {
     const scoresRef = collection(db, 'scores');
-    const q = query(scoresRef, orderBy('score', 'desc'), limit(limitCount));
+    const q = query(scoresRef, orderBy('timestamp', 'desc'), limit(limitCount));
     const querySnapshot = await getDocs(q);
 
     const leaderboard = await Promise.all(querySnapshot.docs.map(async (doc) => {
@@ -97,6 +98,7 @@ export async function getLeaderboardScores(limitCount = 10): Promise<Leaderboard
 
     return leaderboard;
 }
+
 
 export async function uploadProfilePicture(userId: string, file: File): Promise<string> {
     const filePath = `profile-pictures/${userId}/${file.name}`;
