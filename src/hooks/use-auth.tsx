@@ -4,7 +4,7 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode, useCallback } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { AppUser, getUser, UserData } from '@/services/user';
+import { AppUser, createUser, getUser, UserData } from '@/services/user';
 
 interface AuthContextType {
   user: AppUser | null;
@@ -20,23 +20,36 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const fetchUserData = useCallback(async (firebaseUser: User | null) => {
     if (firebaseUser) {
-      const userData = await getUser(firebaseUser.uid);
-      if (userData) {
+      const userDataFromDb = await getUser(firebaseUser.uid);
+
+      if (userDataFromDb) {
+        // User exists in Firestore, combine auth data and Firestore data
         setUser({
           ...firebaseUser,
-          ...userData,
+          ...userDataFromDb,
         });
       } else {
-          const basicUserData: AppUser = {
-            ...firebaseUser,
-            uid: firebaseUser.uid,
-            email: firebaseUser.email,
-            name: firebaseUser.displayName || 'User',
-            username: firebaseUser.email?.split('@')[0] || `user_${firebaseUser.uid.substring(0,5)}`,
-          };
-          setUser(basicUserData);
+        // This is a new user, create a new document for them in Firestore
+        const newUser: UserData = {
+          uid: firebaseUser.uid,
+          email: firebaseUser.email,
+          name: firebaseUser.displayName || 'User',
+          username: firebaseUser.email?.split('@')[0] || `user_${firebaseUser.uid.substring(0, 5)}`,
+          photoURL: firebaseUser.photoURL || undefined,
+          points: 0,
+          completedModules: [],
+        };
+
+        await createUser(firebaseUser.uid, newUser);
+
+        // Set the user state with the newly created and complete user data
+        setUser({
+          ...firebaseUser,
+          ...newUser,
+        });
       }
     } else {
+      // User is logged out
       setUser(null);
     }
     setLoading(false);
@@ -68,7 +81,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new error('useAuth must be used within an AuthProvider');
   }
   return context;
 };

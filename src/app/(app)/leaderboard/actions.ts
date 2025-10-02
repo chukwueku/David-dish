@@ -1,28 +1,34 @@
 'use server';
 
-import { getLeaderboardScores } from "@/services/user";
+import { getScores, getAllUsers, UserData } from "@/services/user";
 
 export async function getLeaderboard(limit = 10) {
     try {
-        const scores = await getLeaderboardScores(limit);
+        const [scores, users] = await Promise.all([getScores(), getAllUsers()]);
         
-        // Aggregate scores on the server
-        const userScores: { [userId: string]: { user: any, totalScore: number } } = {};
+        const usersMap = new Map<string, UserData>();
+        users.forEach(user => usersMap.set(user.uid, user));
+
+        const userScores: { [userId: string]: { totalScore: number } } = {};
         scores.forEach(entry => {
             if (!userScores[entry.userId]) {
-                userScores[entry.userId] = { user: entry.user, totalScore: 0 };
+                userScores[entry.userId] = { totalScore: 0 };
             }
             userScores[entry.userId].totalScore += entry.score;
         });
         
-        const aggregatedLeaderboard = Object.values(userScores)
-            .sort((a, b) => b.totalScore - a.totalScore)
+        const aggregatedLeaderboard = Object.entries(userScores)
+            .map(([userId, { totalScore }]) => ({
+                id: userId,
+                userId: userId,
+                score: totalScore,
+                user: usersMap.get(userId),
+            }))
+            .filter(item => item.user) // Filter out entries where user data might be missing
+            .sort((a, b) => b.score - a.score)
             .slice(0, limit)
             .map((item, index) => ({
-                id: item.user.uid,
-                userId: item.user.uid,
-                score: item.totalScore,
-                user: item.user,
+                ...item,
                 rank: index + 1
             }));
 

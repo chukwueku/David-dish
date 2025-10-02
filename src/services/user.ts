@@ -25,7 +25,9 @@ export interface ScoreData {
     timestamp: Date;
 }
 
-export interface LeaderboardEntry extends ScoreData {
+export interface LeaderboardEntry {
+    userId: string;
+    score: number;
     user?: UserData;
 }
 
@@ -75,28 +77,27 @@ export async function saveQuizScore(userId: string, lessonId: string, score: num
     });
 }
 
-// Fetches all scores to be aggregated on the server action.
-export async function getLeaderboardScores(limitCount = 100): Promise<LeaderboardEntry[]> {
+// Fetches all scores. User data will be joined in the server action.
+export async function getScores(limitCount = 200): Promise<Omit<ScoreData, 'id'>[]> {
     const scoresRef = collection(db, 'scores');
     const q = query(scoresRef, orderBy('timestamp', 'desc'), limit(limitCount));
     const querySnapshot = await getDocs(q);
 
-    const leaderboard = await Promise.all(querySnapshot.docs.map(async (doc) => {
-        const scoreData = {
-            id: doc.id,
-            ...doc.data(),
-            timestamp: doc.data().timestamp.toDate(),
-        } as LeaderboardEntry;
-        
-        const user = await getUser(scoreData.userId);
-        if (user) {
-            scoreData.user = user;
+    return querySnapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+            userId: data.userId,
+            lessonId: data.lessonId,
+            score: data.score,
+            timestamp: data.timestamp.toDate(),
         }
-        
-        return scoreData;
-    }));
+    });
+}
 
-    return leaderboard;
+export async function getAllUsers(): Promise<UserData[]> {
+    const usersRef = collection(db, 'users');
+    const querySnapshot = await getDocs(usersRef);
+    return querySnapshot.docs.map(doc => doc.data() as UserData);
 }
 
 
