@@ -9,13 +9,7 @@ import { getLeaderboard } from "./actions";
 import { UserData } from '@/services/user';
 import { useToast } from '@/hooks/use-toast';
 
-interface LeaderboardData {
-    id: string;
-    userId: string;
-    score: number;
-    user?: UserData;
-    rank: number;
-}
+type LeaderboardData = UserData & { rank: number };
 
 export default function LeaderboardPage() {
     const [leaderboard, setLeaderboard] = useState<LeaderboardData[]>([]);
@@ -76,27 +70,27 @@ export default function LeaderboardPage() {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {leaderboard.map((entry) => (
-                                    <TableRow key={entry.id}>
+                                {leaderboard.map((user) => (
+                                    <TableRow key={user.uid}>
                                         <TableCell className="text-center">
                                             <div className="flex items-center justify-center">
-                                                <Trophy className={`h-6 w-6 ${getTrophyColor(entry.rank)}`} />
-                                                <span className="ml-2 font-bold text-lg">{entry.rank}</span>
+                                                <Trophy className={`h-6 w-6 ${getTrophyColor(user.rank)}`} />
+                                                <span className="ml-2 font-bold text-lg">{user.rank}</span>
                                             </div>
                                         </TableCell>
                                         <TableCell>
                                             <div className="flex items-center gap-4">
                                                 <Avatar>
-                                                    <AvatarImage src={entry.user?.photoURL ?? `https://picsum.photos/seed/${entry.userId}/40`} data-ai-hint="person avatar" />
-                                                    <AvatarFallback>{entry.user?.name?.charAt(0) ?? 'U'}</AvatarFallback>
+                                                    <AvatarImage src={user?.photoURL ?? `https://picsum.photos/seed/${user.uid}/40`} data-ai-hint="person avatar" />
+                                                    <AvatarFallback>{user?.name?.charAt(0) ?? 'U'}</AvatarFallback>
                                                 </Avatar>
                                                 <div>
-                                                    <p className="font-semibold">{entry.user?.name}</p>
-                                                    <p className="text-sm text-muted-foreground">@{entry.user?.username}</p>
+                                                    <p className="font-semibold">{user?.name}</p>
+                                                    <p className="text-sm text-muted-foreground">@{user?.username}</p>
                                                 </div>
                                             </div>
                                         </TableCell>
-                                        <TableCell className="text-right font-bold text-lg">{entry.score}</TableCell>
+                                        <TableCell className="text-right font-bold text-lg">{user.points ?? 0}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>

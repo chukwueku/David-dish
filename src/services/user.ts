@@ -62,8 +62,8 @@ export async function saveQuizScore(userId: string, lessonId: string, score: num
     if (!userId) {
         throw new Error("User not authenticated.");
     }
-    const scoreId = `${userId}_${lessonId}_${Date.now()}`;
-    const scoreRef = doc(db, 'scores', scoreId);
+    // 1. Add a new document to the 'scores' collection for this quiz attempt
+    const scoreRef = doc(collection(db, 'scores'));
     await setDoc(scoreRef, {
         userId,
         lessonId,
@@ -71,32 +71,18 @@ export async function saveQuizScore(userId: string, lessonId: string, score: num
         timestamp: serverTimestamp(),
     });
 
+    // 2. Atomically increment the user's total points in the 'users' collection
     const userRef = doc(db, 'users', userId);
     await updateDoc(userRef, {
         points: increment(score)
     });
 }
 
-// Fetches all scores. User data will be joined in the server action.
-export async function getScores(limitCount = 200): Promise<Omit<ScoreData, 'id'>[]> {
-    const scoresRef = collection(db, 'scores');
-    const q = query(scoresRef, orderBy('timestamp', 'desc'), limit(limitCount));
+export async function getLeaderboardUsers(limitCount = 10): Promise<UserData[]> {
+    const usersRef = collection(db, 'users');
+    const q = query(usersRef, orderBy('points', 'desc'), limit(limitCount));
     const querySnapshot = await getDocs(q);
 
-    return querySnapshot.docs.map(doc => {
-        const data = doc.data();
-        return {
-            userId: data.userId,
-            lessonId: data.lessonId,
-            score: data.score,
-            timestamp: data.timestamp.toDate(),
-        }
-    });
-}
-
-export async function getAllUsers(): Promise<UserData[]> {
-    const usersRef = collection(db, 'users');
-    const querySnapshot = await getDocs(usersRef);
     return querySnapshot.docs.map(doc => doc.data() as UserData);
 }
 
