@@ -1,21 +1,25 @@
-
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-  
-    // Allow public read access to user profiles for leaderboards, etc.
     match /users/{userId} {
+      // Allow public read access for user profiles and leaderboards.
       allow read: if true;
-      // Allow users to create and update their own profile
-      allow create, update: if request.auth != null && request.auth.uid == userId;
+
+      // Allow authenticated users to create and update their own documents.
+      // This allows them to create their profile and update their name, username, etc.
+      // The increment operation in saveQuizScore is also an update.
+      allow write: if request.auth != null && request.auth.uid == userId;
     }
-    
-    // Allow public read access to scores for potential analysis
+
     match /scores/{scoreId} {
-      allow read: if true;
-      // Allow any authenticated user to create a score document
-      allow create: if request.auth != null;
+      // Allow authenticated users to create their own scores.
+      // The `userId` field in the new score document must match the UID of the user making the request.
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+
+      // Generally, individual scores should not be read by everyone or updated/deleted.
+      // These rules can be expanded if needed.
+      allow read, update, delete: if false;
     }
   }
 }
