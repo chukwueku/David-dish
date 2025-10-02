@@ -17,20 +17,6 @@ export interface UserData {
 
 export type AppUser = (User & UserData) | null;
 
-export interface ScoreData {
-    id: string;
-    userId: string;
-    lessonId: string;
-    score: number;
-    timestamp: Date;
-}
-
-export interface LeaderboardEntry {
-    userId: string;
-    score: number;
-    user?: UserData;
-}
-
 export async function createUser(uid: string, data: Partial<UserData>) {
     const userRef = doc(db, 'users', uid);
     const userDoc = await getDoc(userRef);
@@ -62,27 +48,17 @@ export async function saveQuizScore(userId: string, lessonId: string, score: num
     if (!userId) {
         throw new Error("User not authenticated.");
     }
-    // 1. Add a new document to the 'scores' collection for this quiz attempt
-    const scoreRef = doc(collection(db, 'scores'));
-    await setDoc(scoreRef, {
-        userId,
-        lessonId,
-        score,
-        timestamp: serverTimestamp(),
-    });
-
-    // 2. Atomically increment the user's total points in the 'users' collection
+    // Atomically increment the user's total points in the 'users' collection
     const userRef = doc(db, 'users', userId);
     await updateDoc(userRef, {
         points: increment(score)
     });
 }
 
-export async function getLeaderboardUsers(limitCount = 10): Promise<UserData[]> {
+export async function getLeaderboard(limitCount = 10): Promise<UserData[]> {
     const usersRef = collection(db, 'users');
     const q = query(usersRef, orderBy('points', 'desc'), limit(limitCount));
     const querySnapshot = await getDocs(q);
-
     return querySnapshot.docs.map(doc => doc.data() as UserData);
 }
 

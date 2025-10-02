@@ -1,10 +1,10 @@
 'use server';
 
-import { getLeaderboardUsers, UserData } from "@/services/user";
+import { getLeaderboard as getLeaderboardData, UserData } from "@/services/user";
 
 export async function getLeaderboard(limit = 10): Promise<{ success: boolean; data?: (UserData & { rank: number })[]; error?: string }> {
     try {
-        const users = await getLeaderboardUsers(limit);
+        const users = await getLeaderboardData(limit);
         
         const rankedUsers = users.map((user, index) => ({
             ...user,
