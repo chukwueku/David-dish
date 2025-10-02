@@ -1,23 +1,21 @@
+
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
+  
+    // Allow public read access to user profiles for leaderboards, etc.
     match /users/{userId} {
-      // Anyone can read user profiles for leaderboards, etc.
-      allow read;
-      
-      // Only the authenticated user can update their own profile.
-      allow write: if request.auth != null && request.auth.uid == userId;
+      allow read: if true;
+      // Allow users to create and update their own profile
+      allow create, update: if request.auth != null && request.auth.uid == userId;
     }
-
+    
+    // Allow public read access to scores for potential analysis
     match /scores/{scoreId} {
-        // Logged-in users can create score documents for themselves
-        allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
-
-        // Nobody can update or delete scores to maintain score integrity
-        allow update, delete: if false;
-
-        // Scores can be read by anyone (e.g., for analytics or validation if needed)
-        allow read;
+      allow read: if true;
+      // Allow any authenticated user to create a score document
+      allow create: if request.auth != null;
     }
   }
 }

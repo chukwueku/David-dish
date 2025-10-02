@@ -1,7 +1,8 @@
+
 'use server';
 
 import { db, storage, auth } from '@/lib/firebase';
-import { doc, setDoc, getDoc, updateDoc, increment, collection, query, orderBy, limit, getDocs, serverTimestamp, where } from 'firebase/firestore';
+import { doc, setDoc, getDoc, updateDoc, increment, collection, query, orderBy, limit, getDocs, serverTimestamp, where, writeBatch } from 'firebase/firestore';
 import { User, updateProfile } from 'firebase/auth';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 
@@ -48,11 +49,26 @@ export async function saveQuizScore(userId: string, lessonId: string, score: num
     if (!userId) {
         throw new Error("User not authenticated.");
     }
-    // Atomically increment the user's total points in the 'users' collection
+    
     const userRef = doc(db, 'users', userId);
-    await updateDoc(userRef, {
+    const scoreRef = doc(collection(db, 'scores'));
+    
+    const batch = writeBatch(db);
+
+    // 1. Add a new document to the 'scores' collection
+    batch.set(scoreRef, {
+        userId: userId,
+        lessonId: lessonId,
+        score: score,
+        createdAt: serverTimestamp()
+    });
+
+    // 2. Atomically increment the user's total points in the 'users' collection
+    batch.update(userRef, {
         points: increment(score)
     });
+    
+    await batch.commit();
 }
 
 export async function getLeaderboard(limitCount = 10): Promise<UserData[]> {

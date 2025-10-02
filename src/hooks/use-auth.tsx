@@ -20,15 +20,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const fetchUserData = useCallback(async (firebaseUser: User | null) => {
     if (firebaseUser) {
-      const userDataFromDb = await getUser(firebaseUser.uid);
+      let userDataFromDb = await getUser(firebaseUser.uid);
 
-      if (userDataFromDb) {
-        // User exists in Firestore, combine auth data and Firestore data
-        setUser({
-          ...firebaseUser,
-          ...userDataFromDb,
-        });
-      } else {
+      if (!userDataFromDb) {
         // This is a new user, create a new document for them in Firestore
         const newUser: UserData = {
           uid: firebaseUser.uid,
@@ -41,13 +35,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         };
 
         await createUser(firebaseUser.uid, newUser);
-
-        // Set the user state with the newly created and complete user data
-        setUser({
-          ...firebaseUser,
-          ...newUser,
-        });
+        userDataFromDb = newUser;
       }
+      
+      setUser({
+        ...firebaseUser,
+        ...userDataFromDb,
+      });
+
     } else {
       // User is logged out
       setUser(null);
@@ -81,7 +76,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new error('useAuth must be used within an AuthProvider');
+    throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
 };

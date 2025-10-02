@@ -1,3 +1,4 @@
+
 'use server';
 
 import { getLeaderboard as getLeaderboardData, UserData } from "@/services/user";
