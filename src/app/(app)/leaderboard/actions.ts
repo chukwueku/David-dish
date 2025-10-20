@@ -1,12 +1,15 @@
-
 'use server';
 
-import { getLeaderboard as getLeaderboardData, UserData } from "@/services/user";
+import { UserData } from "@/services/user";
+import { adminDb } from '@/lib/firebase-server';
 
 export async function getLeaderboard(limit = 10): Promise<{ success: boolean; data?: (UserData & { rank: number })[]; error?: string }> {
     try {
-        const users = await getLeaderboardData(limit);
+        const usersRef = adminDb.collection('users');
+        const querySnapshot = await usersRef.orderBy('points', 'desc').limit(limit).get();
         
+        const users = querySnapshot.docs.map(doc => doc.data() as UserData);
+
         const rankedUsers = users.map((user, index) => ({
             ...user,
             rank: index + 1
